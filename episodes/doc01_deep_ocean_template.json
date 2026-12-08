@@ -1,0 +1,77 @@
+{
+  "episode_id": "doc01_deep_ocean_template",
+  "title": "Into the Midnight Zone",
+  "format": "documentary",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Photorealistic deep-sea nature documentary cinematography, ultra-detailed underwater photography, dramatic volumetric lighting, subtle film grain, IMAX 70mm look",
+  "negative_prompt": "blurry, cartoon, anime, low quality, watermark, text, distorted anatomy, flickering, oversaturated",
+  "resolution": [1280, 720],
+  "fps": 24,
+  "default_voice": "bm_george",
+  "narration_speed": 0.94,
+  "audio_pad_sec": 0.40,
+  "crossfade_sec": 0.25,
+  "ambient_bed_path": "",
+  "ambient_volume": 0.14,
+  "bgm_path": "",
+  "bgm_volume": 0.18,
+  "ducking": true,
+  "loudnorm": true,
+  "segments": [
+    {
+      "id": "seg_01_sunlight_border",
+      "chapter_title": "CHAPTER 1 — THE SUNLIGHT BORDER",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "audio_ref": "",
+      "narration": "Beneath two hundred meters of open ocean, sunlight begins to vanish. What lies below is Earth's largest, least explored frontier.",
+      "visuals": [
+        {
+          "id": "seg_01_v01",
+          "mode": "t2v",
+          "seed": 2001,
+          "weight": 1.0,
+          "prompt": "Slow cinematic underwater camera descending through crystal blue ocean water, shimmering golden sunbeams piercing the surface above, tiny plankton drifting silently in volumetric light rays"
+        },
+        {
+          "id": "seg_01_v02",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 2002,
+          "weight": 1.2,
+          "image_ref": "",
+          "generate_keyframe_prompt": "Wide cinematic oceanic cross-section descending from sunlit turquoise surface into deep indigo twilight abyss, distant silhouettes of whales and drifting marine snow, photorealistic scientific documentary photography"
+        }
+      ]
+    },
+    {
+      "id": "seg_02_living_light",
+      "chapter_title": "CHAPTER 2 — LIVING LIGHT",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "audio_ref": "",
+      "narration": "Down here, in near-freezing darkness and crushing pressure, nature invented a completely different language: bioluminescence.",
+      "visuals": [
+        {
+          "id": "seg_02_v01",
+          "mode": "t2v",
+          "seed": 2003,
+          "weight": 1.0,
+          "prompt": "Translucent deep-sea comb jellyfish pulsing slowly through pitch-black abyssal water, glowing ribbons of electric cyan and violet bioluminescence rippling along its body, macro documentary lens"
+        },
+        {
+          "id": "seg_02_v02",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 2004,
+          "weight": 1.2,
+          "image_ref": "",
+          "generate_keyframe_prompt": "Deep ocean hydrothermal vent towering on the volcanic seafloor surrounded by glowing blue bioluminescent shrimp and shimmering superheated mineral plumes, dramatic deep-sea submersible floodlight photography"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+requests>=2.31.0
+PyYAML>=6.0.1
+vastai>=0.2.0
+
+# Recommended local ($0) 100% Commercial Apache 2.0 English TTS:
+kokoro-onnx>=0.4.7
+soundfile>=0.12.1
+
+# Optional lightweight fallback TTS (requires ffmpeg):
+# edge-tts>=6.1.12

@@ -1,0 +1,204 @@
+{
+  "episode_id": "short02_pyramids_evidence",
+  "title": "Did Ancient Egyptians Build the Pyramids? The Evidence Says Yes.",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Photorealistic cinematic historical documentary reconstruction of Old Kingdom ancient Egypt during the Fourth Dynasty, approximately 2600 BCE, historically grounded clothing, architecture, tools, natural desert lighting, realistic human anatomy and physics, detailed limestone materials, realistic environmental atmosphere, 35mm documentary cinematography, cinematic color grading, vertical 9:16 composition, no text, no watermark",
+  "negative_prompt": "modern construction machinery, cranes, trucks, industrial steel tools, modern clothing, modern buildings, medieval Islamic architecture, ancient Greek or Roman architecture, fantasy Egyptian architecture, science-fiction elements, cartoon appearance, anime, deformed hands, extra fingers, distorted faces, floating stones, impossible object movements, physically unrealistic rope behavior, text, logos, watermarks, static frozen image",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 0.97,
+  "audio_pad_sec": 0.30,
+  "crossfade_sec": 0.18,
+  "ambient_bed_path": "assets/ambient_desert.wav",
+  "ambient_volume": 0.10,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.15,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 6,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "DID ANCIENT EGYPTIANS BUILD THIS?",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "Did ancient Egyptians really build the pyramids? The evidence says yes.",
+      "visuals": [
+        {
+          "id": "shot_01_hook",
+          "mode": "i2v_14b",
+          "seed": 5201,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic aerial documentary photograph of the enormous Great Pyramid of Giza rising alone above the empty golden Sahara desert plateau at sunrise, warm low-angle sunlight illuminating rugged stepped ancient limestone blocks, soft golden atmospheric dust haze, endless untouched desert sand dunes in foreground, wide open sunrise sky above the pyramid apex, 35mm cinema lens, natural documentary color grading, completely empty of people or modern structures, no text, no watermark",
+          "prompt": "Slow cinematic aerial camera advancing steadily toward the enormous Great Pyramid of Giza at sunrise, golden desert haze drifting across sunlit limestone tiers, dramatic clouds moving softly behind the monumental peak",
+          "sfx_prompt": "deep cinematic low sub-bass impact boom followed by subtle sweeping Sahara desert wind",
+          "sfx_volume": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_02_intro",
+      "chapter_title": "ARCHAEOLOGY REVEALS THEIR WORK",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "And one clue comes from a 4,500-year-old diary.",
+      "visuals": [
+        {
+          "id": "shot_02_archaeology",
+          "mode": "i2v_14b",
+          "seed": 5102,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 historical archaeological documentary photograph of excavated Old Kingdom mudbrick settlement foundations at Giza plateau, weathered earthen walls, scattered terracotta pottery shards and stone tools in warm morning desert sunlight, Great Pyramid silhouetted faintly in distant haze, natural museum-documentary color grading, 35mm film grain, no text, no watermark",
+          "prompt": "Slow steady documentary camera pushing gently forward over excavated Old Kingdom mudbrick settlement ruins and ancient pottery shards at Giza, subtle golden desert dust drifting through warm morning light",
+          "sfx_prompt": "subtle quiet desert wind sweeping across dry stone excavation trenches",
+          "sfx_volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "seg_03_discovery",
+      "chapter_title": "THE LOST CITY OF THE PYRAMIDS",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "At Giza, archaeologists uncovered a workers' town with bakeries and workshops.",
+      "visuals": [
+        {
+          "id": "shot_03_workers_city",
+          "mode": "i2v_14b",
+          "seed": 5103,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Historically accurate reconstruction of an Old Kingdom Egyptian workers' settlement near the Giza plateau, mudbrick buildings, bakery ovens emitting wisps of wood smoke, craft workshops, storage courtyards, ancient Egyptian workers in simple white linen kilts carrying baskets and clay bread molds, warm golden desert sunlight, vertical 9:16 wide documentary framing",
+          "prompt": "Smooth wide documentary camera gliding slowly forward through the bustling Old Kingdom Egyptian workers' town at Giza, thin wood smoke rising from clay bakery ovens, workers walking naturally carrying baskets and supplies along sunlit mudbrick alleys",
+          "sfx_prompt": "ancient mudbrick town ambience, crackling clay bakery ovens, soft distant voices and footsteps on packed earth",
+          "sfx_volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "seg_04_evidence",
+      "chapter_title": "MERER'S 4,500-YEAR-OLD LOGBOOK",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "Then came Merer's logbook, written during Pharaoh Khufu's reign.",
+      "visuals": [
+        {
+          "id": "shot_04_papyrus",
+          "mode": "i2v_14b",
+          "seed": 5104,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 macro cinematic museum documentary photograph of a fragile 4,500-year-old ancient Egyptian papyrus scroll fragment resting on a dark weathered wooden table, woven organic papyrus fibers, faded weathered ink smudges without any legible modern letters or artificial readable text, soft warm directional museum lighting, shallow depth of field, 35mm documentary lens, no watermark",
+          "prompt": "Very slow macro cinematic documentary camera pushing gently forward across the fragile woven fibers of the aged ancient papyrus fragment on dark wood, tiny golden dust motes floating softly through warm museum light",
+          "sfx_prompt": "quiet reverent museum room tone with faint subtle dry papyrus rustle",
+          "sfx_volume": 0.34
+        }
+      ]
+    },
+    {
+      "id": "seg_05_transport",
+      "chapter_title": "",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "It records his crew moving fine limestone by boat from Tura to Giza.",
+      "visuals": [
+        {
+          "id": "shot_05_nile_transport",
+          "mode": "i2v_14b",
+          "seed": 5105,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Old Kingdom ancient Egyptian wooden cargo boats transporting large fine white Tura limestone blocks along sunlit Nile waterways toward the distant Giza plateau, authentic Fourth Dynasty Egyptian timber barges and linen-kilted crew with steering oars, warm desert atmosphere, realistic river reflections, vertical 9:16 framing",
+          "prompt": "Cinematic side tracking camera gliding smoothly alongside the ancient Egyptian wooden cargo boat carrying large white limestone blocks along the Nile waterway, wooden oars dipping rhythmically with sparkling water ripples and gentle boat wake",
+          "sfx_prompt": "flowing Nile river water lapping against heavy wooden hull, creaking timber planks, rhythmic oar splashes and subtle warm wind",
+          "sfx_volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_06_workforce",
+      "chapter_title": "",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "Quarry marks, tools, and the settlement reveal an organized Egyptian workforce.",
+      "visuals": [
+        {
+          "id": "shot_06_quarrying",
+          "mode": "i2v_14b",
+          "seed": 5206,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic historical documentary reconstruction of Fourth Dynasty ancient Egyptian quarry workers (circa 2600 BCE) cutting raw stepped pale limestone bedrock inside an open Giza desert quarry pit, barefoot workers wearing simple plain undyed white linen wrap kilts using wooden mallets, copper chisels and rounded stone pounders, fine pale limestone dust floating in warm natural desert sunlight, raw uncarved stepped rock cliff faces in background, zero carved temple walls, zero modern objects, 35mm documentary photography, no text, no watermark",
+          "prompt": "Cinematic close side-tracking documentary camera moving past ancient Egyptian quarry workers striking copper chisels with wooden mallets against pale limestone blocks, small stone chips and sparkling limestone dust bursting naturally into sunlit air",
+          "sfx_prompt": "rhythmic metallic copper chisel impacts on limestone, wooden mallet strikes, small stone fragments clattering in sunlit quarry",
+          "sfx_volume": 0.52
+        }
+      ]
+    },
+    {
+      "id": "seg_07_construction",
+      "chapter_title": "",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "Workers moved heavy stones on sledges; ramps are among the leading ideas for raising them.",
+      "visuals": [
+        {
+          "id": "shot_07_sledge",
+          "mode": "i2v_14b",
+          "seed": 5107,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "An organized team of Old Kingdom Egyptian workers in linen kilts pulling a massive rough limestone block secured with thick natural-fiber ropes onto a sturdy heavy wooden sledge across compacted sandy ground at Giza, authentic collective physical effort, golden desert sunlight, vertical 9:16 low-angle documentary framing",
+          "prompt": "Low-angle documentary tracking camera moving beside the organized Egyptian work crew leaning forward in synchronized steps, pulling taut natural-fiber ropes as the heavy wooden sledge slides steadily across compacted sand kicking up fine desert dust",
+          "sfx_prompt": "heavy wooden sledge scraping steadily across compacted sand, taut thick hemp ropes creaking, synchronized heavy footsteps",
+          "sfx_volume": 0.52
+        }
+      ]
+    },
+    {
+      "id": "seg_08_mystery",
+      "chapter_title": "RAMP THEORY — EXACT DESIGN UNKNOWN",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "But the exact ramp system—and every construction detail—remains debated.",
+      "visuals": [
+        {
+          "id": "shot_08_ramp_theory",
+          "mode": "i2v_14b",
+          "seed": 5108,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Illustrative historical documentary reconstruction of one plausible ancient Egyptian earthen construction ramp made from mudbrick, desert clay and stone rubble rising beside a partially completed stepped limestone pyramid, small teams of workers hauling a limestone block upward on a wooden sledge with ropes, dramatic warm desert haze, vertical 9:16 wide upward framing",
+          "prompt": "Cinematic upward tracking camera slowly ascending beside the plausible mudbrick and rubble construction ramp along the half-built limestone pyramid, teams of workers marching steadily upward hauling a stone block through swirling golden desert haze",
+          "sfx_prompt": "steady high desert wind sweeping past rising stone tiers, distant rhythmic hauling footsteps and heavy scraping wood",
+          "sfx_volume": 0.46
+        }
+      ]
+    },
+    {
+      "id": "seg_09_conclusion",
+      "chapter_title": "BUILT BY HUMAN ENGINEERING.\nFOLLOW FOR MORE HISTORY.",
+      "voice": "am_michael",
+      "speed": 0.97,
+      "narration": "So the builders were human. Ancient Egyptian. Follow for more history.",
+      "visuals": [
+        {
+          "id": "shot_09_finale",
+          "mode": "i2v_14b",
+          "seed": 5209,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic National Geographic documentary finale photograph of the solitary Great Pyramid of Giza glowing in dramatic golden-hour sunset light across untouched wind-rippled Sahara desert sand dunes, monumental ancient limestone blocks casting long deep warm shadows, rich amber-to-deep-blue twilight sky occupying upper third with clean negative space, zero people, zero tents, zero modern equipment, 35mm film grain, no text, no watermark",
+          "prompt": "Majestic slow cinematic documentary camera pulling gently backward from the Great Pyramid of Giza glowing in dramatic golden-hour sunlight, warm desert air shimmering subtly as golden clouds drift smoothly across the sky above the monument",
+          "sfx_prompt": "warm resonant Sahara golden-hour wind fading smoothly into peaceful atmospheric stillness",
+          "sfx_volume": 0.40
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.env
+outputs/
+models/
+__pycache__/
+*.pyc
+*.tmp

@@ -1,0 +1,58 @@
+{
+  "episode_id": "ep01_milo_apples",
+  "title": "The Backyard Apple Heist",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "all_ages_family",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Pixar Disney 3D animated short film style, expressive character acting, warm late-afternoon golden sunlight, shallow depth of field bokeh, subtle subsurface skin, rich knit fabric texture, cinematic film grading, 4k animated feature look",
+  "negative_prompt": "blurry, deformed hands, extra fingers, distorted face, low quality, watermark, text, 2d flat drawing, uncanny valley, flickering",
+  "resolution": [1280, 720],
+  "fps": 24,
+  "ambient_bed_path": "",
+  "ambient_volume": 0.12,
+  "bgm_path": "",
+  "bgm_volume": 0.14,
+  "character_refs": {
+    "milo": "concepts/milo_ref.png",
+    "lulu": "concepts/lulu_ref.png"
+  },
+  "shots": [
+    {
+      "id": "shot_01_establishing",
+      "mode": "t2v",
+      "duration_sec": 4,
+      "seed": 1001,
+      "prompt": "Sunlit suburban backyard orchard with a weathered wooden picnic table holding a woven basket of crisp red apples, white picket fence, leafy apple tree swaying gently in golden hour breeze, slow cinematic Pixar-style dolly push in as a cheeky squirrel peeks over the fence"
+    },
+    {
+      "id": "shot_02_milo_talks",
+      "mode": "s2v",
+      "duration_sec": 4,
+      "seed": 1002,
+      "character_ref": "milo",
+      "image_ref": "",
+      "generate_keyframe_prompt": "Medium two-shot of an expressive 3D animated 8-year-old boy with messy chestnut hair, mustard knit sweater, and denim overalls squinting dramatically while clutching a woven basket of red apples, next to his clever older sister with dark brown twin buns, cream knit cardigan, and raised eyebrow beside a wooden picnic table in a golden sunlit backyard",
+      "voice": "am_michael",
+      "dialogue": "Lulu, stay sharp. That squirrel has been eyeing our last orchard pie apples all morning.",
+      "prompt": "The 3D animated boy whispers urgently with dramatic expressive brows, quick side-eye glances toward the picket fence, and subtle head nods while guarding the woven apple basket, warm golden hour sunlight"
+    },
+    {
+      "id": "shot_03_lulu_reacts",
+      "mode": "i2v",
+      "duration_sec": 4,
+      "seed": 1003,
+      "character_ref": "lulu",
+      "image_ref": "",
+      "generate_keyframe_prompt": "Close-up of the expressive 3D animated sister with dark brown hair in neat twin buns, cream knitted cardigan with pastel blue collar, amused smirk and raised eyebrow, leaning casually on a wooden picnic table while sliding one shiny red apple toward the edge as bait in a warm sunlit backyard",
+      "prompt": "The 3D animated girl smirks knowingly, raises one eyebrow with comedic timing, and smoothly slides a shiny red apple across the sunlit wooden picnic table toward the fence, cinematic shallow depth of field"
+    },
+    {
+      "id": "shot_04_t2v_outro",
+      "mode": "t2v",
+      "duration_sec": 4,
+      "seed": 1004,
+      "prompt": "A plump fluffy 3D animated squirrel triumphantly grabbing the decoy red apple off a wooden picnic table and dashing along the white picket fence while the boy and girl laugh in soft bokeh background, warm golden Pixar short film ending"
+    }
+  ]
+}

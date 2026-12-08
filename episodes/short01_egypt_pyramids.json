@@ -1,0 +1,185 @@
+{
+  "episode_id": "short01_egypt_pyramids",
+  "title": "How Did Ancient Egyptians Actually Build the Pyramids?",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Vertical 9:16 photorealistic historical documentary cinematography, golden Sahara desert sunlight, subtle 35mm film grain, IMAX cinema lens, rich authentic ancient Egyptian architecture and linen garments, dramatic atmospheric dust",
+  "negative_prompt": "blurry, cartoon, anime, modern cranes, modern clothing, plastic toy, low quality, watermark, text, distorted anatomy, extra limbs, flickering, oversaturated, static frozen image",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "default_voice": "bm_george",
+  "narration_speed": 1.03,
+  "audio_pad_sec": 0.25,
+  "crossfade_sec": 0.18,
+  "ambient_bed_path": "",
+  "ambient_volume": 0.10,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.15,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 5,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "4,500 YEARS AGO — GIZA",
+      "voice": "bm_george",
+      "speed": 1.03,
+      "narration": "Two million three hundred thousand stone blocks. Each weighing up to eighty tons. Stacked higher than a forty-story skyscraper—by people without iron tools, cranes, or wheels. So how did ancient Egyptians actually build the Great Pyramid?",
+      "visuals": [
+        {
+          "id": "seg_01_v01_giza_tower",
+          "mode": "i2v_14b",
+          "seed": 4101,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Dramatic vertical low-angle architectural photograph looking straight up the towering stepped limestone face of the Great Pyramid of Giza during construction at golden sunset, warm flickering torches and wooden scaffolding along lower tiers, blazing desert sky above",
+          "prompt": "Sweeping vertical camera tilting and rising smoothly upward along the colossal sunlit limestone tiers of the Great Pyramid, golden desert sand drifting through sunbeams while tiny workers' torches flicker far below against glowing clouds",
+          "sfx_prompt": "sweeping Sahara desert wind whistling past massive stone walls, distant resonant ancient percussion rumble",
+          "sfx_volume": 0.44
+        },
+        {
+          "id": "seg_01_v02_massive_block",
+          "mode": "i2v_14b",
+          "seed": 4102,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Crisp vertical documentary medium shot of a colossal rough-hewn eighty-ton pink granite block wrapped in thick braided hemp ropes resting on massive cedar timber beams, ancient Egyptian masons in white linen holding wooden levers, golden dust backlit by sun",
+          "prompt": "Dynamic documentary camera pushing slowly forward as ancient Egyptian builders heave together on thick wooden levers and ropes, the massive granite block inching steadily forward on cedar beams while sunlit stone dust bursts upward",
+          "sfx_prompt": "heavy straining wooden timbers creaking loudly, rough granite scraping stone, rhythmic group work grunts",
+          "sfx_volume": 0.54
+        },
+        {
+          "id": "seg_01_v03_desert_causeway",
+          "mode": "i2v_14b",
+          "seed": 4103,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Epic vertical wide documentary view looking down a sun-drenched ancient limestone causeway at Giza packed with hundreds of linen-clad workers, wooden scaffolding, and palm banners leading straight toward the rising pyramid silhouette in hazy golden sun",
+          "prompt": "Smooth forward aerial tracking shot gliding down the bustling ancient Giza construction causeway, hundreds of workers marching steadily beside stone blocks while warm desert dust and fluttering banners shimmer in bright golden sunbeams",
+          "sfx_prompt": "bustling ancient construction site ambience, distant hammering chisels, footsteps on stone, desert breeze",
+          "sfx_volume": 0.46
+        }
+      ]
+    },
+    {
+      "id": "seg_02_nile_transport",
+      "chapter_title": "SECRET #1 — THE LOST RIVER",
+      "voice": "bm_george",
+      "speed": 1.03,
+      "narration": "Secret number one: the Nile came to them. Four thousand five hundred years ago, a lost river branch flowed right beside Giza. Giant wooden barges floated eighty-ton granite blocks five hundred miles downstream straight to the construction harbor.",
+      "visuals": [
+        {
+          "id": "seg_02_v01_ancient_river",
+          "mode": "i2v_14b",
+          "seed": 4104,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Breathtaking vertical aerial nature documentary photograph of a wide shimmering turquoise-green ancient branch of the Nile river winding directly beside lush date palms and the towering white limestone Giza pyramid plateau under sunlit morning clouds",
+          "prompt": "Majestic forward aerial drone glide flying down the sparkling ancient Nile channel toward the rising Giza pyramid docks, sunlight rippling brightly across moving water while palm fronds sway in the river breeze",
+          "sfx_prompt": "gentle flowing wide river water rushing softly, morning desert wind through palm trees",
+          "sfx_volume": 0.42
+        },
+        {
+          "id": "seg_02_v02_granite_barge",
+          "mode": "i2v_14b",
+          "seed": 4105,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Low water-level vertical documentary photograph of a massive wide ancient Egyptian wooden cargo barge carrying a single colossal carved granite monolith down the sunlit Nile river, muscular rowers pulling long wooden oars among papyrus reeds",
+          "prompt": "Low-angle tracking shot gliding alongside the heavy wooden Egyptian barge as rowers pull long wooden oars in strong rhythmic strokes, sparkling river water splashing off the blades and wake rippling past papyrus reeds",
+          "sfx_prompt": "rhythmic wooden oars dipping and splashing in river water, heavy wooden boat creaking, lapping Nile waves",
+          "sfx_volume": 0.54
+        },
+        {
+          "id": "seg_02_v03_harbor_unload",
+          "mode": "i2v_14b",
+          "seed": 4106,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Sunlit vertical documentary photograph of a bustling ancient Egyptian stone harbor basin beside Giza, wooden cargo barges moored along carved limestone quays with teams of workers hauling thick coiled hemp ropes and timber A-frames",
+          "prompt": "Smooth vertical documentary dolly pushing across the busy ancient stone harbor as dock workers lean back hauling heavy ropes in unison, wooden barges bobbing gently on shimmering water against sunlit limestone piers",
+          "sfx_prompt": "water lapping against stone harbor docks, thick ropes tightening on wooden pulleys, distant workers shouting",
+          "sfx_volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_03_wet_sand_ramps",
+      "chapter_title": "SECRET #2 — WET SAND PHYSICS",
+      "voice": "bm_george",
+      "speed": 1.03,
+      "narration": "Secret number two: brilliant physics. Dragging two-ton stones across dry desert sand takes twice the force. By pouring water directly ahead of massive wooden sledges, workers cut friction in half—gliding stones up spiraling ramps like ice.",
+      "visuals": [
+        {
+          "id": "seg_03_v01_dry_sand_drag",
+          "mode": "i2v_14b",
+          "seed": 4107,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Dramatic vertical telephoto documentary photograph of rows of ancient Egyptian workers in white linen kilts straining forward pulling taut thick ropes harnessed to a massive two-ton limestone block on a heavy wooden sledge plowing through deep dry golden desert sand",
+          "prompt": "Intense low-angle tracking shot moving alongside teams of Egyptian workers leaning forward step by step, pulling taut hemp ropes as the heavy wooden sledge plows slowly through deep dry golden sand kicking up billowing clouds of sunlit dust",
+          "sfx_prompt": "heavy wooden sledge scraping through deep dry sand, footsteps tramping in unison, taut ropes creaking",
+          "sfx_volume": 0.52
+        },
+        {
+          "id": "seg_03_v02_water_pour",
+          "mode": "i2v_14b",
+          "seed": 4108,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Crisp vertical documentary close-up of an ancient Egyptian worker kneeling in front of a massive wooden sledge runner carrying a limestone block, tipping a terracotta clay jar to pour glistening Nile water onto bright golden desert sand",
+          "prompt": "Sharp cinematic close-up as cool clear water pours steadily from the clay jar soaking the golden sand dark brown and glossy, while the heavy wooden sledge runner glides smoothly forward across the wet sand sheen with minimal resistance",
+          "sfx_prompt": "clear water pouring and splashing onto hot desert sand, wet hissing soak, smooth heavy wood gliding over wet sand",
+          "sfx_volume": 0.56
+        },
+        {
+          "id": "seg_03_v03_spiral_ramp",
+          "mode": "i2v_14b",
+          "seed": 4109,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Monumental vertical wide shot of a massive earthen construction ramp spiraling upward around the gleaming stepped limestone core of the half-built Great Pyramid, long lines of workers hauling pale stone blocks skyward through golden desert haze",
+          "prompt": "Dramatic rising aerial camera ascending alongside the spiraling pyramid ramp as continuous lines of workers haul massive white limestone blocks steadily upward toward the bright desert sky through swirling sunlit haze",
+          "sfx_prompt": "high altitude desert wind rushing past stone tiers, distant rhythmic hauling chants and scraping stone",
+          "sfx_volume": 0.46
+        }
+      ]
+    },
+    {
+      "id": "seg_04_capstone_legacy",
+      "chapter_title": "CAPPED IN GOLD — 20 YEARS",
+      "voice": "bm_george",
+      "speed": 1.02,
+      "narration": "Block by block, twenty thousand skilled builders raised a limestone mountain in just twenty years—capped in gleaming gold, still standing nearly five millennia later.",
+      "visuals": [
+        {
+          "id": "seg_04_v01_limestone_casing",
+          "mode": "i2v_14b",
+          "seed": 4110,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Crisp vertical architectural documentary shot of skilled ancient Egyptian stone masons high on wooden scaffolding smoothing dazzling bright white polished Tura limestone casing blocks on the gleaming pyramid slope above the green Nile valley far below",
+          "prompt": "Smooth upward vertical camera glide past ancient stone masons polishing smooth white Tura limestone blocks, fine sparkling white dust drifting off into the warm golden breeze high above the sunlit Nile valley",
+          "sfx_prompt": "fine stone chiseling and rhythmic limestone polishing scrape, gentle high breeze",
+          "sfx_volume": 0.44
+        },
+        {
+          "id": "seg_04_v02_golden_pyramidion",
+          "mode": "i2v_14b",
+          "seed": 4111,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Awe-inspiring vertical close-up at the razor-sharp peak of the newly completed white Great Pyramid crowned by a gleaming polished electrum-gold pyramidion capstone reflecting blinding sunburst rays against dramatic golden clouds",
+          "prompt": "Majestic slow vertical orbit around the gleaming solid-gold pyramidion capstone atop the brilliant white pyramid apex, blinding golden sunlight flaring and shimmering across the mirror-bright gold surface as dramatic clouds sweep behind",
+          "sfx_prompt": "resonant shimmering warm wind high at the summit, subtle deep majestic atmospheric swell",
+          "sfx_volume": 0.46
+        },
+        {
+          "id": "seg_04_v03_modern_sunset_legacy",
+          "mode": "i2v_14b",
+          "seed": 4112,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic National Geographic dusk photograph of the ancient weathered Great Pyramid of Giza standing majestically on the Sahara plateau at deep amber twilight, first bright stars emerging in indigo night sky above, soft 35mm cinema grain",
+          "prompt": "Majestic slow cinematic pullback from the timeless weathered Great Pyramid of Giza standing monumentally against a deep amber-to-indigo twilight sky, delicate golden desert haze drifting past its ancient stones as first stars twinkle softly above",
+          "sfx_prompt": "serene quiet evening Sahara desert breeze fading peacefully into silence",
+          "sfx_volume": 0.38
+        }
+      ]
+    }
+  ]
+}

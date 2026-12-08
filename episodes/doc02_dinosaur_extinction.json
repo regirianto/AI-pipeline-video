@@ -1,0 +1,412 @@
+{
+  "episode_id": "doc02_dinosaur_extinction",
+  "title": "The Morning the Sky Grew a Second Sun: How the Dinosaurs Really Died",
+  "format": "documentary",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Photorealistic paleontology nature documentary cinematography, natural atmospheric lighting, subtle 35mm film grain, IMAX telephoto lens look, ultra-detailed prehistoric wildlife and geology",
+  "negative_prompt": "blurry, cartoon, anime, plastic toy, low quality, watermark, text, distorted anatomy, flickering, oversaturated, static frozen image",
+  "resolution": [1280, 720],
+  "fps": 24,
+  "default_voice": "bm_george",
+  "narration_speed": 0.94,
+  "audio_pad_sec": 0.45,
+  "crossfade_sec": 0.25,
+  "ambient_bed_path": "",
+  "ambient_volume": 0.12,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.16,
+  "ducking": true,
+  "loudnorm": true,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "66 MILLION YEARS AGO — LATE CRETACEOUS",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "On a quiet spring morning sixty-six million years ago, the sky above Mexico suddenly grew a second sun. Within ten minutes, one hundred and sixty million years of dinosaur rule would begin to collapse.",
+      "visuals": [
+        {
+          "id": "seg_01_v01_valley",
+          "mode": "i2v_14b",
+          "seed": 3001,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Breathtaking wide aerial nature documentary photograph of a misty primeval Cretaceous river valley at golden sunrise, giant sauropod herd grazing beside towering tree ferns and distant smoking volcanoes",
+          "prompt": "Sweeping forward aerial drone glide over the misty primeval Cretaceous river valley at golden sunrise, morning fog drifting across the winding river, distant sauropods walking slowly beside giant ferns, volcanic smoke rising steadily into warm sunlight",
+          "sfx_prompt": "morning primeval jungle wind, distant prehistoric birds calling, soft rushing river",
+          "sfx_volume": 0.42
+        },
+        {
+          "id": "seg_01_v02_space_rock",
+          "mode": "i2v_14b",
+          "seed": 3002,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Photorealistic space documentary view of a jagged ten-kilometer dark carbon asteroid hurtling toward the glowing blue curvature of ancient Earth against deep starlight, stark sunlight rim",
+          "prompt": "Dramatic orbital tracking camera pushing alongside the jagged dark asteroid as it tumbles slowly and hurtles rapidly toward the glowing blue curvature of ancient Earth, bright sunlight glinting across cratered rock and swirling clouds below",
+          "sfx_prompt": "deep ominous low-frequency cosmic rumble building slowly in space",
+          "sfx_volume": 0.45
+        },
+        {
+          "id": "seg_01_v03_sky_glint",
+          "mode": "t2v",
+          "seed": 3003,
+          "weight": 1.0,
+          "prompt": "Low angle shot looking up through lush prehistoric redwood canopy toward a bright morning sky as an eerie burning white pinpoint suddenly flares brighter than the sun",
+          "sfx_prompt": "rustling giant leaves in sudden wind gust, high distant atmospheric crackle",
+          "sfx_volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_02_tyrant_walks",
+      "chapter_title": "CHAPTER 1 — THE FINAL MORNING",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "Miles inland, a nine-ton Tyrannosaurus Rex stalked through misty fern marshes, every footstep sending ripples across the dark water. Even the apex predator of Earth had no idea what was already falling toward it.",
+      "visuals": [
+        {
+          "id": "seg_02_v01_trex_steps",
+          "mode": "t2v",
+          "seed": 3004,
+          "weight": 1.0,
+          "prompt": "Ground-level documentary tracking shot of a massive realistic Tyrannosaurus Rex taking heavy thunderous footsteps through muddy Cretaceous swamp water, ripples spreading outward with each step, misty forest",
+          "sfx_prompt": "heavy thunderous giant dinosaur footsteps stomping in wet mud and splashing water, deep low guttural breathing",
+          "sfx_volume": 0.58
+        },
+        {
+          "id": "seg_02_v02_triceratops",
+          "mode": "i2v_14b",
+          "seed": 3005,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Detailed photorealistic wildlife photograph of a herd of scarred Triceratops standing alert along a sunlit fern forest clearing, morning fog weaving between ancient cypress trunks",
+          "prompt": "Smooth telephoto wildlife tracking shot panning right as the herd of scarred Triceratops shift heavily forward, turning their massive horned heads alertly toward the brightening sky while sunlit mist drifts between ancient cypress trunks and ferns sway in the breeze",
+          "sfx_prompt": "heavy dinosaur snorting and shifting hooves on twigs, humid forest cicadas",
+          "sfx_volume": 0.40
+        },
+        {
+          "id": "seg_02_v03_trex_head",
+          "mode": "t2v",
+          "seed": 3006,
+          "weight": 1.0,
+          "prompt": "Close-up documentary shot of a weathered Tyrannosaurus Rex lifting its massive scarred head slowly toward the sky, golden eye dilating as strange orange light begins reflecting off its scales",
+          "sfx_prompt": "low resonant dinosaur growl rumbling in chest, sudden silence falling over forest birds",
+          "sfx_volume": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_03_atmosphere_entry",
+      "chapter_title": "CHAPTER 2 — THE FALLING STAR",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "Wider than Mount Everest and moving sixty times faster than a rifle bullet, the Chicxulub asteroid tore through the upper atmosphere, compressing the air ahead of it into blinding white plasma.",
+      "visuals": [
+        {
+          "id": "seg_03_v01_fireball",
+          "mode": "i2v_14b",
+          "seed": 3007,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Dramatic wide IMAX documentary photograph of a colossal blazing asteroid tearing diagonally across a prehistoric coastal sky over turquoise Yucatan waters, blinding white-hot plasma bow shock and boiling dark smoke wake",
+          "prompt": "Dynamic wide documentary tracking shot following the colossal blazing asteroid streaking rapidly diagonally downward across the coastal sky, blinding white-hot plasma flaring intensely, thick boiling smoke trail expanding behind it as bright orange light sweeps across the turquoise sea",
+          "sfx_prompt": "deafening supersonic meteor scream roaring across the sky, intense crackling fire and thunderous sonic boom",
+          "sfx_volume": 0.62
+        },
+        {
+          "id": "seg_03_v02_orbit_trail",
+          "mode": "i2v_14b",
+          "seed": 3008,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "High-altitude orbital scientific photograph showing an incandescent fiery streak piercing Earth's cloud deck toward the shallow turquoise Gulf of Mexico coastline",
+          "prompt": "High-altitude orbital camera slowly gliding forward as the incandescent blazing fireball streak plunges violently downward through Earth's swirling white cloud deck toward the turquoise Yucatan coastline, glowing shock rings blooming across the clouds",
+          "sfx_prompt": "roaring jet-like atmospheric shockwave rushing through upper air",
+          "sfx_volume": 0.46
+        },
+        {
+          "id": "seg_03_v03_pterosaurs",
+          "mode": "t2v",
+          "seed": 3009,
+          "weight": 1.0,
+          "prompt": "Flock of giant Quetzalcoatlus pterosaurs scattering frantically in midair as blazing orange light floods the clouds behind them, handheld nature documentary telephoto shot",
+          "sfx_prompt": "frantic flapping of giant leathery wings, startled prehistoric screeches, roaring sky rumble",
+          "sfx_volume": 0.52
+        }
+      ]
+    },
+    {
+      "id": "seg_04_chicxulub_impact",
+      "chapter_title": "CHAPTER 3 — ZERO SECOND",
+      "voice": "bm_george",
+      "speed": 0.93,
+      "narration": "When it slammed into the shallow coast of the Yucatan, it unleashed the energy of ten billion Hiroshima bombs. Solid bedrock flowed like liquid, carving a crater nearly two hundred kilometers wide in under two minutes.",
+      "visuals": [
+        {
+          "id": "seg_04_v01_impact",
+          "mode": "i2v_14b",
+          "seed": 3010,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Cataclysmic IMAX documentary photograph of a colossal blazing asteroid impact into a shallow turquoise coastal sea, blinding white-orange plasma dome erupting upward with massive wall of vaporized ocean and molten rock",
+          "prompt": "Cataclysmic slow-motion explosion surging violently upward, blinding white plasma flash expanding into a colossal boiling dome of vaporized ocean water, fire, and molten rock erupting into the sky while a massive circular shockwave races outward across the sea",
+          "sfx_prompt": "colossal earth-shattering meteor impact explosion, massive sub-bass boom, roaring shockwave and boiling sea hiss",
+          "sfx_volume": 0.72
+        },
+        {
+          "id": "seg_04_v02_crater_diagram",
+          "mode": "i2v_14b",
+          "seed": 3011,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Photorealistic geological satellite reconstruction of the glowing molten Chicxulub impact crater two hundred kilometers wide on the ancient Yucatan shelf, concentric shock rings radiating outward",
+          "prompt": "Dramatic high-altitude orbital descent pushing steadily toward the glowing molten Chicxulub crater as concentric seismic shock rings ripple outward across the turquoise sea, incandescent magma pulsing and billowing clouds of ash expanding from the rim",
+          "sfx_prompt": "deep seismic tectonic earthquake rumble and cracking earth crust",
+          "sfx_volume": 0.50
+        },
+        {
+          "id": "seg_04_v03_ejecta_plume",
+          "mode": "i2v_14b",
+          "seed": 3012,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Monumental IMAX documentary photograph of a colossal glowing volcanic ash and molten glass ejecta column punching straight through Earth's atmosphere into the blackness of space, orange lightning inside plume",
+          "prompt": "Slow upward-tilting documentary wide shot as the colossal glowing mushroom column of ash, sulfur clouds, and molten ejecta boils and surges rapidly upward into the dark stratosphere, jagged orange lightning bolts flashing repeatedly inside the turbulent plume",
+          "sfx_prompt": "thunderous volcanic eruption roar, supersonic wind blast, lightning crackling inside ash plume",
+          "sfx_volume": 0.58
+        }
+      ]
+    },
+    {
+      "id": "seg_05_shockwave_tsunami",
+      "chapter_title": "CHAPTER 4 — WALL OF WATER AND WIND",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "A magnitude eleven earthquake shattered continents, supersonic winds snapped ancient forests like matchsticks, and a wall of water hundreds of meters tall surged across the sea. Yet even that cataclysm wasn't what finished the dinosaurs.",
+      "visuals": [
+        {
+          "id": "seg_05_v01_shockwave_trees",
+          "mode": "t2v",
+          "seed": 3013,
+          "weight": 1.0,
+          "prompt": "Violent wall of dust and supersonic shockwave wind tearing through an ancient conifer forest, towering trees snapping like matchsticks under a glowing orange horizon, cinematic documentary footage",
+          "sfx_prompt": "deafening shockwave blast, massive tree trunks snapping and splintering, howling hurricane winds",
+          "sfx_volume": 0.62
+        },
+        {
+          "id": "seg_05_v02_megatsunami",
+          "mode": "i2v_14b",
+          "seed": 3014,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Terrifying photorealistic documentary panorama of a colossal dark wall of ocean water hundreds of meters tall curling toward a prehistoric palm coastline beneath fiery smoke-choked clouds",
+          "prompt": "Terrifying wide documentary camera tracking sideways as the colossal dark megatsunami wall of water curls forward and crashes violently toward the palm coastline, massive white foam exploding upward, palm trees bending in howling wind beneath rolling fiery smoke clouds",
+          "sfx_prompt": "thunderous roaring ocean megatsunami crashing and surging inland, deep water rumble",
+          "sfx_volume": 0.56
+        },
+        {
+          "id": "seg_05_v03_earth_shaking",
+          "mode": "t2v",
+          "seed": 3015,
+          "weight": 1.0,
+          "prompt": "Wide low-angle shot of cracked muddy riverbanks shaking violently during a massive prehistoric earthquake, boulders tumbling down cliffs and dust billowing into a crimson sky",
+          "sfx_prompt": "violent earthquake ground rumbling, heavy falling rocks and crashing boulders",
+          "sfx_volume": 0.54
+        }
+      ]
+    },
+    {
+      "id": "seg_06_glass_rain",
+      "chapter_title": "CHAPTER 5 — FORTY MINUTES LATER",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "Forty minutes later, the real nightmare arrived. Billions of tons of vaporized rock launched into space fell back across the entire planet as molten glass beads, broiling the sky hotter than an oven and igniting global firestorms.",
+      "visuals": [
+        {
+          "id": "seg_06_v01_molten_rain",
+          "mode": "t2v",
+          "seed": 3016,
+          "weight": 1.0,
+          "prompt": "Apocalyptic documentary shot of thousands of glowing orange meteors and molten glass droplets streaking down across a dark smoky sky, igniting dry prehistoric fern plains below",
+          "sfx_prompt": "hissing rain of burning embers and whistling meteor debris, spreading wildfire crackle",
+          "sfx_volume": 0.55
+        },
+        {
+          "id": "seg_06_v02_global_firestorm",
+          "mode": "i2v_14b",
+          "seed": 3017,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Haunting cinematic aerial view of ancient Cretaceous forests burning across the horizon beneath a glowing red soot-filled sky, towering embers rising in thermal updrafts",
+          "prompt": "Haunting forward aerial glide over raging Cretaceous forest firestorms, roaring orange flames leaping through ancient canopy, dense dark smoke billowing upward and thousands of bright glowing embers swirling fiercely across the red soot-filled sky",
+          "sfx_prompt": "roaring global forest firestorm, intense crackling flames and rushing hot wind",
+          "sfx_volume": 0.48
+        },
+        {
+          "id": "seg_06_v03_ember_ground",
+          "mode": "t2v",
+          "seed": 3018,
+          "weight": 1.0,
+          "prompt": "Close-up documentary shot of glowing ash and microscopic glassy spherules drifting onto scorched fern leaves while wildfire smoke rolls across the dark terrain",
+          "sfx_prompt": "soft hissing ash falling on scorched leaves, distant fire crackling and hollow wind",
+          "sfx_volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "seg_07_impact_winter",
+      "chapter_title": "CHAPTER 6 — YEARS WITHOUT SUN",
+      "voice": "bm_george",
+      "speed": 0.93,
+      "narration": "And when the fires finally burned out, silence took over. A choking blanket of soot and sulfur wrapped the Earth, blocking over ninety percent of sunlight and plunging the tropical world into years of freezing twilight.",
+      "visuals": [
+        {
+          "id": "seg_07_v01_dark_earth",
+          "mode": "i2v_14b",
+          "seed": 3019,
+          "weight": 1.05,
+          "generate_keyframe_prompt": "Photorealistic orbital view of Earth completely engulfed in swirling dark charcoal clouds of impact soot and sulfur haze, faint twilight glow along the planet's edge",
+          "prompt": "Slow majestic orbital camera drifting backward as thick dark charcoal clouds of impact soot and sulfur haze swirl steadily across the darkened globe, faint pale twilight shimmering along Earth's curved horizon",
+          "sfx_prompt": "cold eerie high-altitude wind howling softly across frozen clouds",
+          "sfx_volume": 0.42
+        },
+        {
+          "id": "seg_07_v02_ash_snow",
+          "mode": "t2v",
+          "seed": 3020,
+          "weight": 1.0,
+          "prompt": "Bleak twilight documentary shot of grey ash and freezing snow drifting down over withered prehistoric ferns and silent ice-crusted marshes, dim blue-grey overcast light",
+          "sfx_prompt": "desolate whistling winter wind blowing through dead branches, faint sleet falling",
+          "sfx_volume": 0.44
+        },
+        {
+          "id": "seg_07_v03_frozen_valley",
+          "mode": "i2v_14b",
+          "seed": 3021,
+          "weight": 1.05,
+          "generate_keyframe_prompt": "Quiet wide documentary shot of a stark grey prehistoric valley blanketed in volcanic ash and frost beneath a perpetual sunless twilight sky",
+          "prompt": "Slow sweeping documentary pan across the desolate ash-blanketed prehistoric valley, cold wind blowing fine grey ash and drifting sleet across frosted dead ferns under heavy moving twilight storm clouds",
+          "sfx_prompt": "lonely hollow wind sweeping across barren ash plains",
+          "sfx_volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "seg_08_food_chain_collapse",
+      "chapter_title": "CHAPTER 7 — COLLAPSE OF THE GIANTS",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "With sunlight gone, plants withered and ocean plankton vanished. Towering herbivores starved within months, and without prey, giants like Tyrannosaurus Rex simply ran out of time.",
+      "visuals": [
+        {
+          "id": "seg_08_v01_lone_dino",
+          "mode": "i2v_14b",
+          "seed": 3022,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Melancholic photorealistic documentary wide photograph of a lone gaunt large herbivorous dinosaur standing on a barren grey ash-covered plain in dim blue twilight fog, bare dead trees in distance",
+          "prompt": "Melancholic slow documentary tracking shot following the lone gaunt herbivorous dinosaur trudging heavily step by step across the grey ash plain, head lowered in exhaustion as swirling volcanic ash and cold mist blow past its legs",
+          "sfx_prompt": "slow heavy exhausted footsteps crunching in deep grey ash, weak low groan and cold wind",
+          "sfx_volume": 0.48
+        },
+        {
+          "id": "seg_08_v02_fossil_skull",
+          "mode": "i2v_14b",
+          "seed": 3023,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Poignant photorealistic documentary photograph of massive dinosaur bones half-buried in dark wet silt and ash beside a still grey puddle, moody diffused light",
+          "prompt": "Poignant slow low-angle camera dolly gliding forward past the massive half-buried dinosaur bones in dark wet silt as fine cold raindrops create delicate expanding ripples across the grey puddle and thin mist curls over the ash",
+          "sfx_prompt": "gentle cold rain dripping onto wet mud and quiet wind",
+          "sfx_volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "seg_09_hidden_survivors",
+      "chapter_title": "CHAPTER 8 — THE UNLIKELY SURVIVORS",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "Three-quarters of all life on Earth disappeared. Yet buried inside damp river mud and underground burrows, tiny creatures endured: early mammals, crocodiles, turtles, and small feathered dinosaurs we now know as birds.",
+      "visuals": [
+        {
+          "id": "seg_09_v01_mammal_burrow",
+          "mode": "t2v",
+          "seed": 3024,
+          "weight": 1.0,
+          "prompt": "Intimate macro wildlife documentary shot of a tiny furry prehistoric shrew-like mammal cautiously poking its twitching nose out from an underground root burrow into misty grey air",
+          "sfx_prompt": "soft tiny paws rustling dry roots and soil, quiet sniffing in damp burrow",
+          "sfx_volume": 0.45
+        },
+        {
+          "id": "seg_09_v02_early_bird",
+          "mode": "i2v_14b",
+          "seed": 3025,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Detailed nature documentary photograph of a small prehistoric feathered bird perched on a charred branch pecking seeds from dark ash, first faint shafts of pale light breaking through clouds",
+          "prompt": "Intimate telephoto wildlife documentary shot of the small feathered bird bobbing its head to peck seeds, ruffling its feathers gently and hopping lightly along the charred branch as pale golden sunbeams brighten and mist slowly clears behind it",
+          "sfx_prompt": "soft rustle of feathers and delicate lonely bird chirp in clearing mist",
+          "sfx_volume": 0.42
+        },
+        {
+          "id": "seg_09_v03_fern_sprout",
+          "mode": "t2v",
+          "seed": 3026,
+          "weight": 1.0,
+          "prompt": "Time-lapse style cinematic macro shot of a single vibrant green fern frond unfurling upward through dark grey volcanic ash as a warm beam of sunlight finally touches the ground",
+          "sfx_prompt": "gentle spring breeze and soft dripping morning dew on green leaves",
+          "sfx_volume": 0.40
+        }
+      ]
+    },
+    {
+      "id": "seg_10_iridium_proof",
+      "chapter_title": "CHAPTER 9 — WRITTEN IN STONE",
+      "voice": "bm_george",
+      "speed": 0.94,
+      "narration": "We don't have to guess this happened—the evidence still circles our entire planet today. A razor-thin dark band of rock packed with iridium: an element rare on Earth, yet abundant in asteroids.",
+      "visuals": [
+        {
+          "id": "seg_10_v01_kpg_layer",
+          "mode": "i2v_14b",
+          "seed": 3027,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Crisp geological documentary close-up of a layered sedimentary cliff face showing the distinct thin dark K-Pg boundary clay line separating ancient Cretaceous rock below from Paleogene stone above, warm sunlight",
+          "prompt": "Smooth cinematic documentary camera gliding slowly along the layered sedimentary cliff face tracing the razor-thin dark K-Pg boundary clay line, fine desert dust drifting through warm golden sunlight and shifting shadows across textured stone",
+          "sfx_prompt": "dry desert canyon breeze blowing gently across exposed stone cliffs",
+          "sfx_volume": 0.36
+        },
+        {
+          "id": "seg_10_v02_museum_skeleton",
+          "mode": "i2v_14b",
+          "seed": 3028,
+          "weight": 1.0,
+          "generate_keyframe_prompt": "Dramatic cinematic documentary shot of a towering fossilized Tyrannosaurus Rex skeleton illuminated by warm spotlights inside a quiet natural history hall",
+          "prompt": "Majestic slow cinematic orbit dolly gliding smoothly around the towering fossilized Tyrannosaurus Rex skeleton inside the quiet natural history hall, warm museum spotlights catching fossil ribs and skull while delicate dust motes drift through light beams",
+          "sfx_prompt": "subtle quiet cavernous room tone with soft distant echo",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_11_legacy_outro",
+      "chapter_title": "EPILOGUE — A NEW WORLD",
+      "voice": "bm_george",
+      "speed": 0.93,
+      "narration": "Once the shadows of the giants lifted, small nocturnal mammals stepped into the morning light and conquered every continent. Without that single terrifying morning, humanity might never have existed at all.",
+      "visuals": [
+        {
+          "id": "seg_11_v01_sunrise_forest",
+          "mode": "t2v",
+          "seed": 3029,
+          "weight": 1.0,
+          "prompt": "Breathtaking cinematic aerial sunrise shot gliding over a lush green rejuvenated valley bathed in brilliant golden rays, flocks of modern birds soaring peacefully across misty mountains",
+          "sfx_prompt": "uplifting morning breeze across mountain forest and distant chorus of soaring birds",
+          "sfx_volume": 0.44
+        },
+        {
+          "id": "seg_11_v02_earth_outro",
+          "mode": "i2v_14b",
+          "seed": 3030,
+          "weight": 1.15,
+          "generate_keyframe_prompt": "Majestic photorealistic IMAX space view of vibrant blue-and-green modern Earth rotating peacefully in warm golden sunrise light against deep stars",
+          "prompt": "Majestic IMAX orbital pull-back as vibrant blue-and-green modern Earth rotates slowly and peacefully in space, luminous white clouds drifting across oceans while warm golden sunrise light blooms brilliantly along the curved atmospheric horizon",
+          "sfx_prompt": "warm serene atmospheric drone fading gently into silence",
+          "sfx_volume": 0.35
+        }
+      ]
+    }
+  ]
+}
