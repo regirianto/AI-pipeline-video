@@ -30,6 +30,11 @@ import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from tts_text_normalizer import normalize_tts_text
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 KOKORO_MODEL_DIR = PROJECT_ROOT / "models" / "kokoro"
 KOKORO_ONNX_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
@@ -399,6 +404,8 @@ def main() -> None:
         for seg in episode.get("segments", []):
             seg_id = seg["id"]
             text = (seg.get("narration") or seg.get("dialogue") or "").strip()
+            explicit_tts = (seg.get("tts_text") or "").strip()
+            spoken_text = explicit_tts if explicit_tts else normalize_tts_text(text)
             voice = seg.get("voice", episode.get("default_voice", "bm_george"))
             speed = float(seg.get("speed", episode.get("narration_speed", 0.95)))
             audio_ref = (seg.get("audio_ref") or "").strip()
@@ -407,9 +414,9 @@ def main() -> None:
             if not visuals:
                 sys.exit(f"ERROR: segment '{seg_id}' has no 'visuals'.")
 
-            if text or audio_ref:
+            if text or spoken_text or audio_ref:
                 rel_wav, dur, used_src, d_hash = resolve_or_synthesize_track(
-                    seg_id, text, voice, speed, audio_ref, audio_dir,
+                    seg_id, spoken_text, voice, speed, audio_ref, audio_dir,
                     args.engine, prev_segments.get(seg_id, {}), args.force, args.dry_run,
                 )
                 seg_total = round(dur + pad_sec, 3)
@@ -417,6 +424,9 @@ def main() -> None:
                     f"\n  [SEGMENT {seg_id}] ({used_src}) voice={voice} speed={speed:.2f} | "
                     f"audio={dur:.2f}s (+{pad_sec:.2f}s pad = {seg_total:.2f}s) across {len(visuals)} visual(s)"
                 )
+                if spoken_text and spoken_text != text:
+                    tag = "TTS-OVERRIDE" if explicit_tts else "TTS-NORM"
+                    print(f"    [{tag}] '{text}' -> '{spoken_text}'")
             else:
                 rel_wav, dur, used_src, d_hash = "", 0.0, "silent", ""
                 seg_total = round(sum(float(v.get("duration_sec", 4.0)) for v in visuals), 3)
@@ -454,7 +464,7 @@ def main() -> None:
                     "clamped": was_clamped,
                 }
 
-            manifest_segments[seg_id] = {
+            seg_entry: Dict[str, Any] = {
                 "narration": text,
                 "voice": voice,
                 "speed": speed,
@@ -465,6 +475,9 @@ def main() -> None:
                 "padded_sec": seg_total,
                 "visual_ids": seg_visual_ids,
             }
+            if spoken_text and spoken_text != text:
+                seg_entry["tts_text"] = spoken_text
+            manifest_segments[seg_id] = seg_entry
 
     # ---- MODE B: SHOT-BASED (cartoon series OR short-narration shots) ----
     else:
@@ -474,16 +487,18 @@ def main() -> None:
             shot_engine = engine_for_mode(mode, ep_engine)
             shot_fps = fps_for_mode(mode, fps)
             text = (shot.get("narration") or shot.get("dialogue") or "").strip()
+            explicit_tts = (shot.get("tts_text") or "").strip()
+            spoken_text = explicit_tts if explicit_tts else normalize_tts_text(text)
             voice = shot.get("voice", episode.get("default_voice", "am_michael"))
             speed = float(shot.get("speed", episode.get("narration_speed", 1.0)))
             audio_ref = (shot.get("audio_ref") or "").strip()
 
-            if mode == "s2v" and not (text or audio_ref):
+            if mode == "s2v" and not (text or spoken_text or audio_ref):
                 sys.exit(f"ERROR: shot '{sid}' has mode='s2v' but missing 'dialogue'/'narration' or 'audio_ref'.")
 
-            if text or audio_ref:
+            if text or spoken_text or audio_ref:
                 rel_wav, dur, used_src, d_hash = resolve_or_synthesize_track(
-                    sid, text, voice, speed, audio_ref, audio_dir,
+                    sid, spoken_text, voice, speed, audio_ref, audio_dir,
                     args.engine, prev_shots.get(sid, {}), args.force, args.dry_run,
                 )
                 raw_frames = align_frames(dur, shot_fps, shot_engine, pad_sec)
@@ -501,7 +516,10 @@ def main() -> None:
                     f"dur={dur:.2f}s (+{pad_sec:.2f}s) -> {frames}f{clamp_tag} "
                     f"(wan 4k+1={wan_f}, ltx 8k+1={ltx_f}) | voice={voice}"
                 )
-                manifest_shots[sid] = {
+                if spoken_text and spoken_text != text:
+                    tag = "TTS-OVERRIDE" if explicit_tts else "TTS-NORM"
+                    print(f"    [{tag}] '{text}' -> '{spoken_text}'")
+                shot_entry: Dict[str, Any] = {
                     "mode": mode,
                     "engine": shot_engine,
                     "fps": shot_fps,
@@ -517,6 +535,9 @@ def main() -> None:
                     "frames": frames,
                     "clamped": was_clamped,
                 }
+                if spoken_text and spoken_text != text:
+                    shot_entry["tts_text"] = spoken_text
+                manifest_shots[sid] = shot_entry
             else:
                 dur = float(shot.get("duration_sec", 4.0))
                 raw_frames = align_frames(dur, shot_fps, shot_engine, pad_sec=0.0)

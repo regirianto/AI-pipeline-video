@@ -163,10 +163,10 @@
     },
     {
       "id": "seg_08_mystery",
-      "chapter_title": "RAMP THEORY — EXACT DESIGN UNKNOWN",
+      "chapter_title": "RAMP THEORY: EXACT DESIGN UNKNOWN",
       "voice": "am_michael",
       "speed": 0.97,
-      "narration": "But the exact ramp system—and every construction detail—remains debated.",
+      "narration": "But the exact ramp system, and every construction detail, remains debated.",
       "visuals": [
         {
           "id": "shot_08_ramp_theory",

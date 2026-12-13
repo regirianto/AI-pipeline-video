@@ -1,0 +1,228 @@
+{
+  "episode_id": "short03_voyager1_silence",
+  "title": "24 Days of Silence: How NASA Saved Voyager 1 From 1 Light-Day Away",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "Photorealistic cinematic science documentary reconstruction, NASA space mission realism, 35mm documentary cinematography, natural moody lighting, subtle film grain, authentic 1970s to modern aerospace engineering details, vertical 9:16 composition, no text, no watermark",
+  "negative_prompt": "sci-fi aliens, laser beams, neon cyberpunk, cartoon, anime, plastic CGI toy, deformed hands, extra fingers, distorted faces, readable random gibberish text, logos, watermarks, static frozen image",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.28,
+  "crossfade_sec": 0.16,
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.15,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 6,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "16 BILLION MILES FROM EARTH",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "Sixteen billion miles from Earth, humanity's farthest machine just went silent.",
+      "visuals": [
+        {
+          "id": "shot_01_hook",
+          "mode": "i2v_14b",
+          "seed": 6101,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic cinematic space documentary photograph of NASA Voyager 1 spacecraft drifting alone in deep pitch-black interstellar space, authentic white circular high-gain parabolic dish, wrinkled gold-foil thermal blankets, long magnetometer boom and RTG power rod, distant faint pinpoint Sun gleaming in background starfield, cold realistic hard space lighting, 35mm IMAX documentary cinematography, no text, no watermark",
+          "prompt": "Slow ominous cinematic camera gliding past the solitary golden-foil Voyager 1 spacecraft drifting steadily through pitch-black interstellar space, faint distant starlight glinting subtly across its white parabolic antenna dish",
+          "sfx_prompt": "deep sub-bass cosmic impact pulse fading into eerie cold interstellar silence and faint radio static hum",
+          "sfx_volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_02_milestone",
+      "chapter_title": "1 LIGHT-DAY FROM HOME",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "November 14, 2026. Voyager 1 went dark, days before crossing one light-day.",
+      "visuals": [
+        {
+          "id": "shot_02_light_day",
+          "mode": "i2v_14b",
+          "seed": 6102,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic space documentary wide shot looking past the silhouette edge of Voyager 1's white high-gain antenna dish toward an unimaginably distant tiny pale blue-white pinpoint of the Sun and inner solar system across endless black interstellar void, faint Milky Way dust band, realistic high-contrast space photography, 35mm documentary grain, no text, no watermark",
+          "prompt": "Slow cinematic camera pulling gently back behind Voyager 1's parabolic dish as the spacecraft drifts silently away from the tiny distant sunlit pinpoint of home across deep interstellar darkness",
+          "sfx_prompt": "low resonant cosmic drone swell with faint distant high-frequency telemetry tone cutting out abruptly",
+          "sfx_volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "seg_03_stakes",
+      "chapter_title": "48-HOUR SIGNAL DELAY",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "At light speed, one command takes 24 hours there, and 24 back.",
+      "visuals": [
+        {
+          "id": "shot_03_dsn_dish",
+          "mode": "i2v_14b",
+          "seed": 6103,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic documentary night photograph of a massive 70-meter NASA Deep Space Network parabolic radio telescope dish in the Mojave desert under a crystal clear starry night sky, subtle warm ground floodlights illuminating white steel latticework, towering antenna tilted upward toward deep space, 35mm documentary photography, authentic realism, no text, no watermark",
+          "prompt": "Slow dramatic low-angle camera tilting upward along the towering 70-meter Deep Space Network radio dish as it slews subtly under the starry desert night sky",
+          "sfx_prompt": "heavy hydraulic servo hum of a giant radio telescope dish turning slowly under quiet desert night wind",
+          "sfx_volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "seg_04_carrier",
+      "chapter_title": "ALIVE, BUT MUTE",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "In Pasadena, one faint radio tone proved Voyager was alive, just mute.",
+      "visuals": [
+        {
+          "id": "shot_04_control_room",
+          "mode": "i2v_14b",
+          "seed": 6104,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 moody photorealistic documentary photograph inside a dimly lit aerospace mission control room at night, dark blue ambient shadows, glowing amber and green oscilloscope waveform monitors displaying a single steady thin carrier signal spike without readable letters, silhouetted flight engineer viewed from behind leaning forward intently, 35mm documentary cinema lens, shallow depth of field, no readable text, no watermark",
+          "prompt": "Slow tense documentary camera pushing gently forward over the silhouetted engineer's shoulder toward the glowing mission control screen where a faint steady radio carrier spike pulses quietly",
+          "sfx_prompt": "quiet tense mission control room ambience, soft server fan hum and faint steady narrowband radio carrier beep",
+          "sfx_volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "seg_05_fds",
+      "chapter_title": "1970s COMPUTER GLITCH",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "Its 1970s Flight Data Subsystem had scrambled its internal state vectors.",
+      "visuals": [
+        {
+          "id": "shot_05_fds_hardware",
+          "mode": "i2v_14b",
+          "seed": 6105,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 macro photorealistic documentary photograph of an authentic 1970s aerospace spacecraft circuit board module, gold-plated ceramic microchips, vintage metallic capacitors, hand-laced white braided wiring harness, dramatic cold blue and warm amber directional lab lighting, razor-sharp macro depth of field, 35mm cinema grain, no readable text, no watermark",
+          "prompt": "Smooth macro documentary camera tracking slowly across the intricate 1970s gold-plated aerospace circuit board and braided wire harness as subtle cold light glints across metallic solder joints",
+          "sfx_prompt": "subtle vintage electronic relay click, faint electrical static crackle and low tense electronic hum",
+          "sfx_volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "seg_06_interrupt",
+      "chapter_title": "THE 1981 ARCHIVE",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "How do you fix a 49-year-old computer in space? Open a file from 1981.",
+      "visuals": [
+        {
+          "id": "shot_06_1981_archive",
+          "mode": "i2v_14b",
+          "seed": 6106,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic documentary close-up photograph of an engineer's hands resting on a weathered thick manila archival binder opened on a wooden desk under a warm vintage desk lamp, yellowed aged 1981 paper technical blueprints and faded geometric circuit diagrams without readable modern letters, fine dust motes in warm lamp beam, moody documentary color grading, 35mm film grain, no watermark",
+          "prompt": "Slow intimate documentary camera pushing gently downward as the engineer's hand turns a fragile yellowed page of the thick 1981 archival binder under warm desk lamp light, tiny dust motes drifting softly",
+          "sfx_prompt": "crisp dry sound of heavy aged archival paper pages turning slowly in a quiet library room",
+          "sfx_volume": 0.46
+        }
+      ]
+    },
+    {
+      "id": "seg_07_clue",
+      "chapter_title": "45-YEAR-OLD SOLUTION",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "Forty-five years earlier, the same glitch struck. Engineers used that record to reset it.",
+      "visuals": [
+        {
+          "id": "shot_07_reset_code",
+          "mode": "i2v_14b",
+          "seed": 6207,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic over-the-shoulder documentary photograph of a NASA aerospace engineer seated at a dimly lit wooden desk workstation, an open yellowed 1981 paper technical schematic binder lying completely flat on the desk surface beside a mechanical keyboard, engineer's hands resting on the keyboard facing a glowing dark computer monitor with abstract amber telemetry charts, warm desk lamp lighting, natural physics with all papers resting flat on the tabletop, 35mm documentary photography, no readable text, no watermark",
+          "prompt": "Smooth documentary camera gliding gently past the engineer typing steadily on the keyboard while comparing the yellowed 1981 schematics against the glowing workstation monitor",
+          "sfx_prompt": "focused rhythmic mechanical keyboard typing, soft paper rustle and subtle low tension room tone",
+          "sfx_volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "seg_08_wait",
+      "chapter_title": "24 DAYS OF SILENCE",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "They beamed the fix into the dark, then waited two tense days.",
+      "visuals": [
+        {
+          "id": "shot_08_twilight_wait",
+          "mode": "i2v_14b",
+          "seed": 6108,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic wide documentary photograph of giant white Deep Space Network radio dish antennas silhouetted against a deep cobalt blue twilight desert sky with first faint stars emerging, subtle desert horizon glow, vast quiet atmospheric stillness, 35mm cinematic documentary framing, no text, no watermark",
+          "prompt": "Slow contemplative camera tracking gently across the silhouetted Deep Space Network dish antennas standing motionless under the darkening cobalt twilight sky as faint stars brighten overhead",
+          "sfx_prompt": "deep atmospheric desert twilight wind with slow rhythmic distant clock-like radar pulse fading into silence",
+          "sfx_volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "seg_09_payoff",
+      "chapter_title": "SIGNAL RESTORED: DEC 8",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "On December 8, after 24 silent days, clean engineering data flooded back.",
+      "visuals": [
+        {
+          "id": "shot_09_signal_restored",
+          "mode": "i2v_14b",
+          "seed": 6109,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic documentary close-up photograph of a glowing mission control telemetry screen lighting up with crisp bright emerald-green and amber flowing live signal waveforms, warm light reflecting softly across the relieved eyes of a flight engineer watching in a dark control room, authentic NASA documentary cinematography, 35mm film grain, no readable text, no watermark",
+          "prompt": "Smooth slow push-in documentary shot as vibrant green and amber telemetry waveforms surge cleanly across the monitor screen, illuminating the flight engineer's relieved expression",
+          "sfx_prompt": "crisp triumphant digital telemetry lock chime followed by steady rhythmic incoming data stream pulses",
+          "sfx_volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_10_ending",
+      "chapter_title": "",
+      "voice": "am_michael",
+      "speed": 0.98,
+      "narration": "Voyager 1 is talking again. Science remains dark. NASA still does not know why.",
+      "visuals": [
+        {
+          "id": "shot_10_ending",
+          "mode": "i2v_14b",
+          "seed": 6110,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 photorealistic National Geographic space documentary finale photograph of the solitary Voyager 1 spacecraft growing small as it glides deeper into an endless pitch-black starfield of interstellar space, delicate sunlit rim along its white dish and gold foil body fading into cosmic darkness, vast negative space, 35mm IMAX documentary quality, no text, no watermark",
+          "prompt": "Majestic slow cinematic camera pulling steadily backward as Voyager 1 drifts smaller and quieter into the vast endless dark of interstellar space",
+          "sfx_prompt": "deep haunting low cello-like cosmic resonance fading abruptly into total silent space",
+          "sfx_volume": 0.44
+        }
+      ]
+    }
+  ]
+}

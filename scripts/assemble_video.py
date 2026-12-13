@@ -294,6 +294,17 @@ def escape_drawtext(text: str) -> str:
     )
 
 
+def sanitize_overlay_title(title: str) -> str:
+    """Remove AI-style em/en-dashes from on-screen chapter banners (Opsi 1)."""
+    clean = (title or "").strip()
+    if not clean:
+        return ""
+    clean = re.sub(r"\s*[—–]\s*", ": ", clean)
+    clean = re.sub(r"\s+-\s+", ": ", clean)
+    clean = re.sub(r":\s*:", ":", clean)
+    return clean
+
+
 def maybe_overlay_chapter_title(
     ffmpeg: str,
     in_mp4: Path,
@@ -303,7 +314,7 @@ def maybe_overlay_chapter_title(
     is_portrait: bool = False,
 ) -> Path:
     """Optionally draw a subtle documentary chapter title card on the first 3.2 seconds."""
-    title = (title or "").strip()
+    title = sanitize_overlay_title(title)
     if not title:
         return in_mp4
     safe_txt = escape_drawtext(title)
@@ -533,9 +544,48 @@ def format_srt_time(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+_DANGLING_TAIL_WORDS = {
+    "a", "an", "the", "to", "of", "in", "on", "at", "for", "with", "from", "by",
+    "and", "or", "but", "as",
+}
+
+
+def sanitize_subtitle_text(text: str) -> str:
+    """
+    Replace AI-style em-dashes, en-dashes, and spaced hyphens with natural commas,
+    while preserving standard grammatical compound hyphens (e.g. '4,500-year-old').
+    """
+    out = re.sub(r"\s+", " ", (text or "").strip())
+    if not out:
+        return ""
+    # Replace em-dash / en-dash between words/clauses (not numeric ranges like 1914-1918)
+    out = re.sub(r"(?<!\d)\s*[—–]\s*(?!\d)", ", ", out)
+    # Replace spaced hyphen between clauses (' - ') with comma
+    out = re.sub(r"\s+-\s+", ", ", out)
+    # Clean any accidental duplicate punctuation/spaces
+    out = re.sub(r",\s*,+", ", ", out)
+    out = re.sub(r"\s+([,.!?;:])", r"\1", out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _split_long_clause(words: List[str], max_words: int) -> List[str]:
+    """Split a long clause without leaving dangling articles/prepositions at cue end."""
+    out: List[str] = []
+    i = 0
+    n = len(words)
+    while i < n:
+        end = min(n, i + max_words)
+        if end < n:
+            while (end - i) > 2 and words[end - 1].lower().strip(",.;:!?\"'()") in _DANGLING_TAIL_WORDS:
+                end -= 1
+        out.append(" ".join(words[i:end]))
+        i = end
+    return out
+
+
 def chunk_subtitle_text(text: str, max_words: int = 9) -> List[str]:
-    """Break long documentary narration into crisp readable cues (<= max_words per cue)."""
-    text = re.sub(r"\s+", " ", (text or "").strip())
+    """Break long documentary narration into crisp human-edited cues (<= max_words per cue)."""
+    text = sanitize_subtitle_text(text)
     if not text:
         return []
     # First split on sentence/clause boundaries while keeping punctuation
@@ -549,8 +599,7 @@ def chunk_subtitle_text(text: str, max_words: int = 9) -> List[str]:
             if buf:
                 chunks.append(" ".join(buf))
                 buf = []
-            for i in range(0, len(words), max_words):
-                chunks.append(" ".join(words[i:i + max_words]))
+            chunks.extend(_split_long_clause(words, max_words))
         elif len(buf) + len(words) <= max_words:
             buf.extend(words)
         else:
@@ -680,10 +729,11 @@ def apply_mastering_and_beds(
     if has_burn and burn_srt_path is not None:
         esc_srt = escape_subtitles_path(burn_srt_path)
         if is_portrait:
-            # Positioned ~23% above bottom edge so YouTube Shorts HUD never covers captions
+            # Compact 1-2 line captions in 30-38% band (MarginV=86 on PlayResY=288 = 29.9%):
+            # clears YouTube Shorts bottom UI (0-26%) while keeping center hero frame (40-85%) unobstructed
             style = (
-                "FontName=Arial,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,"
-                "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=68"
+                "FontName=Arial,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,"
+                "OutlineColour=&H00000000,BorderStyle=1,Outline=1.8,Shadow=1,Alignment=2,MarginV=86,MarginL=16,MarginR=16"
             )
         else:
             style = (
