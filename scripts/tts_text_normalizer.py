@@ -222,11 +222,20 @@ def _replace_decimal(match: re.Match) -> str:
     return decimal_to_words(match.group(1), match.group(2))
 
 
+def _replace_metal_lead(match: re.Match) -> str:
+    if match.group(1) is not None:
+        word = "Led" if match.group(2)[0].isupper() else "led"
+        return f"{match.group(1)}{word}"
+    word = "Led" if match.group(3)[0].isupper() else "led"
+    return f"{word}{match.group(4)}"
+
+
+_RE_PAUSE_MARKER = re.compile(r"\[\s*\d+(?:\.\d+)?s\s+pause[^\]]*\]", re.IGNORECASE)
 _RE_FULL_DATE = re.compile(
-    rf"\b({_MONTHS_PATTERN})\s+([1-9]|[12]\d|3[01]),\s*(1\d{{3}}|20\d{{2}})\b"
+    rf"\b({_MONTHS_PATTERN})\s+([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?,\s*(1\d{{3}}|20\d{{2}})\b"
 )
 _RE_MONTH_DAY = re.compile(
-    rf"\b({_MONTHS_PATTERN})\s+([1-9]|[12]\d|3[01])\b(?!\s*(?:st|nd|rd|th)\b)"
+    rf"\b({_MONTHS_PATTERN})\s+([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\b"
 )
 _RE_ERA_YEAR = re.compile(r"\b(\d{1,2},\d{3}|\d{1,5})\s*(B\.?C\.?E\.?|B\.?C\.?|C\.?E\.?|A\.?D\.?)\b")
 _RE_DECADE = re.compile(r"\b(1\d|20)(\d)0s\b")
@@ -247,11 +256,21 @@ _RE_COMMA_NUMBER = re.compile(r"\b(\d{1,3}(?:,\d{3})+)\b")
 _RE_DECIMAL = re.compile(r"\b(\d+)\.(\d+)\b")
 _RE_PLAIN_HUNDRED_4DIGIT = re.compile(r"\b([1-9][1-9]00)\b")
 _RE_EM_DASH_GLUED = re.compile(r"(\w)[—–](\w)")
+_RE_METAL_LEAD = re.compile(
+    r"\b((?:melt|melted|melting|molten|solid|heavy|pure|liquid|toxic|dense|sheet|sheets\s+of|made\s+of)\s+)(lead)\b"
+    r"|\b(lead)(\s+(?:shielding|shields?|pipes?|piping|weights?|bullets?|shot|paint|foil|plates?|lining|casing|blocks?|bars?|ingots?|metal|oxide))\b",
+    re.IGNORECASE,
+)
+
+
+def strip_pause_markers(text: str) -> str:
+    """Remove inline [0.3s pause] / [1.8s pause for ...] markers for clean display text."""
+    return re.sub(r"\s+", " ", _RE_PAUSE_MARKER.sub(" ", text or "")).strip()
 
 
 def normalize_tts_text(text: str) -> str:
     """Normalize written English narration into natural spoken text for Kokoro-82M / Edge-TTS."""
-    out = (text or "").strip()
+    out = strip_pause_markers(text)
     if not out:
         return out
 
@@ -284,5 +303,8 @@ def normalize_tts_text(text: str) -> str:
 
     # 8. Unspaced em/en dashes (system—and -> system — and) for clean Kokoro pause
     out = _RE_EM_DASH_GLUED.sub(r"\1 — \2", out)
+
+    # 9. Heteronym disambiguation: metal 'lead' (/lɛd/) vs verb 'lead' (/liːd/)
+    out = _RE_METAL_LEAD.sub(_replace_metal_lead, out)
 
     return out

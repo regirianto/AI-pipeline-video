@@ -37,10 +37,13 @@ WORKFLOW_MAP = {
     "t2v": ROOT / "workflows" / "wf_t2v_wan22.json",
     "i2v": ROOT / "workflows" / "wf_i2v_wan22.json",
     "i2v_14b": ROOT / "workflows" / "wf_i2v_wan22_14b.json",
+    "i2v_14b_pro": ROOT / "workflows" / "wf_i2v_wan22_14b_pro.json",
+    "i2v_14b_cinema": ROOT / "workflows" / "wf_i2v_wan22_14b_cinema.json",
     "s2v": ROOT / "workflows" / "wf_s2v_talking.json",
     "ltx25_av": ROOT / "workflows" / "wf_ltx25_av.json",
     "keyframe": ROOT / "workflows" / "wf_keyframe_flux.json",
     "keyframe_zimage": ROOT / "workflows" / "wf_keyframe_z_image.json",
+    "keyframe_qwen_edit": ROOT / "workflows" / "wf_keyframe_qwen_edit.json",
     "sfx_v2a": ROOT / "workflows" / "wf_sfx_mmaudio.json",
     "sfx_t2a": ROOT / "workflows" / "wf_sfx_mmaudio_text.json",
 }
@@ -69,16 +72,98 @@ def snap_mult16(val: int, minimum: int = 256) -> int:
     return max(minimum, int(round(float(val) / 16.0)) * 16)
 
 
-def render_params_for_mode(mode: str, width: int, height: int, fps: int, item: dict) -> Tuple[int, int, int]:
+VALID_QUALITY_TIERS = {"economy", "pro", "cinema"}
+
+
+def load_default_quality_tier(config_path: Optional[Path] = None) -> str:
+    cfg_path = config_path or (ROOT / "config.yaml")
+    if cfg_path.exists():
+        for raw in cfg_path.read_text(encoding="utf-8").splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if line.startswith("quality_tier:"):
+                val = line.split(":", 1)[1].strip().strip('"').strip("'").lower()
+                if val in VALID_QUALITY_TIERS:
+                    return val
+    return "pro"
+
+
+def resolve_quality_tier(
+    episode: dict,
+    item: Optional[dict] = None,
+    cli_quality: str = "auto",
+    default_tier: str = "pro",
+) -> str:
+    """Resolve effective quality tier ('pro' = Tier 1 720p+6steps+RIFE, 'economy' = 480p+4steps)."""
+    if cli_quality and cli_quality != "auto":
+        q = cli_quality.strip().lower()
+        if q in VALID_QUALITY_TIERS:
+            return q
+    if item and item.get("quality_tier"):
+        q = str(item["quality_tier"]).strip().lower()
+        if q in VALID_QUALITY_TIERS:
+            return q
+    if episode.get("quality_tier"):
+        q = str(episode["quality_tier"]).strip().lower()
+        if q in VALID_QUALITY_TIERS:
+            return q
+    return default_tier if default_tier in VALID_QUALITY_TIERS else "pro"
+
+
+def workflow_key_for_item(mode: str, quality_tier: str = "pro") -> str:
+    if mode == "i2v_14b":
+        if quality_tier == "cinema":
+            return "i2v_14b_cinema"
+        if quality_tier == "pro":
+            return "i2v_14b_pro"
+    return mode
+
+
+def sampling_params_for_tier(mode: str, quality_tier: str = "pro", item: Optional[dict] = None) -> Dict[str, int]:
+    """Return sampler steps, split_step, and RIFE multiplier for the given mode & quality tier."""
+    item = item or {}
+    if mode == "i2v_14b":
+        if quality_tier == "cinema":
+            steps = int(item.get("steps", 20))
+            split_step = int(item.get("split_step", max(1, steps // 2)))
+            rife_mult = int(item.get("rife_multiplier", 2))
+            return {"steps": steps, "split_step": split_step, "rife_multiplier": rife_mult}
+        if quality_tier == "pro":
+            steps = int(item.get("steps", 6))
+            split_step = int(item.get("split_step", max(1, steps // 2)))
+            rife_mult = int(item.get("rife_multiplier", 2))
+            return {"steps": steps, "split_step": split_step, "rife_multiplier": rife_mult}
+        steps = int(item.get("steps", 4))
+        split_step = int(item.get("split_step", max(1, steps // 2)))
+        return {"steps": steps, "split_step": split_step, "rife_multiplier": 1}
+    return {"steps": int(item.get("steps", 4)), "split_step": 2, "rife_multiplier": 1}
+
+
+def render_params_for_mode(
+    mode: str,
+    width: int,
+    height: int,
+    fps: int,
+    item: dict,
+    quality_tier: str = "pro",
+) -> Tuple[int, int, int]:
     """Return orientation-aware safe (render_width, render_height, render_fps) for the given mode."""
     if mode == "i2v_14b":
-        # Official Wan2.2-14B 480p sweet spots: 832x480 (landscape), 480x832 (portrait), 640x640 (square)
-        if height > width:
-            def_w, def_h = 480, 832
-        elif width > height:
-            def_w, def_h = 832, 480
+        if quality_tier in ("pro", "cinema"):
+            # Tier 1 Pro / Tier 2 Cinema: native 720p (matches 720x1280 Z-Image-Turbo keyframes 1:1)
+            if height > width:
+                def_w, def_h = 720, 1280
+            elif width > height:
+                def_w, def_h = 1280, 720
+            else:
+                def_w, def_h = 960, 960
         else:
-            def_w, def_h = 640, 640
+            # Economy: 480p sweet spots: 832x480 (landscape), 480x832 (portrait), 640x640 (square)
+            if height > width:
+                def_w, def_h = 480, 832
+            elif width > height:
+                def_w, def_h = 832, 480
+            else:
+                def_w, def_h = 640, 640
         rw = snap_mult16(int(item.get("render_width", def_w)))
         rh = snap_mult16(int(item.get("render_height", def_h)))
         rfps = int(item.get("render_fps", WAN14B_FPS))
@@ -242,25 +327,56 @@ def validate_episode(ep_path: Path, allow_mixed_engines: bool = False) -> Tuple[
 
 def keyframe_wkey_for_episode(episode: dict) -> str:
     kf_eng = str(episode.get("keyframe_engine", "flux") or "flux").strip().lower()
+    if kf_eng in ("qwen_edit", "qwen_image_edit", "keyframe_qwen_edit"):
+        return "keyframe_qwen_edit"
     if kf_eng in ("z_image", "z_image_turbo", "zimage"):
         return "keyframe_zimage"
     return "keyframe"
+
+
+def resolve_subject_ref(episode: dict, item: dict) -> str:
+    """Resolve optional item.subject_ref via episode.subject_refs map or direct path."""
+    raw = str(item.get("subject_ref") or "").strip()
+    if not raw:
+        return ""
+    refs = episode.get("subject_refs") or {}
+    return str(refs.get(raw, raw)).strip()
+
+
+def keyframe_wkey_for_item(episode: dict, item: dict) -> str:
+    """Route items with subject_ref to Qwen-Image-Edit; others use episode default keyframe engine."""
+    if resolve_subject_ref(episode, item):
+        return "keyframe_qwen_edit"
+    return keyframe_wkey_for_episode(episode)
+
+
+def file_content_digest(path_str: str) -> str:
+    if not path_str:
+        return ""
+    p = resolve_local_path(path_str)
+    if not p.exists() or not p.is_file():
+        return ""
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 
 
 def required_workflow_keys(
     episode: dict,
     stage: str,
     allowed_modes: Optional[Set[str]] = None,
+    allowed_shots: Optional[Set[str]] = None,
     reuse_existing_sfx: bool = False,
     manifest_shots: Optional[Dict[str, Any]] = None,
+    cli_quality: str = "auto",
+    default_tier: str = "pro",
 ) -> List[str]:
     keys: Set[str] = set()
     m_shots = manifest_shots or {}
-    kf_wkey = keyframe_wkey_for_episode(episode)
     for item in iter_visual_items(episode):
         sid = item["id"]
         mode = item["mode"]
         if allowed_modes and mode not in allowed_modes:
+            continue
+        if allowed_shots and sid not in allowed_shots:
             continue
         st = m_shots.get(sid) or {}
         has_sfx_prompt = bool((item.get("sfx_prompt") or "").strip()) and not (item.get("sfx_ref") or "").strip()
@@ -272,9 +388,10 @@ def required_workflow_keys(
         needs_kf = mode in KEYFRAME_MODES and not item.get("image_ref") and bool(item.get("generate_keyframe_prompt"))
         kf_already_done = st.get("keyframe_status") == "done" and file_is_ready(st.get("keyframe_file"))
         if stage in ("keyframes", "all") and needs_kf and not kf_already_done:
-            keys.add(kf_wkey)
+            keys.add(keyframe_wkey_for_item(episode, item))
         if stage in ("animate", "all") and mode in GPU_VIDEO_MODES:
-            keys.add(mode)
+            q_tier = resolve_quality_tier(episode, item, cli_quality=cli_quality, default_tier=default_tier)
+            keys.add(workflow_key_for_item(mode, q_tier))
     return sorted(keys)
 
 
@@ -465,6 +582,13 @@ def main() -> int:
         help="Execution stage: keyframes (inspect first), animate (use approved keyframes), or all",
     )
     parser.add_argument("--modes", default="", help="Optional comma-separated mode filter (e.g. i2v_14b)")
+    parser.add_argument("--shots", default="", help="Optional comma-separated visual/shot ID filter (e.g. shot_01_hook)")
+    parser.add_argument(
+        "--quality",
+        choices=["auto", "pro", "cinema", "economy"],
+        default="auto",
+        help="Quality tier override: pro (720p+6steps+RIFE), cinema (720p Native 20-step cfg=3.5+RIFE), or economy (480p+4steps)",
+    )
     parser.add_argument("--reuse-existing-sfx", action="store_true", help="Keep already-generated SFX files instead of re-running MMAudio")
     parser.add_argument("--validate-only", action="store_true", help="Validate episode & workflows without executing")
     parser.add_argument("--allow-mixed-engines", action="store_true", help="Allow mixing Wan 2.2 and LTX-2.5 in one episode")
@@ -497,22 +621,28 @@ def main() -> int:
             audio_manifest_shots = {}
 
     allowed_modes: Optional[Set[str]] = {m.strip() for m in args.modes.split(",") if m.strip()} or None
+    allowed_shots: Optional[Set[str]] = {s.strip() for s in args.shots.split(",") if s.strip()} or None
+    default_tier = load_default_quality_tier()
     manifest_path = out_dir / "manifest.json"
     existing_manifest = load_manifest(manifest_path, ep_id) if manifest_path.exists() else {"episode_id": ep_id, "shots": {}}
 
     if args.validate_only:
         modes = [v["mode"] for v in visuals]
         fmt = f"segments({len(episode['segments'])})" if episode.get("segments") else "shots"
+        eff_ep_tier = resolve_quality_tier(episode, None, cli_quality=args.quality, default_tier=default_tier)
         wkeys = required_workflow_keys(
             episode,
             args.stage,
             allowed_modes=allowed_modes,
+            allowed_shots=allowed_shots,
             reuse_existing_sfx=args.reuse_existing_sfx,
             manifest_shots=existing_manifest.get("shots", {}),
+            cli_quality=args.quality,
+            default_tier=default_tier,
         )
         print(
             f"VALIDATE OK: episode='{ep_id}' | format={fmt} | engine='{episode.get('engine', 'auto')}' | "
-            f"visuals={len(modes)} ({modes}) | {width}x{height}@{fps}fps"
+            f"quality_tier='{eff_ep_tier}' | visuals={len(modes)} ({modes}) | {width}x{height}@{fps}fps"
         )
         print(f"WORKFLOWS OK: {len(WORKFLOW_MAP)} templates verified (stage='{args.stage}' uses {wkeys}).")
         return 0
@@ -524,25 +654,44 @@ def main() -> int:
         episode,
         args.stage,
         allowed_modes=allowed_modes,
+        allowed_shots=allowed_shots,
         reuse_existing_sfx=args.reuse_existing_sfx,
         manifest_shots=manifest.get("shots", {}),
+        cli_quality=args.quality,
+        default_tier=default_tier,
     )
     if wf_keys and not args.skip_preflight:
         preflight_validate_comfyui(args.comfy_url, wf_keys)
 
     total_items = len(visuals)
-    for idx, item in enumerate(visuals, 1):
+    pending_sfx_jobs: List[Dict[str, Any]] = []
+    ran_gpu_video = False
+    uploaded_subject_refs: Dict[str, str] = {}
+    last_kf_wkey: Optional[str] = None
+    ordered_visuals = list(enumerate(visuals, 1))
+    if args.stage == "keyframes":
+        # 2-Phase Stage A: run Z-Image/FLUX T2I keyframes first, then Qwen-Image-Edit subject_ref keyframes
+        # (prevents VRAM thrashing AND allows Qwen shots to reference keyframes generated in sub-pass A1)
+        ordered_visuals.sort(key=lambda pair: 1 if keyframe_wkey_for_item(episode, pair[1]) == "keyframe_qwen_edit" else 0)
+    for idx, item in ordered_visuals:
         sid = item["id"]
         mode = item["mode"]
         if allowed_modes and mode not in allowed_modes:
             print(f"[{idx}/{total_items}] [FILTER/SKIP] {sid} (mode={mode} not in {sorted(allowed_modes)})")
             continue
+        if allowed_shots and sid not in allowed_shots:
+            print(f"[{idx}/{total_items}] [FILTER/SKIP] {sid} (shot not in {sorted(allowed_shots)})")
+            continue
         seed = int(item.get("seed", 1000 + idx))
         shot_state = manifest["shots"].setdefault(sid, {"mode": mode})
         shot_state["mode"] = mode
 
-        # Determine mode-specific render dimensions & dynamic aligned frames
-        r_width, r_height, r_fps = render_params_for_mode(mode, width, height, fps, item)
+        # Determine mode-specific render dimensions, sampling tier & dynamic aligned frames
+        q_tier = resolve_quality_tier(episode, item, cli_quality=args.quality, default_tier=default_tier)
+        r_width, r_height, r_fps = render_params_for_mode(mode, width, height, fps, item, quality_tier=q_tier)
+        s_params = sampling_params_for_tier(mode, quality_tier=q_tier, item=item)
+        out_fps = r_fps * int(s_params["rife_multiplier"])
+        wf_key = workflow_key_for_item(mode, q_tier)
         am = audio_manifest_shots.get(sid, {})
         if am.get("frames") and (int(am.get("fps", fps)) == r_fps):
             frames = int(am["frames"])
@@ -578,7 +727,8 @@ def main() -> int:
                 else:
                     char_key = item.get("character_ref", "")
                     char_ref_path = character_refs.get(char_key, char_key) if char_key else ""
-                    kf_wkey = keyframe_wkey_for_episode(episode)
+                    subj_ref_str = resolve_subject_ref(episode, item)
+                    kf_wkey = keyframe_wkey_for_item(episode, item)
                     kf_width, kf_height = keyframe_params_for_item(width, height, mode, item)
                     kf_prompt = compose_item_prompt(style_prefix, item, item["generate_keyframe_prompt"])
                     kf_hash_payload: Dict[str, Any] = {
@@ -590,6 +740,9 @@ def main() -> int:
                     }
                     if kf_wkey != "keyframe":
                         kf_hash_payload["keyframe_wkey"] = kf_wkey
+                    if subj_ref_str:
+                        kf_hash_payload["subject_ref"] = subj_ref_str
+                        kf_hash_payload["subject_ref_digest"] = file_content_digest(subj_ref_str)
                     kf_hash = compute_hash(kf_hash_payload)
                     default_kf_file = kf_dir / f"{sid}_keyframe.png"
 
@@ -603,26 +756,42 @@ def main() -> int:
                             resolved_keyframe_path = resolve_local_path(shot_state["keyframe_file"])
                             print(f"[{idx}/{total_items}] [RESUME/SKIP KEYFRAME] {sid} -> {resolved_keyframe_path.name}")
                         else:
-                            print(f"[{idx}/{total_items}] Generating keyframe for {sid} (engine={kf_wkey}, mode={mode}, {kf_width}x{kf_height}, seed={seed})...")
-                            kf_wf = json.loads(WORKFLOW_MAP[kf_wkey].read_text(encoding="utf-8"))
-                            kf_patched = patch_placeholders(kf_wf, {
+                            if last_kf_wkey is not None and last_kf_wkey != kf_wkey:
+                                print(f"  [stage A switch] Unloading {last_kf_wkey} before loading {kf_wkey}...")
+                                free_comfy_memory(args.comfy_url)
+                            patch_map: Dict[str, Any] = {
                                 "PROMPT": kf_prompt,
                                 "WIDTH": kf_width,
                                 "HEIGHT": kf_height,
                                 "SEED": seed,
                                 "FILENAME_PREFIX": f"{sid}_keyframe",
-                            })
+                            }
+                            if kf_wkey == "keyframe_qwen_edit":
+                                if not subj_ref_str:
+                                    raise ValueError(f"Visual '{sid}' uses keyframe_qwen_edit but has no 'subject_ref'.")
+                                subj_path = resolve_local_path(subj_ref_str)
+                                if not subj_path.exists():
+                                    raise FileNotFoundError(f"Visual '{sid}' subject_ref not found: {subj_path}")
+                                cache_key = str(subj_path.resolve())
+                                if cache_key not in uploaded_subject_refs:
+                                    uploaded_subject_refs[cache_key] = upload_file_to_comfy(args.comfy_url, subj_path)
+                                patch_map["REF_IMAGE"] = uploaded_subject_refs[cache_key]
+                            print(f"[{idx}/{total_items}] Generating keyframe for {sid} (engine={kf_wkey}, mode={mode}, {kf_width}x{kf_height}, seed={seed})...")
+                            kf_wf = json.loads(WORKFLOW_MAP[kf_wkey].read_text(encoding="utf-8"))
+                            kf_patched = patch_placeholders(kf_wf, patch_map)
                             kf_files = queue_and_download(args.comfy_url, kf_patched, kf_dir, f"{sid}_keyframe")
                             if not kf_files:
                                 raise RuntimeError(f"Keyframe generation produced no image for {sid}")
                             resolved_keyframe_path = kf_files[0]
+                            last_kf_wkey = kf_wkey
                             shot_state["keyframe_status"] = "done"
                             shot_state["keyframe_hash"] = kf_hash
                             shot_state["keyframe_file"] = str(resolved_keyframe_path.relative_to(ROOT)).replace("\\", "/")
                             save_manifest_atomic(manifest_path, manifest)
                             print(f"  [saved keyframe] {shot_state['keyframe_file']}")
-                            if mode == "i2v_14b":
+                            if args.stage == "all" and mode == "i2v_14b":
                                 free_comfy_memory(args.comfy_url)
+                                last_kf_wkey = None
                     else:
                         cand = resolve_local_path(shot_state["keyframe_file"]) if shot_state.get("keyframe_file") else default_kf_file
                         if not cand.exists():
@@ -662,6 +831,12 @@ def main() -> int:
 
                 vid_hash = compute_hash({
                     "mode": mode,
+                    "workflow": wf_key,
+                    "quality_tier": q_tier,
+                    "steps": s_params["steps"],
+                    "split_step": s_params["split_step"],
+                    "rife_multiplier": s_params["rife_multiplier"],
+                    "output_fps": out_fps,
                     "prompt": full_prompt,
                     "negative_prompt": neg_prompt,
                     "width": r_width,
@@ -682,9 +857,11 @@ def main() -> int:
                     resolved_video_path = resolve_local_path(shot_state["video_file"])
                     print(f"[{idx}/{total_items}] [RESUME/SKIP VIDEO] {sid} -> {shot_state['video_file']}")
                 else:
+                    rife_tag = f" -> RIFE {s_params['rife_multiplier']}x ({out_fps}fps)" if s_params["rife_multiplier"] > 1 else ""
                     print(
                         f"[{idx}/{total_items}] Animating {sid} "
-                        f"(mode={mode}, {r_width}x{r_height}, frames={frames}f / {frames / r_fps:.2f}s @ {r_fps}fps)..."
+                        f"(mode={wf_key}, tier={q_tier}, {r_width}x{r_height}, steps={s_params['steps']}, "
+                        f"frames={frames}f / {frames / r_fps:.2f}s @ {r_fps}fps{rife_tag})..."
                     )
 
                     uploaded_ref_name = ""
@@ -696,7 +873,7 @@ def main() -> int:
                     if audio_path is not None:
                         uploaded_audio_name = upload_file(args.comfy_url, audio_path, mime_type="audio/wav")
 
-                    wf_template = json.loads(WORKFLOW_MAP[mode].read_text(encoding="utf-8"))
+                    wf_template = json.loads(WORKFLOW_MAP[wf_key].read_text(encoding="utf-8"))
                     wf_patched = patch_placeholders(copy.deepcopy(wf_template), {
                         "PROMPT": full_prompt,
                         "NEGATIVE_PROMPT": neg_prompt,
@@ -704,6 +881,10 @@ def main() -> int:
                         "HEIGHT": r_height,
                         "FRAMES": frames,
                         "FPS": r_fps,
+                        "OUTPUT_FPS": out_fps,
+                        "STEPS": s_params["steps"],
+                        "SPLIT_STEP": s_params["split_step"],
+                        "RIFE_MULTIPLIER": s_params["rife_multiplier"],
                         "SEED": seed,
                         "IMAGE_NAME": uploaded_ref_name,
                         "AUDIO_NAME": uploaded_audio_name,
@@ -716,15 +897,17 @@ def main() -> int:
                         raise RuntimeError(f"Video generation produced no output file for {sid}")
 
                     resolved_video_path = saved[0]
+                    ran_gpu_video = True
                     shot_state["video_status"] = "done"
                     shot_state["video_hash"] = vid_hash
+                    shot_state["quality_tier"] = q_tier
                     shot_state["frames"] = frames
-                    shot_state["fps"] = r_fps
+                    shot_state["fps"] = out_fps
                     shot_state["video_file"] = str(resolved_video_path.relative_to(ROOT)).replace("\\", "/")
                     save_manifest_atomic(manifest_path, manifest)
                     print(f"  [saved video] {shot_state['video_file']} (manifest updated)")
 
-        # ---- STAGE 2B: OPTIONAL MMAUDIO SFX / FOLEY (Video-to-Audio synced OR Text-to-Audio) ----
+        # ---- QUEUE STAGE 2B: DEFER MMAUDIO SFX UNTIL ALL VIDEOS FINISH (ZERO WAN<->MMAUDIO THRASHING) ----
         sfx_prompt = (item.get("sfx_prompt") or "").strip()
         if sfx_prompt and not (item.get("sfx_ref") or "").strip():
             if (
@@ -752,27 +935,47 @@ def main() -> int:
             ):
                 print(f"  [RESUME/SKIP SFX] {sid} -> {shot_state['sfx_file']}")
             else:
-                print(f"  [SFX/{sfx_wkey}] Generating MMAudio foley for {sid} ({sfx_dur:.2f}s)...")
-                uploaded_vid_name = ""
-                if sfx_wkey == "sfx_v2a" and resolved_video_path is not None:
-                    uploaded_vid_name = upload_file(args.comfy_url, resolved_video_path, mime_type="video/mp4")
-                sfx_wf = json.loads(WORKFLOW_MAP[sfx_wkey].read_text(encoding="utf-8"))
-                sfx_patched = patch_placeholders(copy.deepcopy(sfx_wf), {
-                    "VIDEO_NAME": uploaded_vid_name,
-                    "DURATION": sfx_dur,
-                    "SEED": seed,
-                    "SFX_PROMPT": sfx_prompt,
-                    "FILENAME_PREFIX": f"{sid}_sfx",
+                pending_sfx_jobs.append({
+                    "sid": sid,
+                    "seed": seed,
+                    "sfx_prompt": sfx_prompt,
+                    "sfx_dur": sfx_dur,
+                    "sfx_wkey": sfx_wkey,
+                    "sfx_hash": sfx_hash,
+                    "video_path": resolved_video_path,
+                    "shot_state": shot_state,
                 })
-                sfx_saved = queue_and_download(args.comfy_url, sfx_patched, sfx_dir, sid)
-                if not sfx_saved:
-                    raise RuntimeError(f"MMAudio SFX generation produced no audio file for {sid}")
-                shot_state["sfx_status"] = "done"
-                shot_state["sfx_hash"] = sfx_hash
-                shot_state["sfx_mode"] = sfx_wkey
-                shot_state["sfx_file"] = str(sfx_saved[0].relative_to(ROOT)).replace("\\", "/")
-                save_manifest_atomic(manifest_path, manifest)
-                print(f"  [saved sfx] {shot_state['sfx_file']} (manifest updated)")
+
+    if pending_sfx_jobs:
+        if ran_gpu_video:
+            print(f"\n[stage 2b] Unloading video models once before batching {len(pending_sfx_jobs)} MMAudio SFX job(s)...")
+            free_comfy_memory(args.comfy_url)
+        for s_idx, job in enumerate(pending_sfx_jobs, 1):
+            sid = job["sid"]
+            sfx_wkey = job["sfx_wkey"]
+            sfx_dur = job["sfx_dur"]
+            print(f"  [SFX {s_idx}/{len(pending_sfx_jobs)} | {sfx_wkey}] Generating MMAudio foley for {sid} ({sfx_dur:.2f}s)...")
+            uploaded_vid_name = ""
+            if sfx_wkey == "sfx_v2a" and job["video_path"] is not None:
+                uploaded_vid_name = upload_file(args.comfy_url, job["video_path"], mime_type="video/mp4")
+            sfx_wf = json.loads(WORKFLOW_MAP[sfx_wkey].read_text(encoding="utf-8"))
+            sfx_patched = patch_placeholders(copy.deepcopy(sfx_wf), {
+                "VIDEO_NAME": uploaded_vid_name,
+                "DURATION": sfx_dur,
+                "SEED": job["seed"],
+                "SFX_PROMPT": job["sfx_prompt"],
+                "FILENAME_PREFIX": f"{sid}_sfx",
+            })
+            sfx_saved = queue_and_download(args.comfy_url, sfx_patched, sfx_dir, sid)
+            if not sfx_saved:
+                raise RuntimeError(f"MMAudio SFX generation produced no audio file for {sid}")
+            st = job["shot_state"]
+            st["sfx_status"] = "done"
+            st["sfx_hash"] = job["sfx_hash"]
+            st["sfx_mode"] = sfx_wkey
+            st["sfx_file"] = str(sfx_saved[0].relative_to(ROOT)).replace("\\", "/")
+            save_manifest_atomic(manifest_path, manifest)
+            print(f"  [saved sfx] {st['sfx_file']} (manifest updated)")
 
     if args.stage == "keyframes":
         print(f"Keyframes stage complete! Inspect images in: {kf_dir}")

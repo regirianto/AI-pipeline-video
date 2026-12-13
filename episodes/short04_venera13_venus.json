@@ -1,0 +1,272 @@
+{
+  "episode_id": "short04_venera13_venus",
+  "title": "Venera 13: 127 Minutes on Venus",
+  "channel": "Uncharted Time",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "quality_tier": "cinema",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "style_prefix": "cinematic hard sci-fi documentary, 1982 Soviet space engineering aesthetic, dense overcast yellow-amber sulfuric haze, dry matte dark charcoal basalt rock shadows, uniformly diffused opaque orange-ochre sky, weathered matte dark-olive-gray titanium textures, subtle atmospheric heat shimmer, 35mm film grain, slow steady camera movement, unmanned robotic mission",
+  "negative_prompt": "people, humans, astronauts, faces, hands, crowds, apollo lunar module, gold foil, mylar foil, tripod landing legs, landing struts, rubber tires, aircraft wheels, wheels, molten lava, lava rivers, magma, flames, fire, burning, explosion, mushroom cloud, sparks, glowing cracks, glowing embers, sun disc, visible sun, bright orb in sky, planets in sky, parabolic satellite dish, radar dish, giant gears, modern sci-fi aliens, blue sky, earth trees, cartoon, anime, plastic CGI toy, neon cyberpunk, text, letters, logos, watermarks, static frozen image",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.2,
+  "crossfade_sec": 0.16,
+  "segment_crossfade_sec": 0.45,
+  "ambient_bed_path": "assets/ambient_venus_rumble.wav",
+  "ambient_volume": 0.1,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.1,
+  "sfx_lowpass_hz": 4200,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 4,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.4,
+  "end_audio_fade_sec": 2.0,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "MARCH 1, 1982 · VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "This spacecraft was built to survive 32 minutes on Venus before being crushed to death. [0.3s pause] Instead, it refused to die.",
+      "visuals": [
+        {
+          "id": "shot_01_descent",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7401,
+          "weight": 0.58,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 dramatic wide low-angle aerial documentary photograph looking upward through endless thick swirling yellow-orange sulfuric storm clouds high in the upper atmosphere of Venus, an authentic 1982 Soviet Venera 13 unmanned space lander plunging downward through dense golden-amber cloud layers with faint distant white lightning glowing deep inside the storm clouds, compact matte dark-olive-gray bolted titanium spherical hull encircled by its wide flat circular metal aerodynamic drag-brake disc collar and wide flat circular toothed steel base ring underneath, completely surrounded from top to bottom of frame by deep endless opaque amber sulfuric clouds and storm mist, weathered monochrome dark industrial Soviet spacecraft metal, 35mm documentary space cinematography, subtle atmospheric film grain",
+          "prompt": "Wide low-angle shot looking upward through endless dense swirling yellow-orange sulfuric storm clouds as the authentic matte dark-olive-gray Soviet Venera 13 space lander plunges steadily downward through thick golden-amber cloud banks, faint distant lightning flickering softly deep inside the surrounding storm mist, dense opaque amber clouds rushing upward past its wide flat circular metal aerodynamic drag-brake disc collar and dark spherical hull, slow smooth camera tilt down following the falling spacecraft through endless clouds, cinematic hard sci-fi documentary, 35mm film grain, slow steady camera movement",
+          "sfx_prompt": "deep low atmospheric sulfuric storm rumble and muffled distant thunder in dense planetary atmosphere",
+          "sfx_volume": 0.44
+        },
+        {
+          "id": "shot_01b_heatshield",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7311,
+          "weight": 0.42,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 dramatic mid-air close-up photograph of an authentic 1982 Soviet Venera 13 unmanned descent lander suspended high inside endless thick swirling golden-amber sulfuric clouds, compact matte dark-olive-gray bolted titanium spherical hull encircled by a wide flat circular metal aerodynamic drag-brake disc collar and a flat circular toothed steel base ring underneath, completely surrounded by dense opaque orange cloud mist from top to bottom of frame, weathered matte metal rivets and dark thermal insulation, 35mm documentary space cinematography, subtle atmospheric grain",
+          "prompt": "Slow steady push-in on the matte dark-olive-gray bolted titanium Soviet Venera 13 lander descending smoothly straight downward through endless thick swirling amber sulfuric clouds, dense golden-orange cloud layers rushing past the flat circular metal aerodynamic drag-brake disc collar, steady controlled atmospheric descent, cinematic hard sci-fi documentary, 35mm film grain, slow steady camera movement",
+          "sfx_prompt": "deep resonant metallic hull vibration inside heavy rushing planetary atmosphere",
+          "sfx_volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "seg_02_parachute",
+      "chapter_title": "MARCH 1, 1982 · VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "On March 1st, 1982, Soviet probe Venera 13 dropped its parachute thirty miles up—",
+      "pad_sec": 0.1,
+      "visuals": [
+        {
+          "id": "shot_02_parachute_drop",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7302,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 medium aerial documentary shot high inside thick endless orange-amber sulfuric cloud banks on Venus, an authentic 1982 Soviet Venera 13 space lander in the lower-center frame already cleanly detached and falling freely below a crumpled beige fabric parachute canopy drifting far away upward into the upper hazy orange clouds, distinct empty misty gap between the rising detached parachute above and the falling spacecraft below, authentic compact matte dark-olive-gray spherical titanium hull with its wide flat circular metal aerodynamic drag-brake disc collar on top and wide flat circular steel landing ring at bottom, surrounded entirely by dense opaque yellow-amber mist in every direction, 35mm documentary space photography",
+          "prompt": "Medium tracking shot high inside endless opaque amber sulfuric clouds as the pyrotechnic latch releases, the thin shroud lines snap cleanly free, and the beige fabric parachute canopy detaches and drifts steadily upward away into the misty upper clouds while the Soviet Venera 13 lander sinks calmly downward using only its wide flat circular metal aerodynamic drag-brake disc collar, smooth controlled descent through thick featureless orange fog, static tracking shot, cinematic hard sci-fi documentary, 35mm film grain, slow steady camera movement",
+          "sfx_prompt": "crisp muffled mechanical latch release click followed by heavy low-pass rushing planetary wind whoosh",
+          "sfx_volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "seg_03_touchdown",
+      "chapter_title": "MARCH 1, 1982 · VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "—because Venus's air is so thick, the lander simply sank like a stone in water.",
+      "visuals": [
+        {
+          "id": "shot_03_touchdown",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7303,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 dramatic low ground-level documentary photograph on Venus showing an authentic 1982 Soviet Venera 13 space lander descending vertically just inches above dry dark matte charcoal-gray cracked basalt rock slabs, compact matte dark-olive-gray bolted titanium spherical body with a wide flat circular metal aerodynamic drag-brake disc collar around its top, a short vertical spiral helical antenna mast, and a wide flat horizontal circular toothed steel landing ring attached firmly to its bottom, soft low clouds of fine dry dark gray-brown rock dust puffing outward beneath the flat steel base ring inside thick uniformly hazy yellow-amber fog, overcast opaque orange sky, dry solid dark stone ground, 35mm documentary photography",
+          "prompt": "Low ground-level locked camera shot as the entire matte dark-olive-gray Soviet Venera 13 space lander settles gently and squarely downward onto dry dark matte charcoal basalt rock slabs, its attached wide flat horizontal circular steel base ring making firm contact with the dry stone and kicking up a slow billowing ring of fine dry gray-brown dust in thick hazy amber fog, subtle camera micro-vibration on touchdown, cinematic hard sci-fi documentary, 35mm film grain, steady locked camera",
+          "sfx_prompt": "one heavy muffled deep metallic thud on solid dry rock with settling fine gravel and dense atmospheric wind",
+          "sfx_volume": 0.52
+        }
+      ]
+    },
+    {
+      "id": "seg_04_environment",
+      "chapter_title": "MARCH 1, 1982 · VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "Outside: 855 degrees—hot enough to melt lead. Pressure like three thousand feet underwater.",
+      "visuals": [
+        {
+          "id": "shot_04_pressure_sphere",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7304,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 medium documentary photograph of an authentic 1982 Soviet Venera 13 space lander resting completely stationary on a flat desolate alien plain of dry solid matte charcoal-gray broken basalt stone slabs and dusty muted ochre-brown soil on Venus, compact matte dark-olive-gray bolted titanium spherical pressure body sitting on its wide flat horizontal circular toothed steel landing ring base, wide flat circular metal aerodynamic drag-brake disc collar around the top and short vertical spiral helical antenna mast, overcast uniformly diffused opaque yellow-amber hazy sky stretching down to a flat barren dark rock horizon, completely dry solid dark rock surface, 35mm documentary cinematography",
+          "prompt": "Slow steady dolly-in on the stationary matte dark-olive-gray Soviet Venera 13 space lander sitting completely still on the dry flat alien plain of dark matte charcoal basalt slabs, subtle waves of transparent atmospheric heat distortion shimmering gently across the distant hazy amber horizon under an oppressive overcast yellow-orange sky, dry solid rock ground completely calm and motionless, cinematic hard sci-fi documentary, 35mm film grain, slow steady camera movement",
+          "sfx_prompt": "subtle deep titanium hull creaking and groaning slowly under extreme atmospheric pressure",
+          "sfx_volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "seg_05_venus_audio",
+      "chapter_title": "FIRST SOUND FROM VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "bgm_mute": true,
+      "ambient_mute": true,
+      "narration": "Then, its lens cap popped off—and it recorded the first sound ever heard from another world. [1.8s pause for Venus audio showcase]",
+      "visuals": [
+        {
+          "id": "shot_05_lens_cap",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7305,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 tight macro documentary close-up of the side of a weathered matte dark-olive-gray bolted titanium 1982 Soviet Venera 13 spacecraft hull, focusing on a small recessed circular heavy-bolted quartz glass camera porthole covered tightly by a small round flat dark-steel protective lens cap held by a tiny metallic spring latch, dry dark basalt gravel and muted dusty ochre soil dimly visible in the blurred lower background under overcast hazy amber Venus light, industrial 1980s Soviet mechanical hardware, 35mm macro film photography",
+          "prompt": "Locked tripod tight macro shot of the bolted circular camera housing on the matte dark-olive-gray Soviet spacecraft hull as the tiny spring latch clicks open and only the small round flat metal lens cap pops off cleanly and tumbles downward out of frame, revealing the sealed recessed dark quartz glass camera lens which stays completely closed and rigidly bolted inside the hull, subtle amber dust haze in background, cinematic hard sci-fi documentary, 35mm film grain, locked tripod shot",
+          "sfx_ref": "assets/sfx_venus_surface_audio.wav",
+          "sfx_volume": 0.78
+        }
+      ]
+    },
+    {
+      "id": "seg_06_panorama",
+      "chapter_title": "127 MINUTES ON VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "narration": "While heat crept toward its circuits, it sent back the first color panoramas of Venus—a scorched, volcanic wasteland.",
+      "visuals": [
+        {
+          "id": "shot_06_panorama",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 7106,
+          "weight": 0.54,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 eye-level panoramic documentary shot across an eerie desolate alien plain of flat dark broken volcanic basalt slabs and reddish-brown dust on Venus under a thick glowing yellow-orange sulfuric sky, scorched metallic lander tooth edge faintly visible at bottom edge, cinematic hard sci-fi documentary, 1980s Soviet space engineering aesthetic, dense sulfuric amber haze, pitch dark volcanic basalt shadows, harsh diffused orange sky, scorched metallic titanium textures, subtle heat distortion shimmer, 35mm film grain, zero people, zero human faces, no text, no watermark",
+          "prompt": "Eye-level panoramic sweeping shot across an eerie desolate plain of flat dark basalt slabs and reddish-brown dust under a thick glowing yellow-orange sky, slow horizontal pan right, cinematic hard sci-fi documentary, 1980s Soviet space engineering aesthetic, dense sulfuric amber haze, pitch dark volcanic basalt shadows, harsh diffused orange sky, scorched metallic titanium textures, subtle heat distortion shimmer, 35mm film grain, slow steady camera movement, zero people, zero human faces, no text, no watermark",
+          "sfx_prompt": "eerie desolate low-frequency Venus surface wind sweeping across flat volcanic basalt slabs",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_06b_wasteland",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7316,
+          "weight": 0.46,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 wide eye-level documentary landscape photograph across an empty barren plain of dry flat layered matte charcoal-gray basalt rock slabs and dusty ochre-brown dirt stretching toward a flat misty horizon on Venus, uniformly overcast opaque pale-amber and dull mustard-yellow featureless cloud sky from horizon to top edge, quiet solid cold-looking dark stone slabs with dry brownish dust between stones, realistic 1982 Venera panorama documentary color grading, 35mm film grain",
+          "prompt": "Slow smooth horizontal pan right across the completely dry flat barren plain of matte dark charcoal basalt stone slabs and dusty brownish-ochre soil under a uniformly overcast opaque pale-amber featureless cloud blanket, subtle transparent heat shimmer near the misty flat horizon, completely empty desolate wasteland, cinematic hard sci-fi documentary, 35mm film grain, slow steady horizontal pan",
+          "sfx_prompt": "low haunting planetary wind drifting across desolate dry dark basalt rocks",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_07_drill",
+      "chapter_title": "127 MINUTES ON VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "sfx_lowpass_hz": 1800,
+      "narration": "It even drilled into the alien rock, passing minute 32... [0.3s pause] minute 60... [0.3s pause] minute 100.",
+      "visuals": [
+        {
+          "id": "shot_07_soil_drill",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 7107,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 close-up mechanical shot of a rugged vintage 1980s Soviet steel soil-drill arm extending downward from a scorched metallic spacecraft hull, drill bit pressing into dark fractured volcanic basalt rock surrounded by dark dust particles, cinematic hard sci-fi documentary, 1980s Soviet space engineering aesthetic, dense sulfuric amber haze, pitch dark volcanic basalt shadows, harsh diffused orange sky, scorched metallic titanium textures, subtle heat distortion shimmer, 35mm film grain, zero people, zero human faces, no text, no watermark",
+          "prompt": "Close-up mechanical shot of the rugged vintage Soviet steel soil-drill arm extending downward from the metallic lander, grinding steadily into dark fractured volcanic rock and kicking up tiny puffs of dark dust, locked tripod shot, cinematic hard sci-fi documentary, 1980s Soviet space engineering aesthetic, dense sulfuric amber haze, pitch dark volcanic basalt shadows, harsh diffused orange sky, scorched metallic titanium textures, subtle heat distortion shimmer, 35mm film grain, slow steady camera movement, zero people, zero human faces, no text, no watermark",
+          "sfx_prompt": "muffled low mechanical drill motor grinding steadily into hard rock with soft rhythmic telemetry sonar ticks",
+          "sfx_volume": 0.18
+        }
+      ]
+    },
+    {
+      "id": "seg_08_signal_died",
+      "chapter_title": "127 MINUTES ON VENUS",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "pad_sec": 0.25,
+      "tail_silence_sec": 1.25,
+      "narration": "For 127 minutes, the titanium sphere outlived every calculation. [0.4s pause] Then, the heat finally won. The signal died.",
+      "visuals": [
+        {
+          "id": "shot_08_heat_won",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7308,
+          "weight": 0.55,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 wide somber atmospheric documentary photograph of the lone authentic 1982 Soviet Venera 13 space lander sitting completely motionless on a vast dry flat plain of matte dark charcoal basalt rock slabs on Venus, compact matte dark-olive-gray bolted titanium spherical body resting on its wide flat horizontal circular toothed steel base ring with its wide flat circular metal aerodynamic drag-brake disc collar around the top and short vertical spiral helical antenna mast, thick murky yellow-amber sulfuric fog closing in quietly around its dark silhouette under an overcast featureless orange sky, 35mm documentary cinematography",
+          "prompt": "Slow steady dolly-out wide shot moving gently away from the lone matte dark-olive-gray Soviet Venera 13 lander sitting completely motionless and silent on the vast dry dark basalt plain as dense murky amber sulfuric haze drifts slowly across the frame and gradually softens its dark metallic silhouette, completely calm motionless spacecraft, cinematic hard sci-fi documentary, 35mm film grain, slow steady pull-back",
+          "sfx_prompt": "faint quiet dying narrowband radio carrier ping slowly fading down into muffled sulfuric haze",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_08b_silence_fade",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7318,
+          "weight": 0.45,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 quiet moody close-up silhouette of the upper half of an authentic 1982 Soviet Venera 13 lander standing completely lifeless in thick murky amber-brown sulfuric fog on Venus, focusing on the dark shadowed matte titanium spherical dome, the wide flat horizontal circular metal aerodynamic drag-brake disc collar, and the short vertical spiral helical coil antenna rising into dim overcast orange haze, heavy quiet shadows, deeply somber still documentary framing, 35mm film grain",
+          "prompt": "Locked tripod quiet shot of the shadowed dark-olive-gray titanium dome, flat aerodynamic metal collar, and short vertical spiral coil antenna of the silent Venera 13 lander standing completely still and lifeless while thin murky amber sulfuric mist drifts slowly past in the background, totally peaceful motionless spacecraft with calm dim overcast lighting, cinematic hard sci-fi documentary, 35mm film grain, locked tripod shot",
+          "sfx_prompt": "ultra-quiet faint dying narrowband radio hum softly fading away into calm planetary stillness",
+          "sfx_volume": 0.18
+        }
+      ]
+    },
+    {
+      "id": "seg_09_still_there",
+      "chapter_title": "44 YEARS LATER",
+      "voice": "am_michael",
+      "speed": 0.98,
+      "pad_sec": 0.6,
+      "narration": "Over forty years later, no probe has lasted longer on Venus. [0.4s pause] And Venera 13 is still sitting there.",
+      "visuals": [
+        {
+          "id": "shot_09_still_there",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "seed": 7309,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Vertical 9:16 extreme wide high-angle aerial documentary photograph looking down across an immense desolate flat plain of dry matte dark charcoal basalt rock slabs and dusty brownish-ochre soil on Venus, a tiny lone weathered dark-olive-gray 1982 Soviet Venera 13 lander with its flat circular metal base ring and flat circular top aerodynamic collar resting completely motionless and silent in the lower center of the vast barren landscape, enveloped by endless hazy dim orange-amber twilight fog fading into an overcast featureless sky, haunting lonely scale, 35mm documentary cinematography",
+          "prompt": "Extreme wide high-angle aerial shot slowly pulling backward and rising smoothly away from the tiny silent dark-olive-gray Soviet Venera 13 lander sitting completely motionless alone on the vast dry dark basalt rock plain as endless thick dim amber-orange sulfuric fog slowly stretches across the desolate alien horizon, haunting quiet finale, cinematic hard sci-fi documentary, 35mm film grain, slow steady aerial pull-back",
+          "sfx_prompt": "quiet deep sub-bass planetary ambient wind slowly fading away into eternal orange twilight stillness",
+          "sfx_volume": 0.3
+        }
+      ]
+    }
+  ]
+}

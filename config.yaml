@@ -27,6 +27,7 @@ models:
 defaults:
   resolution: [1280, 720]
   fps: 24
+  quality_tier: "pro"
   language: "en"
   default_voice: "af_sky"
   audio_pad_sec: 0.40

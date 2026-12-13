@@ -104,6 +104,40 @@ class TestTtsTextNormalizer(unittest.TestCase):
             "How do you repair a forty-nine year old computer from the nineteen seventies? Open a file from nineteen eighty-one.",
         )
 
+    def test_ordinal_dates_and_pause_tags_venera(self) -> None:
+        self.assertEqual(
+            normalize_tts_text("On March 1st, 1982, Soviet probe Venera 13 dropped its parachute."),
+            "On March first, nineteen eighty-two, Soviet probe Venera 13 dropped its parachute.",
+        )
+        self.assertEqual(
+            normalize_tts_text("Built to survive 32 minutes. [0.3s pause] Instead, it refused to die."),
+            "Built to survive 32 minutes. Instead, it refused to die.",
+        )
+        import generate_audio
+        chunks = generate_audio.parse_pause_chunks(
+            "Passing minute 32... [0.3s pause] minute 60... [0.3s pause] minute 100."
+        )
+        self.assertEqual(
+            chunks,
+            [
+                ("speech", "Passing minute 32..."),
+                ("pause", 0.3),
+                ("speech", "minute 60..."),
+                ("pause", 0.3),
+                ("speech", "minute 100."),
+            ],
+        )
+
+    def test_metal_lead_heteronym(self) -> None:
+        self.assertEqual(
+            normalize_tts_text("Outside: 855 degrees—hot enough to melt lead. Pressure like three thousand feet underwater."),
+            "Outside: 855 degrees — hot enough to melt led. Pressure like three thousand feet underwater.",
+        )
+        self.assertEqual(
+            normalize_tts_text("Lead shielding protected the core, and this clue will lead us to the truth."),
+            "Led shielding protected the core, and this clue will lead us to the truth.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

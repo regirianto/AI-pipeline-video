@@ -129,31 +129,55 @@ def render_kenburns(
     fps: int,
     motion: str = "zoom_in",
 ) -> None:
-    """Render smooth supersampled Ken Burns camera motion from a still image ($0 GPU)."""
+    """
+    Render sub-pixel smooth supersampled Ken Burns camera motion from a still image ($0 GPU).
+    Uses 2.5x-3x Lanczos supersampling + cosine ease-in-out curve + 1.5x intermediate zoompan
+    downscaled via Lanczos to eliminate integer-pixel jitter on slow documentary pans.
+    Supported motions: zoom_in, zoom_out, pan_left, pan_right, drift_up, drift_down, pan_right_zoom_in.
+    """
     n_frames = max(12, int(round(max(0.5, duration_sec) * fps)))
-    up_w, up_h = width * 2, height * 2
+    ss_mult = 2.5 if max(width, height) >= 1600 else 3.0
+    up_w = int(round(width * ss_mult / 2.0)) * 2
+    up_h = int(round(height * ss_mult / 2.0)) * 2
+    mid_w = int(round(width * 1.5 / 2.0)) * 2
+    mid_h = int(round(height * 1.5 / 2.0)) * 2
+
+    p_expr = f"(0.5*(1-cos(PI*on/{n_frames})))"
 
     if motion == "zoom_out":
-        z_expr = f"1.14-0.14*on/{n_frames}"
+        z_expr = f"1.14-0.14*{p_expr}"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
     elif motion == "pan_left":
-        z_expr = "1.12"
-        x_expr = f"(iw-iw/zoom)*(1-on/{n_frames})"
+        z_expr = "1.14"
+        x_expr = f"(iw-iw/zoom)*(1-{p_expr})"
         y_expr = "ih/2-(ih/zoom/2)"
     elif motion == "pan_right":
-        z_expr = "1.12"
-        x_expr = f"(iw-iw/zoom)*(on/{n_frames})"
+        z_expr = "1.14"
+        x_expr = f"(iw-iw/zoom)*{p_expr}"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif motion == "drift_up":
+        z_expr = "1.14"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(1-{p_expr})"
+    elif motion == "drift_down":
+        z_expr = "1.14"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*{p_expr}"
+    elif motion == "pan_right_zoom_in":
+        z_expr = f"1.04+0.12*{p_expr}"
+        x_expr = f"(iw-iw/zoom)*{p_expr}"
         y_expr = "ih/2-(ih/zoom/2)"
     else:  # zoom_in (default)
-        z_expr = f"1.0+0.14*on/{n_frames}"
+        z_expr = f"1.0+0.14*{p_expr}"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
 
     vf = (
-        f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,"
+        f"scale={up_w}:{up_h}:flags=lanczos:force_original_aspect_ratio=increase,"
         f"crop={up_w}:{up_h},"
-        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={n_frames}:s={width}x{height}:fps={fps},"
+        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={n_frames}:s={mid_w}x{mid_h}:fps={fps},"
+        f"scale={width}:{height}:flags=lanczos,"
         f"format=yuv420p"
     )
     run_ffmpeg([
@@ -285,6 +309,99 @@ def concat_video_clips(
     return starts
 
 
+def compute_crossfade_timeline(durations: List[float], crossfade_sec: float) -> Tuple[float, List[float], float]:
+    """
+    Compute exact (effective_fade_sec, unit_starts, total_duration) for chained xfade/acrossfade.
+    Safely clamps fade duration so short clips never create negative offsets.
+    """
+    if not durations:
+        return 0.0, [], 0.0
+    if len(durations) == 1 or crossfade_sec <= 0.01:
+        starts: List[float] = []
+        acc = 0.0
+        for d in durations:
+            starts.append(round(acc, 4))
+            acc += float(d)
+        return 0.0, starts, round(acc, 4)
+
+    min_d = min(float(d) for d in durations)
+    eff = round(min(float(crossfade_sec), max(0.0, min_d * 0.35)), 4)
+    if eff <= 0.01:
+        return compute_crossfade_timeline(durations, 0.0)
+
+    starts = [0.0]
+    acc = float(durations[0])
+    for i in range(1, len(durations)):
+        offset = max(0.0, acc - eff)
+        starts.append(round(offset, 4))
+        acc = offset + float(durations[i])
+    return eff, starts, round(acc, 4)
+
+
+def concat_av_units_with_crossfade(
+    ffmpeg: str,
+    units: List[Path],
+    durations: List[float],
+    out_mp4: Path,
+    tmp_dir: Path,
+    fps: int,
+    crossfade_sec: float = 0.0,
+) -> Tuple[List[float], float, float]:
+    """
+    Concatenate uniform A/V segment units. Uses zero-reencode concat when crossfade_sec <= 0.01,
+    or synchronized video xfade + audio acrossfade via -filter_complex_script (scales to 100+ segments).
+    Returns (unit_starts, total_duration, effective_fade_sec).
+    """
+    eff, starts, total_dur = compute_crossfade_timeline(durations, crossfade_sec)
+    if eff <= 0.01 or len(units) <= 1:
+        concat_txt = tmp_dir / "master_concat.txt"
+        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in units), encoding="utf-8")
+        run_ffmpeg([
+            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy", str(out_mp4),
+        ])
+        return starts, total_dur, 0.0
+
+    cmd = [ffmpeg, "-y"]
+    for u in units:
+        cmd.extend(["-i", str(u)])
+
+    v_filters: List[str] = []
+    a_filters: List[str] = []
+    prev_v = "[0:v]"
+    prev_a = "[0:a]"
+    for i in range(1, len(units)):
+        offset = starts[i]
+        out_v = f"[vxf{i}]" if i < len(units) - 1 else "[vout]"
+        out_a = f"[axf{i}]" if i < len(units) - 1 else "[aout]"
+        v_filters.append(
+            f"{prev_v}[{i}:v]xfade=transition=fade:duration={eff:.4f}:offset={offset:.4f}{out_v}"
+        )
+        a_filters.append(
+            f"{prev_a}[{i}:a]acrossfade=d={eff:.4f}:c1=tri:c2=tri{out_a}"
+        )
+        prev_v = out_v
+        prev_a = out_a
+
+    filter_str = ";".join(v_filters + a_filters)
+    if len(filter_str) > 20000:
+        script_path = tmp_dir / "segment_xfade_filter.txt"
+        script_path.write_text(filter_str, encoding="utf-8")
+        cmd.extend(["-/filter_complex", str(script_path)])
+    else:
+        cmd.extend(["-filter_complex", filter_str])
+    cmd.extend([
+        "-map", "[vout]", "-map", "[aout]",
+        "-r", str(fps),
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
+        str(out_mp4),
+    ])
+    run_ffmpeg(cmd)
+    actual_dur = probe_duration(out_mp4, fallback=total_dur)
+    return starts, actual_dur, eff
+
+
 def escape_drawtext(text: str) -> str:
     return (
         text.replace("\\", "\\\\")
@@ -312,12 +429,13 @@ def maybe_overlay_chapter_title(
     title: str,
     fps: int,
     is_portrait: bool = False,
+    persistent: bool = False,
+    banner_style: str = "default",
 ) -> Path:
-    """Optionally draw a subtle documentary chapter title card on the first 3.2 seconds."""
+    """Optionally draw a documentary chapter title banner (timed or persistent across clip)."""
     title = sanitize_overlay_title(title)
     if not title:
         return in_mp4
-    safe_txt = escape_drawtext(title)
     font_opt = ""
     for font_cand in (
         Path("C:/Windows/Fonts/segoeuib.ttf"),
@@ -335,25 +453,41 @@ def maybe_overlay_chapter_title(
         return in_mp4
 
     if is_portrait:
-        # Upper safe zone for YouTube Shorts (avoids bottom title/channel HUD)
-        box_h = 68 if len(lines) == 1 else (40 * len(lines) + 28)
-        fsize = 30 if len(lines) == 1 else 28
-        parts = [f"drawbox=x=32:y=110:w=iw-64:h={box_h}:color=black@0.54:t=fill:enable='between(t,0.15,3.8)'"]
-        for li, ln in enumerate(lines):
-            y_pos = 128 + li * 40
-            parts.append(
-                f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize={fsize}:"
-                f"x=(w-text_w)/2:y={y_pos}:enable='between(t,0.15,3.8)'"
-            )
+        enable_opt = "" if persistent else ":enable='between(t,0.15,3.8)'"
+        if banner_style == "uncharted_time":
+            # Refined gold/off-white (#E8DFC8), wide tracking, top safe zone (~11% of 1920 = y=210)
+            box_h = 56 if len(lines) == 1 else (36 * len(lines) + 22)
+            fsize = 24 if len(lines) == 1 else 22
+            y_box = 205
+            parts = [f"drawbox=x=64:y={y_box}:w=iw-128:h={box_h}:color=black@0.46:t=fill{enable_opt}"]
+            for li, ln in enumerate(lines):
+                tracked = " ".join(list(ln.upper())) if len(ln) <= 28 else ln.upper()
+                y_pos = y_box + 16 + li * 34
+                parts.append(
+                    f"drawtext=text='{escape_drawtext(tracked)}'{font_opt}:fontcolor=#E8DFC8:fontsize={fsize}:"
+                    f"shadowcolor=black@0.75:shadowx=2:shadowy=2:"
+                    f"x=(w-text_w)/2:y={y_pos}{enable_opt}"
+                )
+        else:
+            box_h = 68 if len(lines) == 1 else (40 * len(lines) + 28)
+            fsize = 30 if len(lines) == 1 else 28
+            parts = [f"drawbox=x=32:y=110:w=iw-64:h={box_h}:color=black@0.54:t=fill{enable_opt}"]
+            for li, ln in enumerate(lines):
+                y_pos = 128 + li * 40
+                parts.append(
+                    f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize={fsize}:"
+                    f"x=(w-text_w)/2:y={y_pos}{enable_opt}"
+                )
         vf = ",".join(parts)
     else:
+        enable_opt = "" if persistent else ":enable='between(t,0.3,3.5)'"
         box_h = 64 if len(lines) == 1 else (36 * len(lines) + 24)
-        parts = [f"drawbox=x=40:y=ih-{box_h + 46}:w=iw-80:h={box_h}:color=black@0.48:t=fill:enable='between(t,0.3,3.5)'"]
+        parts = [f"drawbox=x=40:y=ih-{box_h + 46}:w=iw-80:h={box_h}:color=black@0.48:t=fill{enable_opt}"]
         for li, ln in enumerate(lines):
             y_pos = (box_h + 28) - li * 36
             parts.append(
                 f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize=28:"
-                f"x=64:y=ih-{y_pos}:enable='between(t,0.3,3.5)'"
+                f"x=64:y=ih-{y_pos}{enable_opt}"
             )
         vf = ",".join(parts)
     try:
@@ -431,6 +565,7 @@ def sync_video_with_audio(
     pad_sec: float = 0.35,
     sfx_events: Optional[List[Dict[str, Any]]] = None,
     sfx_ducking: bool = True,
+    sfx_lowpass_hz: Optional[int] = None,
 ) -> float:
     """
     Mux continuous narration audio + timed per-visual SFX/foley onto a video clip/segment.
@@ -490,6 +625,8 @@ def sync_video_with_audio(
             chain = [f"[{in_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo"]
             if ev.get("frame_synced") and stretch > 1.01:
                 chain.append(f"atempo={1.0 / stretch:.4f}")
+            if sfx_lowpass_hz and sfx_lowpass_hz > 200:
+                chain.append(f"lowpass=f={int(sfx_lowpass_hz)}")
             chain.append(f"volume={float(ev['volume']):.3f}")
             if adj_ms > 0:
                 chain.append(f"adelay={adj_ms}|{adj_ms}")
@@ -550,14 +687,24 @@ _DANGLING_TAIL_WORDS = {
 }
 
 
+_RE_SUB_PAUSE_TAG = re.compile(r"\[\s*\d+(?:\.\d+)?s\s+pause[^\]]*\]", re.IGNORECASE)
+
+
 def sanitize_subtitle_text(text: str) -> str:
     """
-    Replace AI-style em-dashes, en-dashes, and spaced hyphens with natural commas,
-    while preserving standard grammatical compound hyphens (e.g. '4,500-year-old').
+    Remove inline pause markers, replace AI-style em/en-dashes and ellipses with clean
+    natural punctuation, and preserve grammatical compound hyphens with non-breaking
+    hyphens so libass never breaks a hyphenated word across lines.
     """
-    out = re.sub(r"\s+", " ", (text or "").strip())
+    out = _RE_SUB_PAUSE_TAG.sub(" ", text or "")
+    out = re.sub(r"\s+", " ", out).strip()
     if not out:
         return ""
+    # Strip leading/trailing em-dash continuation markers cleanly
+    out = re.sub(r"^[—–]\s*", "", out)
+    out = re.sub(r"\s*[—–]$", ",", out)
+    # Replace ellipsis (...) with crisp comma
+    out = re.sub(r"\s*\.{3,}\s*", ", ", out)
     # Replace em-dash / en-dash between words/clauses (not numeric ranges like 1914-1918)
     out = re.sub(r"(?<!\d)\s*[—–]\s*(?!\d)", ", ", out)
     # Replace spaced hyphen between clauses (' - ') with comma
@@ -565,7 +712,13 @@ def sanitize_subtitle_text(text: str) -> str:
     # Clean any accidental duplicate punctuation/spaces
     out = re.sub(r",\s*,+", ", ", out)
     out = re.sub(r"\s+([,.!?;:])", r"\1", out)
-    return re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"\s+", " ", out).strip()
+    return out
+
+
+def prevent_orphan_hyphens(text: str) -> str:
+    """Replace intra-word ASCII hyphen with non-breaking hyphen (U+2011) so captions never wrap on '-'."""
+    return re.sub(r"(?<=\w)-(?=\w)", "\u2011", text)
 
 
 def _split_long_clause(words: List[str], max_words: int) -> List[str]:
@@ -611,32 +764,209 @@ def chunk_subtitle_text(text: str, max_words: int = 9) -> List[str]:
     return chunks
 
 
-def write_chunked_srt(entries: List[Tuple[str, float]], srt_path: Path, max_words: int = 9) -> int:
-    """Write phrase-chunked .srt using actual ffprobe durations for zero drift."""
+def write_chunked_srt(
+    entries: List[Tuple[str, float]],
+    srt_path: Path,
+    max_words: int = 9,
+    unit_starts: Optional[List[float]] = None,
+    unit_speech_durs: Optional[List[Optional[float]]] = None,
+    unit_audio_paths: Optional[List[Optional[Path]]] = None,
+    subtitle_align: str = "proportional",
+    language: str = "en",
+) -> int:
+    """
+    Write phrase-chunked .srt using actual ffprobe durations & exact unit start times for zero drift.
+    When subtitle_align is 'whisper' (or 'auto' if faster-whisper is installed) and unit_audio_paths
+    are provided, aligns display chunks to actual spoken word timestamps (~20ms) while preserving
+    editorial display text and falling back cleanly to proportional chunking if unavailable.
+    """
+    use_whisper = str(subtitle_align or "proportional").strip().lower() in ("whisper", "auto")
+    align_fn = None
+    if use_whisper and unit_audio_paths:
+        try:
+            import subtitle_aligner as _sa
+            if _sa.is_whisper_available():
+                align_fn = _sa.align_chunks_to_wav
+        except Exception:
+            align_fn = None
+
     lines: List[str] = []
     t = 0.0
     idx = 1
-    for text, dur in entries:
+    for i, (text, dur) in enumerate(entries):
+        seg_start = float(unit_starts[i]) if (unit_starts is not None and i < len(unit_starts)) else t
+        next_start = (
+            float(unit_starts[i + 1])
+            if (unit_starts is not None and (i + 1) < len(unit_starts))
+            else None
+        )
+        sp_dur = (
+            unit_speech_durs[i]
+            if (unit_speech_durs is not None and i < len(unit_speech_durs))
+            else None
+        )
+        eff_dur = min(dur, float(sp_dur) + 0.20) if (sp_dur is not None and float(sp_dur) > 0.2) else dur
+        seg_end_cap = seg_start + eff_dur - 0.05
+        if next_start is not None:
+            seg_end_cap = min(seg_end_cap, next_start - 0.05)
+        span_dur = max(0.35, seg_end_cap - seg_start)
         chunks = chunk_subtitle_text(text, max_words=max_words)
         if chunks:
-            margin = min(0.12, dur * 0.08)
-            usable = max(0.3, dur - 2 * margin)
-            total_chars = sum(max(1, len(c)) for c in chunks)
-            cur = t + margin
-            for c in chunks:
-                span = usable * (max(1, len(c)) / total_chars)
-                end = min(t + dur - 0.05, cur + span)
-                lines.append(f"{idx}\n{format_srt_time(cur)} --> {format_srt_time(max(cur + 0.25, end))}\n{c}\n")
-                idx += 1
-                cur = end
-        t += dur
+            aligned_cues = None
+            wav_p = unit_audio_paths[i] if (unit_audio_paths is not None and i < len(unit_audio_paths)) else None
+            if align_fn is not None and wav_p is not None and wav_p.exists():
+                aligned_cues = align_fn(
+                    wav_p, chunks, seg_start=seg_start, seg_end_cap=seg_end_cap, language=language,
+                )
+            if aligned_cues:
+                for c_st, c_en, c_txt in aligned_cues:
+                    safe_cue = prevent_orphan_hyphens(c_txt)
+                    lines.append(f"{idx}\n{format_srt_time(c_st)} --> {format_srt_time(c_en)}\n{safe_cue}\n")
+                    idx += 1
+            else:
+                margin = min(0.12, span_dur * 0.08)
+                usable = max(0.3, span_dur - margin)
+                total_chars = sum(max(1, len(c)) for c in chunks)
+                cur = seg_start + margin
+                for c in chunks:
+                    span = usable * (max(1, len(c)) / total_chars)
+                    end = min(seg_end_cap, cur + span)
+                    if end <= cur + 0.05:
+                        end = min(seg_end_cap, cur + 0.25) if seg_end_cap > cur + 0.05 else (cur + 0.20)
+                    safe_cue = prevent_orphan_hyphens(c)
+                    lines.append(f"{idx}\n{format_srt_time(cur)} --> {format_srt_time(end)}\n{safe_cue}\n")
+                    idx += 1
+                    cur = end
+        t = seg_start + dur
     srt_path.write_text("\n".join(lines), encoding="utf-8")
     return idx - 1
+
+
+def compute_mute_and_silence_windows(
+    unit_starts: List[float],
+    unit_durations: List[float],
+    seg_audio_flags: List[Dict[str, Any]],
+) -> Tuple[List[Tuple[float, float]], List[Tuple[float, float]], List[Tuple[float, float]]]:
+    """
+    Compute non-overlapping ambient_mute, bgm_mute, and total_silence windows.
+    Clamps every window strictly before the next segment starts (critical when
+    segment_crossfade_sec > 0 so tail_silence_sec never mutes the start of the
+    following segment) and after speech_dur + 0.15s so final words are never clipped.
+    """
+    ambient_mute_windows: List[Tuple[float, float]] = []
+    bgm_mute_windows: List[Tuple[float, float]] = []
+    total_silence_windows: List[Tuple[float, float]] = []
+    n = len(unit_starts)
+    for i, (u_start, u_dur, flags) in enumerate(zip(unit_starts, unit_durations, seg_audio_flags)):
+        has_next = (i + 1) < n
+        next_start = float(unit_starts[i + 1]) if has_next else (u_start + u_dur)
+        seg_bound = min(u_start + u_dur, next_start)
+        if flags.get("ambient_mute") and seg_bound > u_start + 0.05:
+            ambient_mute_windows.append((u_start, seg_bound))
+        if flags.get("bgm_mute") and seg_bound > u_start + 0.05:
+            bgm_mute_windows.append((u_start, seg_bound))
+        t_sil = float(flags.get("tail_silence_sec", 0.0))
+        if t_sil > 0.05:
+            sp_dur = float(flags.get("speech_dur", 0.0))
+            speech_guard = (u_start + sp_dur + 0.15) if sp_dur > 0.05 else u_start
+            sil_start = max(u_start, speech_guard, u_start + u_dur - t_sil)
+            sil_end = min(u_start + u_dur, next_start - 0.05) if has_next else (u_start + u_dur)
+            if sil_end > sil_start + 0.05:
+                total_silence_windows.append((sil_start, sil_end))
+    return ambient_mute_windows, bgm_mute_windows, total_silence_windows
 
 
 def escape_subtitles_path(path: Path) -> str:
     """Escape file path for FFmpeg libass subtitles= filter on Windows & Linux."""
     return str(path.resolve()).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+
+
+def _build_between_expr(windows: List[Tuple[float, float]]) -> str:
+    return "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in windows if e > s)
+
+
+COLOR_GRADE_PRESETS: Dict[str, str] = {
+    "none": "",
+    "calm_space": "eq=contrast=1.06:brightness=-0.02:saturation=0.92,colorbalance=bs=0.06:bm=0.03:rs=-0.03,vignette=PI/5.5,noise=alls=3:allf=t+u",
+    "venus_amber": "eq=contrast=1.07:brightness=-0.01:saturation=1.04,colorbalance=rh=0.05:gh=0.02:bs=-0.04,vignette=PI/5.5,noise=alls=4:allf=t+u",
+    "abyss_teal": "eq=contrast=1.08:brightness=-0.03:saturation=0.94,colorbalance=bs=0.07:gs=0.04:rs=-0.05,vignette=PI/5.0,noise=alls=4:allf=t+u",
+    "archival_film": "eq=contrast=1.05:brightness=0.0:saturation=0.86,colorbalance=rh=0.04:gh=0.02:bh=-0.03,vignette=PI/4.8,noise=alls=6:allf=t+u",
+    "warm_desert": "eq=contrast=1.05:brightness=0.0:saturation=1.03,colorbalance=rh=0.04:gh=0.02:bm=-0.02,vignette=PI/5.5,noise=alls=3:allf=t+u",
+}
+
+
+def build_chapter_bgm_bed(
+    ffmpeg: str,
+    unit_starts: List[float],
+    unit_durations: List[float],
+    unit_bgm_paths: List[Optional[Path]],
+    out_wav: Path,
+    crossfade_sec: float = 2.5,
+) -> Optional[Path]:
+    """
+    Build a continuous multi-chapter BGM WAV bed with smooth triangular crossfades
+    when segments specify different bgm_path moods. Returns the single BGM path
+    directly (zero overhead) if all segments share one track.
+    """
+    if not unit_starts or not unit_bgm_paths:
+        return None
+    non_none = [p for p in unit_bgm_paths if p is not None and p.exists()]
+    if not non_none:
+        return None
+    distinct = {str(p.resolve()) for p in non_none}
+    if len(distinct) == 1 and all(p is not None for p in unit_bgm_paths):
+        return non_none[0]
+
+    spans: List[Tuple[Optional[Path], float]] = []
+    n = len(unit_starts)
+    for i in range(n):
+        u_start = float(unit_starts[i])
+        u_end = float(unit_starts[i + 1]) if (i + 1) < n else (u_start + float(unit_durations[i]))
+        span_dur = max(0.25, u_end - u_start)
+        bp = unit_bgm_paths[i] if (i < len(unit_bgm_paths) and unit_bgm_paths[i] is not None and unit_bgm_paths[i].exists()) else None
+        key = str(bp.resolve()) if bp is not None else None
+        if spans:
+            prev_bp, prev_dur = spans[-1]
+            prev_key = str(prev_bp.resolve()) if prev_bp is not None else None
+            if prev_key == key:
+                spans[-1] = (prev_bp, prev_dur + span_dur)
+                continue
+        spans.append((bp, span_dur))
+
+    if len(spans) == 1:
+        return spans[0][0]
+
+    min_span = min(d for _p, d in spans)
+    eff_xf = round(min(float(crossfade_sec), max(0.15, min_span * 0.35)), 3)
+
+    cmd = [ffmpeg, "-y"]
+    filter_parts: List[str] = []
+    for idx, (bp, dur) in enumerate(spans):
+        extra_left = (eff_xf * 0.5) if idx > 0 else 0.0
+        extra_right = (eff_xf * 0.5) if idx < len(spans) - 1 else 0.0
+        trim_dur = max(0.25, dur + extra_left + extra_right)
+        if bp is not None:
+            cmd.extend(["-stream_loop", "-1", "-i", str(bp)])
+        else:
+            cmd.extend(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"])
+        filter_parts.append(
+            f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{trim_dur:.3f},asetpts=PTS-STARTPTS[b{idx}]"
+        )
+
+    cur_lbl = "[b0]"
+    for idx in range(1, len(spans)):
+        out_lbl = "[bgm_out]" if idx == len(spans) - 1 else f"[bxf{idx}]"
+        filter_parts.append(f"{cur_lbl}[b{idx}]acrossfade=d={eff_xf:.3f}:c1=tri:c2=tri{out_lbl}")
+        cur_lbl = out_lbl
+
+    cmd.extend([
+        "-filter_complex", ";".join(filter_parts),
+        "-map", cur_lbl,
+        "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2",
+        str(out_wav),
+    ])
+    run_ffmpeg(cmd)
+    return out_wav
 
 
 def apply_mastering_and_beds(
@@ -651,6 +981,13 @@ def apply_mastering_and_beds(
     loudnorm: bool,
     burn_srt_path: Optional[Path] = None,
     is_portrait: bool = False,
+    subtitle_margin_v: Optional[int] = None,
+    ambient_mute_windows: Optional[List[Tuple[float, float]]] = None,
+    bgm_mute_windows: Optional[List[Tuple[float, float]]] = None,
+    total_silence_windows: Optional[List[Tuple[float, float]]] = None,
+    end_black_sec: float = 0.0,
+    end_audio_fade_sec: float = 1.1,
+    color_grade: str = "none",
 ) -> str:
     """
     Mix ambient bed & BGM (with optional sidechaincompress ducking under narrator),
@@ -659,8 +996,10 @@ def apply_mastering_and_beds(
     has_ambient = ambient_path is not None and ambient_path.exists()
     has_bgm = bgm_path is not None and bgm_path.exists()
     has_burn = burn_srt_path is not None and burn_srt_path.exists() and burn_srt_path.stat().st_size > 0
+    grade_key = str(color_grade or "none").strip().lower()
+    grade_filter = COLOR_GRADE_PRESETS.get(grade_key, "")
 
-    if not has_ambient and not has_bgm and not loudnorm and not has_burn:
+    if not has_ambient and not has_bgm and not loudnorm and not has_burn and not grade_filter:
         shutil.copy2(merged_mp4, out_path)
         return "none"
 
@@ -680,8 +1019,14 @@ def apply_mastering_and_beds(
 
     if has_ambient:
         cmd.extend(["-stream_loop", "-1", "-i", str(ambient_path)])
+        amb_mute_filter = ""
+        if ambient_mute_windows:
+            a_expr = _build_between_expr(ambient_mute_windows)
+            if a_expr:
+                amb_mute_filter = f",volume=0:enable='{a_expr}'"
+                tags.append(f"amb_cut={len(ambient_mute_windows)}")
         filter_parts.append(
-            f"[{input_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={ambient_vol:.3f}[amb]"
+            f"[{input_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={ambient_vol:.3f}{amb_mute_filter}[amb]"
         )
         mix_inputs.append("[amb]")
         tags.append(f"ambient={ambient_vol:.2f}")
@@ -689,12 +1034,18 @@ def apply_mastering_and_beds(
 
     if has_bgm:
         cmd.extend(["-stream_loop", "-1", "-i", str(bgm_path)])
+        bgm_mute_filter = ""
+        if bgm_mute_windows:
+            expr = _build_between_expr(bgm_mute_windows)
+            if expr:
+                bgm_mute_filter = f",volume=0:enable='{expr}'"
+                tags.append(f"bgm_cut={len(bgm_mute_windows)}")
         filter_parts.append(
-            f"[{input_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm_vol:.3f}[bgm_lvl]"
+            f"[{input_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm_vol:.3f}{bgm_mute_filter}[bgm_lvl]"
         )
         if ducking:
             filter_parts.append(
-                "[bgm_lvl][vo_sc]sidechaincompress=threshold=0.025:ratio=4:attack=150:release=600:makeup=1[bgm_out]"
+                "[bgm_lvl][vo_sc]sidechaincompress=threshold=0.018:ratio=6:attack=80:release=450:makeup=1[bgm_out]"
             )
             mix_inputs.append("[bgm_out]")
             tags.append(f"bgm={bgm_vol:.2f}(ducked)")
@@ -711,11 +1062,19 @@ def apply_mastering_and_beds(
     else:
         cur_audio = vo_label
 
+    if total_silence_windows:
+        sil_expr = _build_between_expr(total_silence_windows)
+        if sil_expr:
+            filter_parts.append(f"{cur_audio}volume=0:enable='{sil_expr}'[sil_cut]")
+            cur_audio = "[sil_cut]"
+            tags.append(f"dead_silence={len(total_silence_windows)}")
+
     merged_dur = probe_duration(merged_mp4, fallback=10.0)
     fade_chain = ""
     if merged_dur > 2.5:
-        fade_out_start = max(0.5, merged_dur - 1.1)
-        fade_chain = f",afade=t=in:st=0:d=0.45,afade=t=out:st={fade_out_start:.3f}:d=1.1"
+        out_fade_d = max(0.4, float(end_audio_fade_sec))
+        fade_out_start = max(0.5, merged_dur - out_fade_d)
+        fade_chain = f",afade=t=in:st=0:d=0.45,afade=t=out:st={fade_out_start:.3f}:d={out_fade_d:.2f}"
         tags.append("afade")
 
     if loudnorm:
@@ -726,24 +1085,34 @@ def apply_mastering_and_beds(
 
     v_map = "0:v:0"
     v_codec_args = ["-c:v", "copy"]
+    v_chain_parts: List[str] = []
+    if grade_filter:
+        v_chain_parts.append(grade_filter)
+        tags.append(f"grade={grade_key}")
     if has_burn and burn_srt_path is not None:
         esc_srt = escape_subtitles_path(burn_srt_path)
         if is_portrait:
-            # Compact 1-2 line captions in 30-38% band (MarginV=86 on PlayResY=288 = 29.9%):
-            # clears YouTube Shorts bottom UI (0-26%) while keeping center hero frame (40-85%) unobstructed
+            mv = int(subtitle_margin_v) if subtitle_margin_v is not None else 86
             style = (
-                "FontName=Arial,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,"
-                "OutlineColour=&H00000000,BorderStyle=1,Outline=1.8,Shadow=1,Alignment=2,MarginV=86,MarginL=16,MarginR=16"
+                f"FontName=Arial,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,"
+                f"OutlineColour=&H00000000,BorderStyle=1,Outline=1.8,Shadow=1,Alignment=2,MarginV={mv},MarginL=16,MarginR=16"
             )
         else:
+            mv = int(subtitle_margin_v) if subtitle_margin_v is not None else 24
             style = (
-                "FontName=Arial,FontSize=19,Bold=1,PrimaryColour=&H00FFFFFF,"
-                "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=24"
+                f"FontName=Arial,FontSize=19,Bold=1,PrimaryColour=&H00FFFFFF,"
+                f"OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV={mv}"
             )
-        filter_parts.append(f"[0:v]subtitles=filename='{esc_srt}':force_style='{style}'[vout]")
+        v_chain_parts.append(f"subtitles=filename='{esc_srt}':force_style='{style}'")
+        tags.append("burn_subs")
+    if end_black_sec > 0.05 and merged_dur > end_black_sec + 0.5:
+        fade_v_st = max(0.0, merged_dur - end_black_sec)
+        v_chain_parts.append(f"fade=t=out:st={fade_v_st:.3f}:d={end_black_sec:.3f}")
+        tags.append(f"fade_black={end_black_sec:.1f}s")
+    if v_chain_parts:
+        filter_parts.append(f"[0:v]{','.join(v_chain_parts)}[vout]")
         v_map = "[vout]"
         v_codec_args = ["-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p"]
-        tags.append("burn_subs")
 
     cmd.extend([
         "-filter_complex", ";".join(filter_parts),
@@ -767,9 +1136,12 @@ def main() -> int:
     parser.add_argument("--bgm", default="", help="Optional BGM audio file override")
     parser.add_argument("--bgm-vol", type=float, default=None, help="BGM volume multiplier")
     parser.add_argument("--crossfade", type=float, default=None, help="Optional visual crossfade seconds between segment visuals")
+    parser.add_argument("--segment-crossfade", type=float, default=None, help="Optional A/V crossfade seconds between documentary segments (e.g. 0.8 for Calm Space style)")
     parser.add_argument("--no-ducking", action="store_true", help="Disable sidechaincompress BGM ducking")
     parser.add_argument("--no-loudnorm", action="store_true", help="Disable YouTube -14 LUFS loudness normalization")
     parser.add_argument("--burn-subtitles", action="store_true", help="Burn .srt subtitles into video (ideal for YouTube Shorts)")
+    parser.add_argument("--color-grade", default="", help="Optional unified film color grade preset (calm_space, venus_amber, abyss_teal, archival_film, warm_desert)")
+    parser.add_argument("--subtitle-align", default="", choices=["", "proportional", "whisper", "auto"], help="Subtitle timestamp alignment mode")
     args = parser.parse_args()
 
     ffmpeg = shutil.which("ffmpeg")
@@ -787,8 +1159,20 @@ def main() -> int:
     fps = int(episode.get("fps", 24))
     pad_sec = float(episode.get("audio_pad_sec", 0.35))
     crossfade_sec = args.crossfade if args.crossfade is not None else float(episode.get("crossfade_sec", 0.0))
+    seg_crossfade_sec = (
+        args.segment_crossfade if args.segment_crossfade is not None else float(episode.get("segment_crossfade_sec", 0.0))
+    )
     burn_subtitles = bool(args.burn_subtitles or episode.get("burn_subtitles", False))
     sub_max_words = int(episode.get("subtitle_max_words", 5 if is_portrait else 9))
+    sub_margin_v = int(episode["subtitle_margin_v"]) if episode.get("subtitle_margin_v") is not None else None
+    banner_persistent = bool(episode.get("chapter_banner_persistent", False))
+    banner_style = str(episode.get("chapter_banner_style", "default") or "default")
+    ep_sfx_lowpass = int(episode["sfx_lowpass_hz"]) if episode.get("sfx_lowpass_hz") else None
+    end_black_sec = float(episode.get("end_black_sec", 0.0))
+    end_audio_fade_sec = float(episode.get("end_audio_fade_sec", 1.1))
+    color_grade = (args.color_grade or episode.get("color_grade") or "none").strip().lower()
+    subtitle_align = (args.subtitle_align or episode.get("subtitle_align") or "proportional").strip().lower()
+    ep_language = str(episode.get("language", "en") or "en")
 
     ambient_path = resolve_optional_path(args.ambient or episode.get("ambient_bed_path") or "", [clips_dir])
     ambient_vol = args.ambient_vol if args.ambient_vol is not None else float(episode.get("ambient_volume", 0.12))
@@ -822,6 +1206,10 @@ def main() -> int:
     rm_shots = run_manifest.get("shots", {})
 
     srt_entries: List[Tuple[str, float]] = []
+    unit_durations: List[float] = []
+    seg_audio_flags: List[Dict[str, Any]] = []
+    unit_audio_paths: List[Optional[Path]] = []
+    unit_bgm_paths: List[Optional[Path]] = []
     unit_count = 0
     total_sfx_events = 0
 
@@ -874,13 +1262,29 @@ def main() -> int:
                 seg_vid_titled = maybe_overlay_chapter_title(
                     ffmpeg, seg_vid_raw, tmp_dir / f"seg{s_idx:02d}_titled.mp4",
                     seg.get("chapter_title", ""), fps, is_portrait=is_portrait,
+                    persistent=banner_persistent, banner_style=banner_style,
                 )
 
+                seg_speech_dur = probe_duration(seg_audio, fallback=0.0) if (seg_audio and seg_audio.exists()) else 0.0
+                seg_tail_sil = float(seg.get("tail_silence_sec", 0.0))
+                seg_pad = float(seg.get("pad_sec", pad_sec)) + seg_tail_sil
+                seg_lp = int(seg["sfx_lowpass_hz"]) if seg.get("sfx_lowpass_hz") else ep_sfx_lowpass
                 seg_final = tmp_dir / f"seg{s_idx:02d}_muxed.mp4"
                 seg_dur = sync_video_with_audio(
                     ffmpeg, seg_vid_titled, seg_audio, seg_final, fps,
-                    pad_sec=pad_sec, sfx_events=seg_sfx_events, sfx_ducking=ducking,
+                    pad_sec=seg_pad, sfx_events=seg_sfx_events, sfx_ducking=ducking,
+                    sfx_lowpass_hz=seg_lp,
                 )
+                seg_audio_flags.append({
+                    "ambient_mute": bool(seg.get("ambient_mute", False)),
+                    "bgm_mute": bool(seg.get("bgm_mute", False)),
+                    "tail_silence_sec": seg_tail_sil,
+                    "speech_dur": seg_speech_dur,
+                })
+                unit_audio_paths.append(seg_audio)
+                seg_bgm_override = resolve_optional_path(seg.get("bgm_path") or "", [clips_dir]) if seg.get("bgm_path") else bgm_path
+                unit_bgm_paths.append(seg_bgm_override)
+                unit_durations.append(seg_dur)
                 assembled_units.append(seg_final)
                 srt_entries.append((seg_text, seg_dur))
 
@@ -905,6 +1309,7 @@ def main() -> int:
 
                 # If shot is a rendered GPU clip that ALREADY has embedded audio (e.g. s2v / ltx25_av) and no extra SFX, preserve it!
                 clip_cand = clips_dir / f"{sid}.mp4"
+                shot_audio: Optional[Path] = None
                 if mode not in ("kenburns", "stock") and clip_cand.exists() and has_audio_stream(clip_cand) and not shot_sfx_events:
                     run_ffmpeg([
                         ffmpeg, "-y", "-i", str(clip_cand),
@@ -919,7 +1324,6 @@ def main() -> int:
                     prepare_video_only_visual(
                         ffmpeg, shot, clips_dir, vid_only, t_dur, width, height, fps, rm_shots
                     )
-                    shot_audio: Optional[Path] = None
                     if mode not in ("kenburns", "stock") and clip_cand.exists() and has_audio_stream(clip_cand):
                         shot_audio = clip_cand
                     else:
@@ -938,31 +1342,59 @@ def main() -> int:
                         pad_sec=pad_sec, sfx_events=shot_sfx_events, sfx_ducking=ducking,
                     )
 
+                unit_durations.append(dur)
+                seg_audio_flags.append({"ambient_mute": False, "bgm_mute": False, "tail_silence_sec": 0.0})
+                unit_audio_paths.append(shot_audio)
+                unit_bgm_paths.append(bgm_path)
                 assembled_units.append(norm)
                 srt_entries.append((shot_text, dur))
 
-        # Concatenate all normalized units (all have identical 1280x720@24fps + 48kHz stereo AAC)
-        concat_txt = tmp_dir / "master_concat.txt"
-        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in assembled_units), encoding="utf-8")
+        # Concatenate all normalized units (zero-reencode copy OR synchronized xfade/acrossfade)
         merged = tmp_dir / "master_merged.mp4"
-        run_ffmpeg([
-            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-            "-c", "copy", str(merged),
-        ])
+        unit_starts, total_dur, eff_seg_xfade = concat_av_units_with_crossfade(
+            ffmpeg, assembled_units, unit_durations, merged, tmp_dir, fps, crossfade_sec=seg_crossfade_sec,
+        )
 
+        ambient_mute_windows, bgm_mute_windows, total_silence_windows = compute_mute_and_silence_windows(
+            unit_starts, unit_durations, seg_audio_flags,
+        )
+
+        unit_speech_durs = [
+            float(f["speech_dur"]) if float(f.get("speech_dur", 0.0)) > 0.05 else None
+            for f in seg_audio_flags
+        ]
         srt_path = out_path.with_suffix(".srt")
-        n_subs = write_chunked_srt(srt_entries, srt_path, max_words=sub_max_words)
+        n_subs = write_chunked_srt(
+            srt_entries, srt_path, max_words=sub_max_words,
+            unit_starts=unit_starts, unit_speech_durs=unit_speech_durs,
+            unit_audio_paths=unit_audio_paths,
+            subtitle_align=subtitle_align,
+            language=ep_language,
+        )
+
+        eff_bgm_path = build_chapter_bgm_bed(
+            ffmpeg, unit_starts, unit_durations, unit_bgm_paths,
+            tmp_dir / "bgm_chapters.wav", crossfade_sec=2.5,
+        ) or bgm_path
 
         master_summary = apply_mastering_and_beds(
             ffmpeg, merged, out_path,
             ambient_path, ambient_vol,
-            bgm_path, bgm_vol,
+            eff_bgm_path, bgm_vol,
             ducking=ducking, loudnorm=loudnorm,
             burn_srt_path=(srt_path if burn_subtitles else None),
             is_portrait=is_portrait,
+            subtitle_margin_v=sub_margin_v,
+            ambient_mute_windows=ambient_mute_windows,
+            bgm_mute_windows=bgm_mute_windows,
+            total_silence_windows=total_silence_windows,
+            end_black_sec=end_black_sec,
+            end_audio_fade_sec=end_audio_fade_sec,
+            color_grade=color_grade,
         )
+        if eff_seg_xfade > 0.01:
+            master_summary = f"seg_xfade={eff_seg_xfade:.2f}s, {master_summary}"
 
-    total_dur = sum(d for _, d in srt_entries)
     fmt_tag = f"segments={len(episode['segments'])}, visuals={unit_count}" if episode.get("segments") else f"shots={unit_count}"
     print(
         f"ASSEMBLE OK: {out_path} ({fmt_tag}, {total_dur:.2f}s, {width}x{height}@{fps}fps, "

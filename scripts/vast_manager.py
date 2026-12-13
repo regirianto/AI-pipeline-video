@@ -99,25 +99,125 @@ def _manifest_file_ready(path_str: Optional[str]) -> bool:
 
 def keyframe_mode_for_episode(episode: dict) -> str:
     kf_eng = str(episode.get("keyframe_engine", "flux") or "flux").strip().lower()
+    if kf_eng in ("qwen_edit", "qwen_image_edit", "keyframe_qwen_edit"):
+        return "keyframe_qwen_edit"
     if kf_eng in ("z_image", "z_image_turbo", "zimage"):
         return "keyframe_zimage"
     return "keyframe"
+
+
+def keyframe_mode_for_item(episode: dict, shot: dict) -> str:
+    if str(shot.get("subject_ref") or "").strip():
+        return "keyframe_qwen_edit"
+    return keyframe_mode_for_episode(episode)
+
+
+def resolve_quality_tier(
+    episode: dict,
+    item: Optional[dict] = None,
+    cli_quality: str = "auto",
+    default_tier: str = "pro",
+) -> str:
+    if cli_quality and cli_quality != "auto":
+        q = cli_quality.strip().lower()
+        if q in ("economy", "pro", "cinema"):
+            return q
+    if item and item.get("quality_tier"):
+        q = str(item["quality_tier"]).strip().lower()
+        if q in ("economy", "pro", "cinema"):
+            return q
+    if episode.get("quality_tier"):
+        q = str(episode["quality_tier"]).strip().lower()
+        if q in ("economy", "pro", "cinema"):
+            return q
+    return default_tier if default_tier in ("economy", "pro", "cinema") else "pro"
+
+
+def compute_dynamic_timeout_minutes(
+    episode: dict,
+    stage: str,
+    cfg_timeout_min: int = 90,
+    allowed_modes: Optional[set[str]] = None,
+    allowed_shots: Optional[set[str]] = None,
+    cli_quality: str = "auto",
+    default_tier: str = "pro",
+    gpu_name: Optional[str] = None,
+) -> int:
+    """Scale HARD_TIMEOUT_MIN automatically with pending pro/cinema clip count and selected GPU."""
+    if stage == "keyframes":
+        return max(45, int(cfg_timeout_min))
+    g_upper = (gpu_name or "").upper()
+    is_hopper_or_blackwell = any(tok in g_upper for tok in ("H100", "H200", "B200", "PRO 6000", "PRO_6000"))
+    cinema_per_clip = 12 if (not g_upper or is_hopper_or_blackwell) else 24
+    est_min = 25
+    for shot in iter_visual_items(episode):
+        sid = shot.get("id", "")
+        m = shot.get("mode", "")
+        if allowed_modes and m not in allowed_modes:
+            continue
+        if allowed_shots and sid not in allowed_shots:
+            continue
+        if m == "i2v_14b":
+            q = resolve_quality_tier(episode, shot, cli_quality=cli_quality, default_tier=default_tier)
+            est_min += cinema_per_clip if q == "cinema" else (8 if q == "pro" else 4)
+        elif m in ("t2v", "i2v", "s2v", "ltx25_av"):
+            est_min += 4
+    return max(int(cfg_timeout_min), est_min)
+
+
+def _keyframe_hash_stale(episode: dict, shot: dict, st: dict) -> bool:
+    """Return True if shot's keyframe prompt/seed/size differs from manifest keyframe_hash."""
+    prev_hash = st.get("keyframe_hash")
+    if not prev_hash or not shot.get("generate_keyframe_prompt") or not episode.get("resolution"):
+        return False
+    try:
+        import run_episode as _re_mod
+        width, height = episode["resolution"]
+        mode = shot.get("mode", "")
+        kf_wkey = _re_mod.keyframe_wkey_for_item(episode, shot)
+        kf_w, kf_h = _re_mod.keyframe_params_for_item(width, height, mode, shot)
+        kf_prompt = _re_mod.compose_item_prompt(
+            episode.get("style_prefix", ""), shot, shot["generate_keyframe_prompt"]
+        )
+        char_refs = episode.get("character_refs", {})
+        char_key = shot.get("character_ref", "")
+        char_ref_path = char_refs.get(char_key, char_key) if char_key else ""
+        subj_ref_str = _re_mod.resolve_subject_ref(episode, shot)
+        payload = {
+            "prompt": kf_prompt,
+            "width": kf_w,
+            "height": kf_h,
+            "seed": int(shot.get("seed", 1000)),
+            "character_ref": char_ref_path,
+        }
+        if kf_wkey != "keyframe":
+            payload["keyframe_wkey"] = kf_wkey
+        if subj_ref_str:
+            payload["subject_ref"] = subj_ref_str
+            payload["subject_ref_digest"] = _re_mod.file_content_digest(subj_ref_str)
+        return _re_mod.compute_hash(payload) != prev_hash
+    except Exception:
+        return True
 
 
 def compute_required_modes(
     episode: dict,
     stage: str,
     allowed_modes: Optional[set[str]] = None,
+    allowed_shots: Optional[set[str]] = None,
     reuse_existing_sfx: bool = False,
     manifest_shots: Optional[dict] = None,
+    cli_quality: str = "auto",
+    default_tier: str = "pro",
 ) -> list[str]:
     modes: set[str] = set()
     m_shots = manifest_shots or {}
-    kf_mode = keyframe_mode_for_episode(episode)
     for shot in iter_visual_items(episode):
         sid = shot.get("id", "")
         m = shot.get("mode", "")
         if allowed_modes and m not in allowed_modes:
+            continue
+        if allowed_shots and sid not in allowed_shots:
             continue
         st = m_shots.get(sid) or {}
         has_sfx_prompt = bool((shot.get("sfx_prompt") or "").strip()) and not (shot.get("sfx_ref") or "").strip()
@@ -127,15 +227,23 @@ def compute_required_modes(
         if m == "stock":
             continue
         needs_kf = m in ("i2v", "i2v_14b", "s2v", "kenburns") and not shot.get("image_ref")
-        kf_already_done = st.get("keyframe_status") == "done" and _manifest_file_ready(st.get("keyframe_file"))
+        kf_already_done = (
+            st.get("keyframe_status") == "done"
+            and _manifest_file_ready(st.get("keyframe_file"))
+            and not _keyframe_hash_stale(episode, shot, st)
+        )
         if stage in ("keyframes", "all") and needs_kf and not kf_already_done:
-            modes.add(kf_mode)
+            modes.add(keyframe_mode_for_item(episode, shot))
         if stage in ("animate", "all") and m in ("t2v", "i2v", "i2v_14b", "s2v", "ltx25_av"):
             modes.add(m)
+            q_eff = resolve_quality_tier(episode, shot, cli_quality=cli_quality, default_tier=default_tier)
+            if m == "i2v_14b" and q_eff in ("pro", "cinema"):
+                modes.add("rife")
     return sorted(modes)
 
 
-def build_search_query(vcfg: dict, gpu_name: str, disk_gb: int) -> str:
+def build_search_query(vcfg: dict, gpu_name: str, disk_gb: int, max_dph_override: Optional[float] = None) -> str:
+    max_dph = max_dph_override if max_dph_override is not None else vcfg.get("max_dph_usd", 0.85)
     return (
         f"gpu_name={gpu_name} "
         f"num_gpus={vcfg.get('num_gpus', 1)} "
@@ -147,7 +255,7 @@ def build_search_query(vcfg: dict, gpu_name: str, disk_gb: int) -> str:
         f"disk_bw>=500 "
         f"reliability>={vcfg.get('min_reliability', 0.98)} "
         f"cuda_vers>={vcfg.get('min_cuda_version', 12.4)} "
-        f"dph<={vcfg.get('max_dph_usd', 0.85)} "
+        f"dph<={max_dph} "
         f"rentable=true"
     )
 
@@ -204,21 +312,49 @@ def is_allowed_geo(offer: dict) -> bool:
     return True
 
 
+def gpu_candidates_for_tier(
+    vcfg: dict,
+    prefer_high_vram: bool = False,
+    prefer_48gb_first: bool = False,
+    gpu_tier: str = "standard",
+) -> list[tuple[str, Optional[float]]]:
+    """Return ordered list of (gpu_name, optional_max_dph_usd) candidates."""
+    if gpu_tier == "fast":
+        # Opsi 2 Fast GPU tier: 80-96 GB Hopper/Blackwell first (up to $1.65/hr), then standard 48 GB fallback
+        return [
+            ("H100_SXM", 1.65),
+            ("H100_PCIE", 1.65),
+            ("RTX_PRO_6000", 1.65),
+            ("RTX_6000Ada", None),
+            ("L40S", None),
+            ("RTX_A6000", None),
+        ]
+    if prefer_48gb_first:
+        return [("RTX_6000Ada", None), ("L40S", None), ("RTX_A6000", None), ("A40", None), ("RTX_5090", None)]
+    if prefer_high_vram:
+        return [("RTX_5090", None), ("RTX_6000Ada", None), ("L40S", None), ("RTX_A6000", None), ("A40", None)]
+    return [(str(vcfg.get("gpu_name", "RTX_5090")), None), (str(vcfg.get("fallback_gpu_name", "RTX_4090")), None)]
+
+
 def search_best_offer(
     vcfg: dict,
     disk_gb: int,
     min_cpu_ram_gb: int = 24,
     prefer_high_vram: bool = False,
+    prefer_48gb_first: bool = False,
+    gpu_tier: str = "standard",
 ) -> Optional[dict]:
-    if prefer_high_vram:
-        gpu_candidates = ["RTX_5090", "RTX_6000Ada", "L40S", "RTX_A6000", "A40"]
-    else:
-        gpu_candidates = [vcfg.get("gpu_name", "RTX_5090"), vcfg.get("fallback_gpu_name", "RTX_4090")]
+    candidates = gpu_candidates_for_tier(
+        vcfg,
+        prefer_high_vram=prefer_high_vram,
+        prefer_48gb_first=prefer_48gb_first,
+        gpu_tier=gpu_tier,
+    )
 
-    for gpu in gpu_candidates:
+    for gpu, dph_cap in candidates:
         if not gpu:
             continue
-        query = build_search_query(vcfg, gpu, disk_gb)
+        query = build_search_query(vcfg, gpu, disk_gb, max_dph_override=dph_cap)
         print(f"[vast] Searching offers: {query} (min_cpu_ram={min_cpu_ram_gb}GB)")
         proc = run_cmd(vastai_cmd("search", "offers", query, "-o", "dph+", "--raw"))
         offers = [
@@ -292,6 +428,19 @@ def main() -> int:
     parser.add_argument("--episode", default=str(ROOT / "episodes" / "ep01_milo_apples.json"), help="Episode JSON path")
     parser.add_argument("--stage", choices=["keyframes", "animate", "all"], default="all", help="Pipeline stage to execute")
     parser.add_argument("--modes", default="", help="Optional comma-separated mode filter (e.g. i2v_14b)")
+    parser.add_argument("--shots", default="", help="Optional comma-separated visual/shot ID filter passed to run_episode.py")
+    parser.add_argument(
+        "--quality",
+        choices=["auto", "pro", "cinema", "economy"],
+        default="auto",
+        help="Quality tier override: pro (720p+6steps+RIFE), cinema (720p Native 20-step cfg=3.5+RIFE), or economy (480p+4steps)",
+    )
+    parser.add_argument(
+        "--gpu-tier",
+        choices=["standard", "fast"],
+        default="standard",
+        help="GPU selection tier: standard (RTX 6000Ada/L40S <=$0.85/hr) or fast (H100 80GB / RTX PRO 6000 <=$1.65/hr)",
+    )
     parser.add_argument("--reuse-existing-sfx", action="store_true", help="Keep already-generated SFX files instead of re-running MMAudio")
     parser.add_argument("--dry-run", action="store_true", help="Print plan and commands without renting any GPU")
     parser.add_argument("--run", action="store_true", help="Rent GPU, run episode stage, download incrementally, auto-destroy")
@@ -322,6 +471,9 @@ def main() -> int:
 
     episode = json.loads(ep_path.read_text(encoding="utf-8"))
     allowed_modes = {m.strip() for m in args.modes.split(",") if m.strip()} or None
+    allowed_shots = {s.strip() for s in args.shots.split(",") if s.strip()} or None
+    default_tier = str((cfg.get("defaults") or {}).get("quality_tier", "pro")).strip().lower()
+    eff_quality = resolve_quality_tier(episode, None, cli_quality=args.quality, default_tier=default_tier)
     manifest_shots: dict = {}
     ep_manifest_path = ROOT / "outputs" / episode["episode_id"] / "manifest.json"
     if ep_manifest_path.exists():
@@ -333,25 +485,45 @@ def main() -> int:
         episode,
         args.stage,
         allowed_modes=allowed_modes,
+        allowed_shots=allowed_shots,
         reuse_existing_sfx=args.reuse_existing_sfx,
         manifest_shots=manifest_shots,
+        cli_quality=args.quality,
+        default_tier=default_tier,
     )
     disk_gb = int(vcfg.get("min_disk_gb", 120))
-    primary_query = build_search_query(vcfg, vcfg.get("gpu_name", "RTX_5090"), disk_gb)
-    fallback_query = build_search_query(vcfg, vcfg.get("fallback_gpu_name", "RTX_4090"), disk_gb)
+    needs_720p_14b = "i2v_14b" in req_modes and "rife" in req_modes
+    eff_gpu_tier = "fast" if (args.gpu_tier == "fast" or (eff_quality == "cinema" and args.stage != "keyframes")) else "standard"
+    cands_preview = gpu_candidates_for_tier(
+        vcfg,
+        prefer_high_vram=("i2v_14b" in req_modes or "s2v" in req_modes),
+        prefer_48gb_first=needs_720p_14b,
+        gpu_tier=eff_gpu_tier,
+    )
+    primary_query = build_search_query(vcfg, cands_preview[0][0], disk_gb, max_dph_override=cands_preview[0][1])
+    fallback_query = build_search_query(vcfg, cands_preview[1][0], disk_gb, max_dph_override=cands_preview[1][1])
+    hard_timeout_min = compute_dynamic_timeout_minutes(
+        episode,
+        args.stage,
+        cfg_timeout_min=int(vcfg.get("hard_timeout_minutes", 90)),
+        allowed_modes=allowed_modes,
+        allowed_shots=allowed_shots,
+        cli_quality=args.quality,
+        default_tier=default_tier,
+    )
 
     api_key = os.environ.get("VAST_API_KEY", "")
     env_parts = [
-        f"-e HARD_TIMEOUT_MIN={vcfg.get('hard_timeout_minutes', 90)}",
+        f"-e HARD_TIMEOUT_MIN={hard_timeout_min}",
         f"-e REQUIRED_MODES={','.join(req_modes)}",
     ]
     env_display = " ".join(env_parts + (["-e VAST_API_KEY=<REDACTED>"] if api_key else []))
     env_runtime = " ".join(env_parts + ([f"-e VAST_API_KEY={api_key}"] if api_key else []))
 
     if args.dry_run or not args.run:
-        print("=== VAST.AI EPHEMERAL DRY-RUN PLAN v2.5 ($0.00 SPENT) ===")
+        print("=== VAST.AI EPHEMERAL DRY-RUN PLAN v2.7 ($0.00 SPENT) ===")
         print(f"Config          : {args.config}")
-        print(f"Episode         : {ep_path} (stage={args.stage})")
+        print(f"Episode         : {ep_path} (stage={args.stage}, quality_tier={eff_quality}, gpu_tier={eff_gpu_tier})")
         print(f"Lazy Modes      : {req_modes if req_modes else ['NONE (local-only, $0 GPU!)']}")
         if req_modes:
             print(f"Primary query   : vastai search offers \"{primary_query}\" -o \"dph+\"")
@@ -380,17 +552,41 @@ def main() -> int:
     ssh_tunnel: Optional[subprocess.Popen] = None
     try:
         needs_14b = "i2v_14b" in req_modes or "s2v" in req_modes
-        min_ram_gb = 48 if needs_14b else 24
+        needs_qwen_edit = "keyframe_qwen_edit" in req_modes
+        min_ram_gb = 48 if (needs_14b or needs_qwen_edit) else 24
 
         # Normalize onstart script to pure LF (\n) for Linux containers
         onstart_lf = onstart_path.read_text(encoding="utf-8").replace("\r\n", "\n")
         onstart_lf_path = ROOT / "scripts" / ".vastai_onstart_lf.tmp"
 
         for create_try in range(1, 4):
-            offer = search_best_offer(vcfg, disk_gb, min_cpu_ram_gb=min_ram_gb, prefer_high_vram=needs_14b)
+            offer = search_best_offer(
+                vcfg,
+                disk_gb,
+                min_cpu_ram_gb=min_ram_gb,
+                prefer_high_vram=needs_14b,
+                prefer_48gb_first=needs_720p_14b,
+                gpu_tier=eff_gpu_tier,
+            )
             if not offer:
                 print("ERROR: No Vast.ai GPU offers matched config.yaml filters.", file=sys.stderr)
                 return 2
+
+            offer_timeout_min = compute_dynamic_timeout_minutes(
+                episode,
+                args.stage,
+                cfg_timeout_min=int(vcfg.get("hard_timeout_minutes", 90)),
+                allowed_modes=allowed_modes,
+                allowed_shots=allowed_shots,
+                cli_quality=args.quality,
+                default_tier=default_tier,
+                gpu_name=str(offer.get("gpu_name") or ""),
+            )
+            offer_env_parts = [
+                f"-e HARD_TIMEOUT_MIN={offer_timeout_min}",
+                f"-e REQUIRED_MODES={','.join(req_modes)}",
+            ]
+            offer_env_runtime = " ".join(offer_env_parts + ([f"-e VAST_API_KEY={api_key}"] if api_key else []))
 
             onstart_lf_path.write_bytes(onstart_lf.encode("utf-8"))
             create_cmd = vastai_cmd(
@@ -398,7 +594,7 @@ def main() -> int:
                 "--image", str(vcfg.get("docker_image")),
                 "--disk", str(disk_gb),
                 "--ssh", "--cancel-unavail",
-                "--env", env_runtime,
+                "--env", offer_env_runtime,
                 "--onstart", str(onstart_lf_path),
                 "--raw",
             )
@@ -487,6 +683,10 @@ def main() -> int:
             ]
             if args.modes:
                 cmd.extend(["--modes", args.modes])
+            if args.shots:
+                cmd.extend(["--shots", args.shots])
+            if args.quality and args.quality != "auto":
+                cmd.extend(["--quality", args.quality])
             if args.reuse_existing_sfx:
                 cmd.append("--reuse-existing-sfx")
             return cmd

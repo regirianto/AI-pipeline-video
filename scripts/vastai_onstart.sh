@@ -72,6 +72,7 @@ COMFYUI_COMMIT="237920d"
 VHS_COMMIT="775ae69"
 WAN_COMMIT="a7439db"
 MMAUDIO_COMMIT="8eaeb72"
+RIFE_COMMIT="1dc610d"
 
 pin_repo() {
   local dir="$1"
@@ -121,9 +122,23 @@ if has_mode "sfx"; then
   install_node "https://github.com/kijai/ComfyUI-MMAudio.git" "ComfyUI-MMAudio" "$MMAUDIO_COMMIT"
 fi
 
+if has_mode "rife"; then
+  install_node "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation.git" "ComfyUI-Frame-Interpolation" "$RIFE_COMMIT"
+  if [ -f "ComfyUI-Frame-Interpolation/requirements-no-cupy.txt" ]; then
+    grep -vE '^(torch|torchvision|torchaudio|opencv-python|opencv-contrib-python)([<>=!~ ]|$)' \
+      "ComfyUI-Frame-Interpolation/requirements-no-cupy.txt" > /tmp/rife_req.txt || true
+    uv pip install --python "$PY_BIN" --no-progress -r /tmp/rife_req.txt || true
+  fi
+fi
+
 # Ensure headless OpenCV after all custom_nodes so VideoHelperSuite imports cleanly without libGL.so.1!
 uv pip uninstall --python "$PY_BIN" opencv-python opencv-contrib-python >/dev/null 2>&1 || true
 uv pip install --python "$PY_BIN" --no-progress opencv-python-headless
+
+if has_mode "i2v_14b" || has_mode "t2v" || has_mode "i2v" || has_mode "s2v"; then
+  echo "[onstart] Installing SageAttention for 2x+ lossless Wan 2.2 speedup..."
+  uv pip install --python "$PY_BIN" --no-progress sageattention || true
+fi
 
 cd /workspace/ComfyUI
 mkdir -p models/diffusion_models models/text_encoders models/vae models/loras models/checkpoints models/audio_encoders models/mmaudio input
@@ -186,6 +201,20 @@ if has_mode "keyframe_zimage"; then
     --local-dir models
 fi
 
+if has_mode "keyframe_qwen_edit"; then
+  echo "[onstart] Downloading Qwen-Image-Edit 2511 FP8 + Qwen2.5-VL + VAE + Lightning 8-step LoRA (Apache 2.0)..."
+  hf_dl Comfy-Org/Qwen-Image-Edit_ComfyUI \
+    split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors \
+    --local-dir models
+  hf_dl Comfy-Org/Qwen-Image_ComfyUI \
+    split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors \
+    split_files/vae/qwen_image_vae.safetensors \
+    --local-dir models
+  hf_dl lightx2v/Qwen-Image-Edit-2511-Lightning \
+    Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors \
+    --local-dir models/loras
+fi
+
 if has_mode "sfx"; then
   echo "[onstart] Downloading MMAudio Large 44k v2 (MIT, Video-to-Audio Foley)..."
   hf_dl Kijai/MMAudio_safetensors \
@@ -203,14 +232,20 @@ for sub in diffusion_models text_encoders vae loras checkpoints audio_encoders; 
 done
 
 VRAM_MB="$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -d '[:space:]' || echo 0)"
-if [ "${VRAM_MB:-0}" -ge 30000 ]; then
+if [ "${VRAM_MB:-0}" -ge 40000 ]; then
   VRAM_FLAGS=""
+elif [ "${VRAM_MB:-0}" -ge 30000 ]; then
+  VRAM_FLAGS="--reserve-vram 3.0"
 else
   VRAM_FLAGS="--lowvram --reserve-vram 5.0"
 fi
-echo "[onstart] Starting ComfyUI headless server on 0.0.0.0:8188 (VRAM=${VRAM_MB}MB flags='${VRAM_FLAGS}')..."
+SPEED_FLAGS="--fast fp8_matrix_mult"
+if "$PY_BIN" -c "import sageattention" >/dev/null 2>&1; then
+  SPEED_FLAGS="--use-sage-attention --fast fp8_matrix_mult"
+fi
+echo "[onstart] Starting ComfyUI headless server on 0.0.0.0:8188 (VRAM=${VRAM_MB}MB flags='${VRAM_FLAGS} ${SPEED_FLAGS}')..."
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
-nohup python3 main.py --listen 0.0.0.0 --port 8188 ${VRAM_FLAGS} --preview-method none </dev/null >/workspace/comfyui.log 2>&1 &
+nohup python3 main.py --listen 0.0.0.0 --port 8188 ${VRAM_FLAGS} ${SPEED_FLAGS} --preview-method none </dev/null >/workspace/comfyui.log 2>&1 &
 
 for i in $(seq 1 90); do
   if curl -sf http://127.0.0.1:8188/system_stats >/dev/null 2>&1; then

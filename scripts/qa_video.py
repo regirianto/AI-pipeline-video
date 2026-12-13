@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""
+Automated Local QA Gate, Visual Contact Sheet & 3-Thumbnail Exporter ($0 GPU).
+
+Features:
+  1. Technical & Loudness Audit: ffprobe resolution/FPS/duration + FFmpeg loudnorm
+     measurement (Integrated LUFS, True Peak dBTP, LRA).
+  2. Subtitle Audit: detects cue timestamp overlaps, em/en-dashes, and pause tag leaks.
+  3. Visual Contact Sheet (4xN labeled PNG grid): extracts the mid-frame of every
+     rendered shot (or approved keyframe PNG if --keyframes-only) so 50+ long-form
+     shots can be QA-inspected in a single image.
+  4. 3-Candidate YouTube Thumbnail Exporter (--thumbnails): selects 3 sharpest/highest-contrast
+     hero frames (or explicit episode 'thumbnail_shots'), formats to 1280x720 (16:9) with
+     subtle cinematic contrast & dark vignette for YouTube Studio negative-space text.
+
+Usage:
+  python scripts/qa_video.py --episode episodes/short04_venera13_venus.json --video outputs/short04_venera13_venus_final.mp4 --thumbnails
+  python scripts/qa_video.py --episode episodes/short04_venera13_venus.json --keyframes-only
+"""
+
+import argparse
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageStat
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def iter_visuals(episode: dict) -> List[Dict[str, Any]]:
+    if episode.get("segments"):
+        out: List[Dict[str, Any]] = []
+        for seg in episode.get("segments", []):
+            for vis in seg.get("visuals", []):
+                out.append(vis)
+        return out
+    return list(episode.get("shots", []))
+
+
+def probe_video_info(video_path: Path) -> Dict[str, Any]:
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe or not video_path.exists():
+        return {}
+    res = subprocess.run(
+        [
+            ffprobe, "-v", "error",
+            "-show_entries", "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate",
+            "-of", "json",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return {}
+    data = json.loads(res.stdout)
+    info: Dict[str, Any] = {
+        "duration_sec": round(float((data.get("format") or {}).get("duration", 0.0) or 0.0), 3),
+        "size_mb": round(int((data.get("format") or {}).get("size", 0) or 0) / (1024 * 1024), 2),
+    }
+    for st in data.get("streams", []):
+        if st.get("codec_type") == "video":
+            info["video_codec"] = st.get("codec_name")
+            info["width"] = int(st.get("width", 0))
+            info["height"] = int(st.get("height", 0))
+            info["fps"] = st.get("r_frame_rate")
+        elif st.get("codec_type") == "audio":
+            info["audio_codec"] = st.get("codec_name")
+    return info
+
+
+def measure_loudness(video_path: Path) -> Dict[str, Any]:
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg or not video_path.exists():
+        return {}
+    res = subprocess.run(
+        [
+            ffmpeg, "-hide_banner", "-i", str(video_path),
+            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", res.stderr, re.DOTALL)
+    if not m:
+        return {}
+    try:
+        raw = json.loads(m.group(0))
+        return {
+            "integrated_lufs": float(raw["input_i"]),
+            "true_peak_dbtp": float(raw["input_tp"]),
+            "lra": float(raw["input_lra"]),
+        }
+    except Exception:
+        return {}
+
+
+def _parse_srt_ms(ts: str) -> int:
+    h, m, rest = ts.strip().split(":")
+    s, ms = rest.split(",")
+    return ((int(h) * 3600 + int(m) * 60 + int(s)) * 1000) + int(ms)
+
+
+def audit_srt(srt_path: Path) -> Dict[str, Any]:
+    if not srt_path.exists():
+        return {"exists": False}
+    txt = srt_path.read_text(encoding="utf-8")
+    blocks = [b.strip() for b in re.split(r"\r?\n\r?\n+", txt.strip()) if b.strip()]
+    overlaps: List[str] = []
+    em_dash_cues: List[int] = []
+    pause_leak_cues: List[int] = []
+    prev_end = -1
+    for i, blk in enumerate(blocks, 1):
+        lines = blk.splitlines()
+        if len(lines) < 3 or " --> " not in lines[1]:
+            continue
+        st_s, en_s = lines[1].split(" --> ", 1)
+        st_ms, en_ms = _parse_srt_ms(st_s), _parse_srt_ms(en_s)
+        if prev_end > st_ms:
+            overlaps.append(f"cue {i - 1}->{i} ({prev_end}ms > {st_ms}ms)")
+        prev_end = en_ms
+        body = " ".join(lines[2:])
+        if "—" in body or "–" in body:
+            em_dash_cues.append(i)
+        if re.search(r"\[\s*\d+(?:\.\d+)?s\s+pause", body, re.IGNORECASE):
+            pause_leak_cues.append(i)
+    return {
+        "exists": True,
+        "cue_count": len(blocks),
+        "overlaps": overlaps,
+        "em_dash_cues": em_dash_cues,
+        "pause_leak_cues": pause_leak_cues,
+        "clean": (not overlaps and not em_dash_cues and not pause_leak_cues),
+    }
+
+
+def _extract_mid_frame(ffmpeg: str, mp4_path: Path, out_png: Path) -> bool:
+    info = probe_video_info(mp4_path)
+    mid = max(0.1, float(info.get("duration_sec", 2.0)) * 0.5)
+    res = subprocess.run(
+        [ffmpeg, "-y", "-v", "error", "-ss", f"{mid:.3f}", "-i", str(mp4_path), "-frames:v", "1", str(out_png)],
+        capture_output=True,
+        text=True,
+    )
+    return res.returncode == 0 and out_png.exists()
+
+
+def _image_contrast_sharpness_score(img: Image.Image) -> float:
+    gray = img.convert("L")
+    contrast = ImageStat.Stat(gray).stddev[0]
+    edges = gray.filter(ImageFilter.FIND_EDGES)
+    sharpness = ImageStat.Stat(edges).mean[0]
+    return float(contrast * 0.6 + sharpness * 1.4)
+
+
+def build_contact_sheet(
+    items: List[Tuple[str, str, Path]],
+    out_png: Path,
+    cols: int = 4,
+    tile_w: int = 360,
+    tile_h: int = 360,
+) -> Optional[Path]:
+    """Create a labeled cols x rows contact sheet PNG from [(shot_id, tag, img_path), ...]."""
+    valid = [(sid, tag, p) for sid, tag, p in items if p.exists()]
+    if not valid:
+        return None
+    label_h = 34
+    pad = 10
+    rows = math.ceil(len(valid) / cols)
+    # Match tile aspect ratio to first image
+    with Image.open(valid[0][2]) as sample:
+        sw, sh = sample.size
+    if sw > sh:
+        tile_w, tile_h = 420, int(round(420 * sh / max(1, sw)))
+    else:
+        tile_h, tile_w = 420, int(round(420 * sw / max(1, sh)))
+
+    sheet_w = pad + cols * (tile_w + pad)
+    sheet_h = pad + rows * (tile_h + label_h + pad)
+    sheet = Image.new("RGB", (sheet_w, sheet_h), (18, 18, 22))
+    draw = ImageDraw.Draw(sheet)
+
+    for idx, (sid, tag, img_p) in enumerate(valid):
+        r, c = divmod(idx, cols)
+        x0 = pad + c * (tile_w + pad)
+        y0 = pad + r * (tile_h + label_h + pad)
+        with Image.open(img_p) as im:
+            im_rgb = im.convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+            sheet.paste(im_rgb, (x0, y0))
+        draw.rectangle([x0, y0 + tile_h, x0 + tile_w, y0 + tile_h + label_h], fill=(28, 30, 36))
+        draw.text((x0 + 8, y0 + tile_h + 9), f"{idx + 1:02d}. {sid} [{tag}]"[:46], fill=(235, 232, 220))
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_png)
+    return out_png
+
+
+def export_thumbnails(
+    items: List[Tuple[str, str, Path]],
+    out_dir: Path,
+    preferred_shots: Optional[List[str]] = None,
+    count: int = 3,
+) -> List[Path]:
+    """Export 3 high-contrast 1280x720 (16:9) YouTube thumbnail candidates with subtle vignette."""
+    valid = [(sid, p) for sid, _tag, p in items if p.exists()]
+    if not valid:
+        return []
+
+    chosen: List[Tuple[str, Path]] = []
+    if preferred_shots:
+        by_id = {sid: p for sid, p in valid}
+        for ps in preferred_shots:
+            if ps in by_id:
+                chosen.append((ps, by_id[ps]))
+    if len(chosen) < count:
+        scored: List[Tuple[float, str, Path]] = []
+        used = {sid for sid, _ in chosen}
+        for sid, p in valid:
+            if sid in used:
+                continue
+            with Image.open(p) as im:
+                sc = _image_contrast_sharpness_score(im)
+            scored.append((sc, sid, p))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        for _sc, sid, p in scored[: max(0, count - len(chosen))]:
+            chosen.append((sid, p))
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tw, th = 1280, 720
+    # Precompute subtle cinematic dark vignette mask
+    vignette = Image.new("L", (tw, th), 255)
+    vpix = vignette.load()
+    cx, cy = tw * 0.56, th * 0.50
+    max_d = math.hypot(tw * 0.65, th * 0.65)
+    for y in range(th):
+        dy = y - cy
+        for x in range(tw):
+            d = math.hypot(x - cx, dy) / max_d
+            # Slightly darker left side for YouTube Studio title text negative space
+            left_darken = 0.78 if x < tw * 0.35 else 1.0
+            factor = max(0.35, min(1.0, (1.0 - 0.52 * (d ** 2)) * left_darken))
+            vpix[x, y] = int(255 * factor)
+
+    saved: List[Path] = []
+    for idx, (sid, img_p) in enumerate(chosen[:count], 1):
+        with Image.open(img_p) as im:
+            rgb = im.convert("RGB")
+            # Cover-crop to 16:9 (1280x720)
+            src_ratio = rgb.width / max(1, rgb.height)
+            tgt_ratio = tw / th
+            if src_ratio > tgt_ratio:
+                new_w = int(round(rgb.height * tgt_ratio))
+                left = (rgb.width - new_w) // 2
+                cropped = rgb.crop((left, 0, left + new_w, rgb.height))
+            else:
+                new_h = int(round(rgb.width / tgt_ratio))
+                top = (rgb.height - new_h) // 2
+                cropped = rgb.crop((0, top, rgb.width, top + new_h))
+            resized = cropped.resize((tw, th), Image.Resampling.LANCZOS)
+            graded = ImageEnhance.Contrast(resized).enhance(1.12)
+            graded = ImageEnhance.Color(graded).enhance(1.06)
+            dark_bg = Image.new("RGB", (tw, th), (6, 7, 10))
+            final = Image.composite(graded, dark_bg, vignette)
+            dest = out_dir / f"thumb_{idx:02d}_{sid}.png"
+            final.save(dest)
+            saved.append(dest)
+    return saved
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Automated Local QA Gate, Contact Sheet & Thumbnail Exporter ($0)")
+    parser.add_argument("--episode", required=True, help="Path to episode JSON")
+    parser.add_argument("--video", default="", help="Optional path to assembled final MP4")
+    parser.add_argument("--clips-dir", default="", help="Optional episode output directory (defaults to outputs/<episode_id>)")
+    parser.add_argument("--keyframes-only", action="store_true", help="Build contact sheet from keyframes/*.png instead of rendered MP4s")
+    parser.add_argument("--thumbnails", action="store_true", help="Export 3 high-CTR 1280x720 YouTube thumbnail candidates")
+    args = parser.parse_args()
+
+    ep_path = Path(args.episode)
+    episode = json.loads(ep_path.read_text(encoding="utf-8"))
+    ep_id = episode["episode_id"]
+    clips_dir = Path(args.clips_dir) if args.clips_dir else (ROOT / "outputs" / ep_id)
+    ffmpeg = shutil.which("ffmpeg")
+
+    report: Dict[str, Any] = {"episode_id": ep_id}
+    if args.video:
+        vid_path = Path(args.video)
+        report["video"] = probe_video_info(vid_path)
+        report["loudness"] = measure_loudness(vid_path)
+        report["srt"] = audit_srt(vid_path.with_suffix(".srt"))
+
+    visuals = iter_visuals(episode)
+    sheet_items: List[Tuple[str, str, Path]] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for vis in visuals:
+            sid = vis["id"]
+            tag = f"{vis.get('mode', '?')}/{vis.get('quality_tier', episode.get('quality_tier', 'pro'))}"
+            kf_p = clips_dir / "keyframes" / f"{sid}_keyframe.png"
+            mp4_p = clips_dir / f"{sid}.mp4"
+            if args.keyframes_only or not mp4_p.exists() or not ffmpeg:
+                if kf_p.exists():
+                    sheet_items.append((sid, "kf", kf_p))
+            else:
+                mid_png = tmp_dir / f"{sid}_mid.png"
+                if _extract_mid_frame(ffmpeg, mp4_p, mid_png):
+                    sheet_items.append((sid, tag, mid_png))
+                elif kf_p.exists():
+                    sheet_items.append((sid, "kf", kf_p))
+
+        sheet_name = "qa_keyframes_sheet.png" if args.keyframes_only else "qa_contact_sheet.png"
+        sheet_out = build_contact_sheet(sheet_items, clips_dir / sheet_name)
+        if sheet_out:
+            report["contact_sheet"] = str(sheet_out)
+
+        if args.thumbnails and sheet_items:
+            thumbs = export_thumbnails(
+                sheet_items,
+                clips_dir / "thumbnails",
+                preferred_shots=episode.get("thumbnail_shots"),
+                count=3,
+            )
+            report["thumbnails"] = [str(t) for t in thumbs]
+
+    report_path = clips_dir / "qa_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

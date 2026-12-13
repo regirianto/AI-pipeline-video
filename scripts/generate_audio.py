@@ -22,9 +22,11 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import wave
 from pathlib import Path
@@ -33,7 +35,9 @@ from typing import Any, Dict, List, Optional, Tuple
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
-from tts_text_normalizer import normalize_tts_text
+from tts_text_normalizer import normalize_tts_text, strip_pause_markers
+
+_RE_PAUSE_TAG = re.compile(r"\[\s*(\d+(?:\.\d+)?)s\s+pause([^\]]*)\]", re.IGNORECASE)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 KOKORO_MODEL_DIR = PROJECT_ROOT / "models" / "kokoro"
@@ -271,26 +275,99 @@ def synthesize_edge_tts(text: str, voice: str, out_wav: Path, speed: float = 1.0
         raise RuntimeError(f"ffmpeg WAV conversion failed: {conv.stderr[-400:]}")
 
 
+def parse_pause_chunks(text: str) -> List[Tuple[str, Any]]:
+    """
+    Split text containing inline [0.3s pause] / [1.8s pause for ...] markers into
+    an ordered sequence of ('speech', normalized_text) and ('pause', seconds_float).
+    """
+    parts: List[Tuple[str, Any]] = []
+    pos = 0
+    for m in _RE_PAUSE_TAG.finditer(text or ""):
+        before = (text[pos:m.start()] or "").strip()
+        if before:
+            norm = normalize_tts_text(before)
+            if norm:
+                parts.append(("speech", norm))
+        pause_sec = max(0.05, float(m.group(1)))
+        parts.append(("pause", pause_sec))
+        pos = m.end()
+    tail = (text[pos:] or "").strip()
+    if tail:
+        norm = normalize_tts_text(tail)
+        if norm:
+            parts.append(("speech", norm))
+    return parts
+
+
+def _stitch_wav_chunks(chunk_items: List[Tuple[str, Any]], out_wav: Path) -> None:
+    """Concatenate 24kHz mono PCM16 WAV chunks and exact silence spans into out_wav."""
+    sample_rate = 24000
+    nchannels = 1
+    sampwidth = 2
+    pcm_blocks: List[bytes] = []
+
+    for kind, val in chunk_items:
+        if kind == "wav":
+            with wave.open(str(val), "rb") as wf:
+                sample_rate = wf.getframerate()
+                nchannels = wf.getnchannels()
+                sampwidth = wf.getsampwidth()
+                pcm_blocks.append(wf.readframes(wf.getnframes()))
+        elif kind == "pause":
+            n_frames = max(1, int(round(float(val) * sample_rate)))
+            pcm_blocks.append(b"\x00" * (n_frames * nchannels * sampwidth))
+
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out_wav), "wb") as out_wf:
+        out_wf.setnchannels(nchannels)
+        out_wf.setsampwidth(sampwidth)
+        out_wf.setframerate(sample_rate)
+        for blk in pcm_blocks:
+            out_wf.writeframes(blk)
+
+
 def synthesize_audio(text: str, voice: str, out_wav: Path, engine: str, speed: float = 1.0) -> str:
-    if engine == "kokoro":
-        synthesize_kokoro(text, voice, out_wav, speed=speed)
-        return "kokoro"
-    if engine == "edge_tts":
-        synthesize_edge_tts(text, voice, out_wav, speed=speed)
-        return "edge_tts"
-    try:
-        synthesize_kokoro(text, voice, out_wav, speed=speed)
-        return "kokoro"
-    except ImportError:
-        try:
-            synthesize_edge_tts(text, voice, out_wav, speed=speed)
+    def _synth_single(chunk_text: str, dest: Path) -> str:
+        if engine == "kokoro":
+            synthesize_kokoro(chunk_text, voice, dest, speed=speed)
+            return "kokoro"
+        if engine == "edge_tts":
+            synthesize_edge_tts(chunk_text, voice, dest, speed=speed)
             return "edge_tts"
-        except ImportError as exc:
-            raise RuntimeError(
-                "No local TTS engine installed. Install either:\n"
-                "  pip install kokoro soundfile    (offline, best voice control)\n"
-                "  pip install edge-tts            (lightweight, fast English voices)"
-            ) from exc
+        try:
+            synthesize_kokoro(chunk_text, voice, dest, speed=speed)
+            return "kokoro"
+        except ImportError:
+            try:
+                synthesize_edge_tts(chunk_text, voice, dest, speed=speed)
+                return "edge_tts"
+            except ImportError as exc:
+                raise RuntimeError(
+                    "No local TTS engine installed. Install either:\n"
+                    "  pip install kokoro soundfile    (offline, best voice control)\n"
+                    "  pip install edge-tts            (lightweight, fast English voices)"
+                ) from exc
+
+    if not _RE_PAUSE_TAG.search(text or ""):
+        return _synth_single(text, out_wav)
+
+    tokens = parse_pause_chunks(text)
+    if not tokens:
+        return _synth_single(strip_pause_markers(text), out_wav)
+
+    used_engine = engine
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        stitch_items: List[Tuple[str, Any]] = []
+        for idx, (kind, val) in enumerate(tokens):
+            if kind == "speech":
+                part_wav = tmp_dir / f"part_{idx:02d}.wav"
+                used_engine = _synth_single(str(val), part_wav)
+                stitch_items.append(("wav", part_wav))
+            else:
+                stitch_items.append(("pause", float(val)))
+        _stitch_wav_chunks(stitch_items, out_wav)
+    return used_engine
 
 
 def resolve_or_synthesize_track(
@@ -403,13 +480,21 @@ def main() -> None:
     if is_documentary:
         for seg in episode.get("segments", []):
             seg_id = seg["id"]
-            text = (seg.get("narration") or seg.get("dialogue") or "").strip()
+            raw_text = (seg.get("narration") or seg.get("dialogue") or "").strip()
+            text = strip_pause_markers(raw_text)
             explicit_tts = (seg.get("tts_text") or "").strip()
-            spoken_text = explicit_tts if explicit_tts else normalize_tts_text(text)
+            if explicit_tts:
+                spoken_text = explicit_tts
+            elif _RE_PAUSE_TAG.search(raw_text):
+                # Keep pause markers intact for synthesize_audio while normalizing speech chunks
+                spoken_text = raw_text
+            else:
+                spoken_text = normalize_tts_text(raw_text)
             voice = seg.get("voice", episode.get("default_voice", "bm_george"))
             speed = float(seg.get("speed", episode.get("narration_speed", 0.95)))
             audio_ref = (seg.get("audio_ref") or "").strip()
             visuals = seg.get("visuals", [])
+            seg_pad = float(seg.get("pad_sec", pad_sec)) + float(seg.get("tail_silence_sec", 0.0))
 
             if not visuals:
                 sys.exit(f"ERROR: segment '{seg_id}' has no 'visuals'.")
@@ -419,13 +504,13 @@ def main() -> None:
                     seg_id, spoken_text, voice, speed, audio_ref, audio_dir,
                     args.engine, prev_segments.get(seg_id, {}), args.force, args.dry_run,
                 )
-                seg_total = round(dur + pad_sec, 3)
+                seg_total = round(dur + seg_pad, 3)
                 print(
                     f"\n  [SEGMENT {seg_id}] ({used_src}) voice={voice} speed={speed:.2f} | "
-                    f"audio={dur:.2f}s (+{pad_sec:.2f}s pad = {seg_total:.2f}s) across {len(visuals)} visual(s)"
+                    f"audio={dur:.2f}s (+{seg_pad:.2f}s pad = {seg_total:.2f}s) across {len(visuals)} visual(s)"
                 )
                 if spoken_text and spoken_text != text:
-                    tag = "TTS-OVERRIDE" if explicit_tts else "TTS-NORM"
+                    tag = "TTS-OVERRIDE" if explicit_tts else ("TTS-PAUSE" if _RE_PAUSE_TAG.search(raw_text) else "TTS-NORM")
                     print(f"    [{tag}] '{text}' -> '{spoken_text}'")
             else:
                 rel_wav, dur, used_src, d_hash = "", 0.0, "silent", ""
