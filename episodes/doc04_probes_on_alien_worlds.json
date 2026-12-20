@@ -1,0 +1,804 @@
+{
+  "episode_id": "doc04_probes_on_alien_worlds",
+  "title": "4 Probes Still Sitting on Alien Worlds",
+  "channel": "Uncharted Time",
+  "format": "documentary",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "quality_tier": "pro",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "subject_refs": {
+    "opportunity_rover": "assets/refs/nasa_opportunity_rover.jpg"
+  },
+  "style_prefix": "cinematic 70mm space documentary photography, photorealistic scientific naturalism, stark directional sunlight, rich atmospheric textures, subtle 35mm film grain, slow steady documentary camera, center-framed subject",
+  "negative_prompt": "people, humans, astronauts, faces, hands, crowds, blue earth sky on mars or venus or titan, green grass, trees, ocean waves on titan, molten lava rivers, fire, flames, explosions, sci-fi neon lasers, glowing plasma, saturn rings on mars or venus, duplicate planets, cartoon, anime, plastic CGI toy, floating text, IMAX logo, letters, numbers, watermarks, logos, static frozen image",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 0.94,
+  "audio_pad_sec": 0.45,
+  "crossfade_sec": 0.35,
+  "segment_crossfade_sec": 1.0,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.11,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": false,
+  "subtitle_max_words": 7,
+  "chapter_banner_persistent": false,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.5,
+  "end_audio_fade_sec": 2.4,
+  "thumbnail_shots": [
+    "shot_01_bright_venus_hook",
+    "shot_09_opportunity_valley_wide",
+    "shot_28_huygens_touchdown_surface",
+    "shot_40_philae_wedged_abydos"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "VENUS · 1982",
+      "speed": 0.95,
+      "pad_sec": 0.45,
+      "narration": "You are looking at 4 probes given 32 minutes on Venus or 90 days on Mars before crushing or freezing dead, yet none stopped. Why? Scattered across four alien worlds right now sit four real human-built spacecraft. None of them were ever designed to come home, and every single one outlived the death clock engineers built into it.",
+      "visuals": [
+        {
+          "id": "shot_01_bright_venus_hook",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9401,
+          "weight": 0.23,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking bright cinematic 70mm space documentary photograph of an authentic 1982 Soviet Venera 13 armored space lander sitting centered on flat dark volcanic basalt rock slabs on the surface of Venus, luminous bright golden-amber overcast sulfuric sky filling the upper three quarters of frame with glowing warm ochre atmospheric haze, compact matte dark-olive-gray bolted titanium spherical hull with wide flat circular metal drag-brake disc collar and circular toothed steel base ring, heat shimmer rising gently above rocky terrain, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow majestic documentary push-in toward the armored matte dark-gray Soviet Venera 13 lander resting centered on cracked dark basalt rock slabs beneath a bright glowing golden-amber sulfuric sky on Venus, subtle atmospheric heat shimmer rippling across the horizon, cinematic 70mm space documentary, 35mm film grain",
+          "sfx_prompt": "deep warm planetary atmospheric wind rumble with faint subtle metallic resonance",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_02_four_worlds_montage_mars",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "opportunity_rover",
+          "seed": 9402,
+          "weight": 0.385,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Mars Exploration Rover Opportunity with its flat dark solar deck, tall silver Pancam mast, and circular high-gain dish from the reference image into a bright wide horizontal 16:9 70mm documentary landscape, rover centered on a sunlit rust-orange Martian rocky ridge under a luminous peach-amber Martian sky, crisp wheel tracks curving across bright iron-oxide sand behind it, photorealistic documentary photography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow steady zoom-in across sunlit rust-orange Martian plains toward the lone six-wheeled Opportunity rover",
+          "sfx_prompt": "soft dry Martian desert wind humming gently across open canyon rock",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_03_titan_comet_horizon_tease",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9403,
+          "weight": 0.385,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 luminous alien landscape documentary photograph of Saturn's moon Titan seen from low ground level, bright glowing golden-orange nitrogen-methane atmospheric fog filling the upper sky, flat dark damp hydrocarbon soil covered with hundreds of smooth rounded water-ice pebbles stretching to a misty amber horizon, austere scientific photorealism, 70mm documentary cinematography, subtle 35mm film grain",
+          "prompt": "Slow contemplative pan right across Titan's pebble-strewn plain under luminous orange methane fog",
+          "sfx_prompt": "quiet alien sub-zero wind whisper in dense planetary haze",
+          "sfx_volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "seg_02_venera13_prologue",
+      "chapter_title": "VENUS · 1982",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "Start on Venus, March 1, 1982. The Soviet lander Venera 13 dropped through thirty miles of sulfuric acid clouds into air hot enough to melt lead, 855 degrees Fahrenheit, under pressure like three thousand feet underwater. Engineers expected its titanium hull to fail in 32 minutes. Instead, it drilled into volcanic basalt, snapped the first color panoramas of Venus, recorded the first audio on another planet, and kept broadcasting for 127 minutes until the heat finally won. Its armored shell still sits on that scorching plain today, the first monument in a silent fleet.",
+      "visuals": [
+        {
+          "id": "shot_04_venera_descent_clouds",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9404,
+          "weight": 0.16,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic wide documentary shot inside dense glowing yellow-amber sulfuric clouds high above Venus, the authentic matte dark-olive-gray bolted titanium Soviet Venera 13 descent lander centered in frame plunging steadily downward through swirling bright ochre cloud banks, wide circular flat metal drag-brake collar and circular toothed base ring clearly visible, diffused golden storm light surrounding the spacecraft, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Smooth slow tracking shot following the compact matte dark-gray Soviet Venera 13 lander plunging steadily downward through bright swirling golden-amber sulfuric clouds on Venus, dense mist rushing upward past its circular metal aerodynamic collar, cinematic 70mm documentary",
+          "sfx_prompt": "dense swirling planetary wind rushing past heavy armored metal hull",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_05_venera_drill_basalt",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9405,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 close ground-level documentary photograph of the Soviet Venera 13 lander's heavy steel mechanical soil drill arm pressing firmly into dry cracked dark charcoal basalt rock on Venus, toothed circular steel landing ring visible on the edge, warm glowing amber-ochre atmospheric daylight illuminating dusty volcanic slabs, no fire or lava, authentic 1982 space engineering realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow close zoom-in on Venera 13's mechanical drill biting into Venusian volcanic basalt",
+          "sfx_prompt": "low metallic mechanical grinding and muffled surface wind on dense atmosphere",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_06_venera_color_panorama",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9406,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sweeping panoramic ground photograph of the flat rocky volcanic plain of Phoebe Regio on Venus, fractured layered dark charcoal basalt plates coated in fine ochre dust stretching out under a uniformly glowing amber-gold sulfuric sky, dense hazy horizon with zero sun disc visible, scientific photorealistic space documentary, 35mm film grain",
+          "prompt": "Slow steady pan left across the scorching volcanic basalt plain of Venus beneath glowing amber clouds",
+          "sfx_prompt": "steady deep low sulfuric wind rumble across flat barren rock",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_07_venera_silent_monument",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9407,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 solemn wide documentary shot of the weathered matte dark-gray Soviet Venera 13 titanium lander sitting motionless and silent at center frame on endless dark cracked basalt plains of Venus, glowing dense orange-amber overcast sky filling the background, subtle atmospheric haze, timeless silent monument aesthetic, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn zoom-out leaving the silent Venera 13 lander alone on the basalt plains of Venus",
+          "sfx_prompt": "quiet fading radio carrier static dissolving into warm low planetary wind",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_03_opportunity_arrival",
+      "chapter_title": "MARS · 2004–2018",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Twenty-two years later, NASA sent a far smaller machine to a freezing desert two hundred million miles away. On January 25, 2004, the solar-powered rover Opportunity bounced inside giant airbags into a tiny crater on Mars. Its mission plan was simple and brutal. Survive 90 Martian days, drive roughly a thousand yards, study ancient water-bearing rocks, and then let red Martian dust choke its solar panels until its electronics froze dead.",
+      "visuals": [
+        {
+          "id": "shot_08_mars_horizon_dawn",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9408,
+          "weight": 0.41,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 expansive sunlit 70mm documentary photograph of Meridiani Planum on Mars at morning light, vast bright rust-orange iron-oxide dunes and layered crater rim bedrock glowing under a pale butterscotch-amber Martian sky, crisp cold directional sunlight casting long shadows across scattered red stones, photorealistic NASA Mars landscape, subtle 35mm film grain",
+          "prompt": "Slow pan right across sunlit rust-orange Martian crater plains at dawn",
+          "sfx_prompt": "thin cold Martian desert wind whistling softly across open dunes",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_09_opportunity_valley_wide",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "opportunity_rover",
+          "seed": 9409,
+          "weight": 0.18,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover with its folded-out flat solar panel wings, tall camera mast, and circular antenna dish from the reference image into a cinematic horizontal 16:9 documentary shot, rover centered and rolling slowly forward across sunlit reddish-orange Martian gravel inside Eagle Crater with shallow dual tire tracks trailing behind it, bright pale butterscotch Martian sky above, sharp directional sunlight, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow documentary tracking shot beside the six-wheeled NASA Opportunity rover rolling smoothly forward across bright sunlit rust-orange Martian gravel leaving crisp metal wheel tracks behind under a pale amber sky, cinematic 70mm space documentary",
+          "sfx_prompt": "quiet electric rover wheel motors humming softly over dry Martian gravel",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_10_mars_ancient_bedrock",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9410,
+          "weight": 0.41,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sharp geological close-up documentary photograph of finely layered pale reddish sedimentary bedrock on Mars dotted with tiny round dark gray mineral spheres known as Martian blueberries, crisp directional sunlight revealing ancient water-carved textures, bright ochre dust in rock crevices, photorealistic planetary geology, 35mm film grain, center-framed subject",
+          "prompt": "Slow steady zoom-in onto layered ancient water-formed Martian bedrock and tiny dark mineral spheres",
+          "sfx_prompt": "soft quiet desert breeze over brittle stone",
+          "sfx_volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "seg_04_opportunity_cleaning_twist",
+      "chapter_title": "MARS · 2004–2018",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Day 90 came and went. Then day 300. Then year five. Somehow, Opportunity kept waking up with nearly full power, and engineers discovered an astonishing piece of Martian luck. Every time red dust thickened across its flat solar wings, passing Martian wind gusts and swirling dust devils swept straight across the rover, vacuuming its panels almost spotless again. The planet that was supposed to bury Opportunity was accidentally keeping it alive.",
+      "visuals": [
+        {
+          "id": "shot_11_mars_dust_devil_cleaning",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "opportunity_rover",
+          "seed": 9411,
+          "weight": 0.19,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover with its wide flat dark solar arrays and tall camera mast from the reference image into a dramatic horizontal 16:9 70mm documentary shot, rover centered on a bright rust-orange Martian plain as a sunlit swirling gust of fine red dust sweeps cleanly across its dark solar panels lifting loose ochre dust away into the bright peach-amber Martian sky, crisp harsh desert sunlight, subtle 35mm film grain, center-framed subject",
+          "prompt": "Smooth steady camera shot of a bright swirling gust of fine rust-orange Martian wind sweeping across the flat dark solar panels of the centered Opportunity rover, lifting loose red dust plumes cleanly off the cells under bright Martian sunlight, cinematic 70mm documentary",
+          "sfx_prompt": "rising crisp swirling desert wind gust sweeping fine sand off metallic panels",
+          "sfx_volume": 0.36
+        },
+        {
+          "id": "shot_12_rover_tracks_endless_plain",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9412,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking high-angle wide documentary landscape of endless sunlit rust-orange Martian dunes stretching to the horizon with two parallel silver-shadowed rover wheel tracks winding gracefully for miles across the empty desert floor toward the rim of a colossal crater, bright warm amber-peach sky, photorealistic Mars cinematography, 35mm film grain",
+          "prompt": "Slow pan left following miles of lone parallel rover tracks winding across sunlit Martian desert",
+          "sfx_prompt": "gentle expansive Martian wind drone across vast silent terrain",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_13_solar_panel_sunlight_macro",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9413,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 crisp macro engineering documentary photograph looking across the dark blue-black photovoltaic solar array wing of a Mars rover partially dusted with fine rust-orange Martian silt along the aluminum edges, bright pale Martian sun glinting off freshly wind-cleaned solar cells, warm ochre desert plain visible below, photorealistic 70mm documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-out across sunlit Mars rover solar cells freshly swept clean by Martian wind",
+          "sfx_prompt": "faint crisp electronic power hum blending with quiet desert air",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_05_opportunity_28_miles",
+      "chapter_title": "MARS · 2004–2018",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Year after year, the little six-wheeled explorer kept climbing out of craters, crossing rippling dune fields, and surviving Martian winters that dipped below minus one hundred degrees. Its front steering motor jammed. Its flash memory wore out. Engineers taught it to drive backward and run purely on live memory. By the spring of 2018, a 90-day rover had survived 5,111 Martian days and driven 28.06 miles, longer than a full marathon, farther than any human machine has ever rolled on another world.",
+      "visuals": [
+        {
+          "id": "shot_14_endeavour_crater_rim",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "opportunity_rover",
+          "seed": 9414,
+          "weight": 0.16,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover with its weathered dusty solar deck and tall camera mast from the reference image into a monumental horizontal 16:9 70mm documentary wide shot, rover centered perched on the high rocky rim of Endeavour Crater overlooking a vast sunlit canyon valley floor far below, bright golden-amber Martian sky filling the upper half of frame, long late-afternoon shadows, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow awe-inspiring documentary push-in behind the lone weathered Opportunity rover perched on the sunlit rocky rim of Endeavour Crater overlooking a colossal Martian valley bathed in late-afternoon amber light, cinematic 70mm documentary",
+          "sfx_prompt": "deep majestic quiet canyon wind sweeping along a high rocky Martian ridge",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_15_worn_aluminum_wheels",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9415,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 detailed ground-level documentary close-up of weathered scratched aluminum spiral rover wheels coated in fine rust-orange dust gripping sharp dark Martian bedrock on a steep rocky slope, bright cold desert sunlight highlighting years of scratches and grit, authentic planetary engineering photography, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-in on Opportunity's scratched dust-coated aluminum wheels gripping steep Martian bedrock",
+          "sfx_prompt": "quiet crunch of metal cleats rolling slowly over dry red stones",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_16_perseverance_valley_vista",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9416,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sweeping cinematic landscape of Perseverance Valley on Mars, rugged rust-colored canyon channel carved down the western rim of Endeavour Crater lined with boulders and rippled red sand under a luminous amber sky, razor-sharp Martian sunlight, photorealistic 70mm space documentary, 35mm film grain",
+          "prompt": "Slow pan right across the sunlit rocky slopes of Perseverance Valley on Mars",
+          "sfx_prompt": "quiet hollow desert wind moving down a shallow Martian valley",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_17_mars_winter_frost",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9417,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 stark cold Martian winter dawn documentary photograph of pale thin frost dusting red basalt ridges along a crater wall, tiny distant pale white sun hanging low above a cold salmon-pink dusty horizon, austere lonely stillness, photorealistic planetary cinematography, 35mm film grain",
+          "prompt": "Slow zoom-out across frost-dusted Martian rocks beneath a tiny distant winter sun",
+          "sfx_prompt": "cold brittle thin atmospheric breeze over frozen desert stone",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_06_opportunity_final_storm",
+      "chapter_title": "MARS · 2004–2018",
+      "speed": 0.92,
+      "pad_sec": 0.5,
+      "tail_silence_sec": 1.7,
+      "narration": "Then, in June 2018, a colossal dust storm swallowed the entire planet. Inside Perseverance Valley, the midday sky turned deeper than twilight, choking off every drop of sunlight. On June 10, 2018, Opportunity sent one last noisy partial image and a final burst of fading telemetry, later summed up by a reporter in words the whole world remembered: my battery is low, and it is getting dark. NASA sent more than a thousand wake-up calls across eight silent months. On February 13, 2019, they finally stopped calling. The signal never returned.",
+      "visuals": [
+        {
+          "id": "shot_18_global_dust_storm_wall",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9418,
+          "weight": 0.14,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 monumental dramatic documentary shot of a towering impenetrable wall of dark rust-brown and burnt-orange Martian dust storm clouds rolling across Perseverance Valley on Mars, swallowing the dim amber midday sun into choking twilight haze, swirling thick grit sweeping across rocky canyon floor, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow ominous documentary camera pull-back as a massive choking wall of dark burnt-orange Martian dust storm rolls steadily across Perseverance Valley swallowing the dim amber sky into deep twilight, fine swirling red dust blowing across rocks, cinematic 70mm documentary",
+          "sfx_prompt": "deep roaring Martian dust storm wind rising steadily across rocky canyon",
+          "sfx_volume": 0.36
+        },
+        {
+          "id": "shot_19_opportunity_buried_twilight",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "opportunity_rover",
+          "seed": 9419,
+          "weight": 0.14,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover with its flat solar deck and tall camera mast from the reference image into a deeply poignant horizontal 16:9 70mm documentary shot, rover sitting motionless and coated in heavy red dust at center frame inside Perseverance Valley while thick dark-ochre twilight dust haze dims the entire sky, lone silent machine losing the last fading glow of Martian sunset, photorealistic documentary photography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Very slow haunting push-in toward the motionless dust-coated Opportunity rover sitting centered in Perseverance Valley as thick dark-amber dust haze gradually dims the last faint light in the Martian sky, cinematic 70mm space documentary",
+          "sfx_prompt": "muffled dying radio telemetry beep fading slowly beneath soft howling Martian dust wind",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_20_deep_space_antenna_listening",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9420,
+          "weight": 0.36,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 austere night documentary photograph of a colossal white NASA Deep Space Network seventy-meter parabolic radio telescope dish in the Mojave Desert aimed steadily upward toward a faint orange point of Mars in a clear starry night sky, subtle warm ground beacon glow on steel trusses, silent waiting atmosphere, photorealistic 70mm documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow steady zoom-in on a giant Deep Space Network radio dish listening silently to Mars at night",
+          "sfx_prompt": "quiet empty radio static hiss and subtle deep night silence",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_21_opportunity_parked_forever",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "opportunity_rover",
+          "seed": 9421,
+          "weight": 0.36,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover from the reference image into a serene post-storm horizontal 16:9 70mm documentary wide shot, the silent dust-blanketed rover parked forever at center frame inside clear sunlit Perseverance Valley under a calm pale amber sky, quiet monumental stillness, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow gentle zoom-out leaving Opportunity resting silent in sunlit Perseverance Valley",
+          "sfx_prompt": "soft fading desert breeze dissolving into complete quiet stillness",
+          "sfx_volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "seg_07_huygens_seven_year_ride",
+      "chapter_title": "TITAN · 2005",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Now fly nearly six hundred million miles farther out, past the asteroid belt, to the golden rings of Saturn. Tucked against the side of NASA's Cassini orbiter for seven full years sat a saucer-shaped European probe named Huygens. On Christmas Day 2004, Cassini cut the springs and pushed Huygens silently toward Saturn's largest moon, Titan, a world shrouded completely in opaque orange smog. No human machine had ever landed anywhere this far from Earth.",
+      "visuals": [
+        {
+          "id": "shot_22_saturn_titan_orbit",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9422,
+          "weight": 0.19,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking orbital 70mm space documentary shot of Saturn's giant golden-orange hazy moon Titan centered in crisp directional sunlight, thick luminous amber atmospheric halo glowing softly around its limb while Saturn's majestic pale cream globe and razor-thin sunlit ring plane sweep dramatically behind in the upper background against deep black space, photorealistic Cassini space cinematography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow majestic orbital glide past the glowing golden-orange globe of Titan centered in crisp sunlight with Saturn's vast sunlit ring system drifting slowly behind against deep black space, cinematic 70mm space documentary",
+          "sfx_prompt": "deep warm resonant orbital space drone with faint celestial shimmer",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_23_huygens_separation_coast",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9423,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sharp orbital documentary photograph of the authentic saucer-shaped ESA Huygens probe with its white conical thermal heat shield and gold-foil rear cover drifting silently at center frame away from a larger spacecraft toward the bright glowing orange curved horizon of Titan below, harsh distant sunlight glinting on metallic edges, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow silent drift following the saucer-shaped Huygens probe coasting toward Titan's bright orange horizon",
+          "sfx_prompt": "soft subtle mechanical spring release click followed by quiet deep-space hum",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_24_titan_orange_atmosphere_edge",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9424,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 awe-inspiring high-orbit documentary photograph of Titan's thick layered golden-orange and pale-blue upper nitrogen-methane photochemical haze curving brightly across the lower two thirds of frame, luminous atmospheric scattering glowing warmly against crisp dark space above, authentic Cassini scientific photography, 35mm film grain",
+          "prompt": "Slow zoom-in toward the luminous layered golden-orange haze shrouding Titan",
+          "sfx_prompt": "low hushed celestial hum swelling subtly",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_08_huygens_descent",
+      "chapter_title": "TITAN · 2005",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "On January 14, 2005, Huygens slammed into Titan's upper sky at twelve thousand miles per hour, popped its parachutes, and began a surreal descent lasting two hours and twenty-seven minutes. Below the thick orange clouds, scientists had no idea whether it would smash into jagged ice cliffs or sink instantly into an ocean of liquid natural gas. Instead, as the amber fog finally parted, Huygens photographed something shockingly familiar: branching river valleys, shorelines, and rounded hills.",
+      "visuals": [
+        {
+          "id": "shot_25_huygens_parachute_haze",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9425,
+          "weight": 0.18,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 cinematic 70mm documentary shot inside Titan's bright glowing golden-orange atmospheric fog, the compact circular metallic ESA Huygens lander module with dark scientific instrument ports and shiny gold-and-aluminum thermal body hanging centered beneath a taut white-and-orange parachute canopy drifting gently downward through luminous amber mist, warm diffused alien daylight filling the entire frame, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow steady aerial tracking shot gliding beside the circular metallic ESA Huygens probe swinging gently beneath its parachute as it descends smoothly through bright luminous golden-orange methane fog on Titan, cinematic 70mm documentary",
+          "sfx_prompt": "steady whistling alien wind rushing softly past taut parachute shrouds in dense cold air",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_26_titan_methane_river_channels",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9426,
+          "weight": 0.41,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking high-altitude aerial documentary photograph looking down through thinning bright golden-orange haze onto Titan's alien surface, pale icy highland ridges carved by intricate dark branching dendritic river channels draining toward a flat dark hydrocarbon plain, eerie Earth-like geology bathed in amber twilight, photorealistic planetary mapping photography, 35mm film grain",
+          "prompt": "Slow downward aerial drift through thinning orange fog revealing Titan's branching methane river valleys",
+          "sfx_prompt": "deep hollow high-altitude atmospheric wind hum",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_27_titan_ice_pebbles_approach",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9427,
+          "weight": 0.41,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 low-altitude documentary photograph descending toward a misty flat plain on Titan blanketed in damp dark hydrocarbon silt and scattered smooth rounded water-ice cobbles glowing softly under a luminous bright tangerine-orange overcast sky, zero liquid ocean waves, surreal freezing stillness, 70mm space documentary, 35mm film grain",
+          "prompt": "Slow steady zoom-in descending toward Titan's misty plain of frozen water-ice pebbles",
+          "sfx_prompt": "soft dense cold air rushing closer to frozen ground",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_09_huygens_touchdown_world",
+      "chapter_title": "TITAN · 2005",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Only this landscape was not made of rock and water. At minus 290 degrees Fahrenheit, water freezes as hard as solid granite. Every rounded pebble scattered around the probe was a chunk of water ice, worn smooth by floods of liquid methane rain. Huygens touched down with a soft thud into damp, sand-like hydrocarbon ground, and its warm floodlamp lit up the farthest shoreline humanity has ever reached.",
+      "visuals": [
+        {
+          "id": "shot_28_huygens_touchdown_surface",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9428,
+          "weight": 0.21,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 grounded cinematic 70mm space documentary shot of the compact circular aluminum-and-gold-foil ESA Huygens lander resting slightly tilted at center frame on damp dark hydrocarbon soil on Titan surrounded by smooth rounded ice-rock pebbles, a single small warm white scientific floodlamp glowing gently from its lower housing onto nearby icy stones, bright luminous golden-orange atmospheric fog filling the upper sky, zero ocean waves, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow contemplative documentary push-in toward the compact circular ESA Huygens lander resting centered on damp hydrocarbon soil on Titan surrounded by smooth rounded water-ice pebbles while faint golden-orange methane mist drifts gently across the bright amber sky, cinematic 70mm documentary",
+          "sfx_prompt": "soft muffled thud on damp icy gravel followed by quiet cryogenic wind whisper",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_29_titan_water_ice_pebbles_macro",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9429,
+          "weight": 0.395,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 ultra-detailed ground-level documentary photograph modeled on real Titan surface geology, rounded smooth dirty-orange water-ice pebbles four to fifteen centimeters wide resting in dark damp frozen hydrocarbon sand under luminous amber-ochre diffuse sky light, subtle frosty sheen on hard frozen water-ice stones, photorealistic 70mm planetary photography, 35mm film grain",
+          "prompt": "Slow pan left across Titan's rounded water-ice pebbles resting in dark damp hydrocarbon silt",
+          "sfx_prompt": "faint eerie sub-zero alien breeze across frozen crystalline stones",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_30_titan_frozen_horizon_mist",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9430,
+          "weight": 0.395,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 vast eerie wide documentary photograph looking across Titan's flat misty plain stretching into endless glowing golden-orange atmospheric fog, low rounded ice ridges barely visible in the warm dim twilight seven hundred fifty million miles from Earth, profound quiet isolation, 70mm documentary photography, 35mm film grain",
+          "prompt": "Slow zoom-out across Titan's flat misty plain vanishing into endless orange haze",
+          "sfx_prompt": "quiet solemn low atmospheric drone in dense cold fog",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_10_huygens_72_minute_twist",
+      "chapter_title": "TITAN · 2005",
+      "speed": 0.92,
+      "pad_sec": 0.5,
+      "tail_silence_sec": 1.7,
+      "narration": "Engineers only hoped the lander might survive touchdown for a few short minutes before the minus 290 degree cold killed its batteries. Instead, Huygens kept photographing, measuring methane vapor, and transmitting for 72 straight minutes on the surface. And here is the twist: Huygens did not even stop because it broke. Its mother ship Cassini simply drifted below Titan's orange horizon, severing the radio link while Huygens was still alive and talking into the empty fog.",
+      "visuals": [
+        {
+          "id": "shot_31_huygens_transmitting_fog",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9431,
+          "weight": 0.17,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 poignant 70mm documentary shot of the lone circular aluminum-and-gold ESA Huygens lander sitting centered on Titan's damp pebble plain with its small lower scientific lamp glowing warmly against dark icy stones, endless luminous amber-orange fog wrapping softly around the silent probe, profound solitary beauty, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow steady orbital-style pull-back from the lone ESA Huygens lander sitting centered on Titan's frozen pebble plain as soft golden-orange methane fog drifts slowly past its glowing lower lamp, cinematic 70mm space documentary",
+          "sfx_prompt": "gentle rhythmic spacecraft radio carrier pulse slowly growing distant in cold wind",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_32_cassini_dipping_horizon",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9432,
+          "weight": 0.17,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic orbital documentary shot of NASA's sleek metallic Cassini orbiter with its large white parabolic high-gain dish antenna gliding slowly away past the bright glowing golden-orange curved horizon of Titan into deep black space, harsh distant sunlight glinting on the orbiter's magnetometer boom, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn camera glide watching the Cassini orbiter drift smoothly past the glowing orange curved horizon of Titan into pitch-black space, breaking line of sight with the moon below, cinematic 70mm space documentary",
+          "sfx_prompt": "soft fading deep-space radio telemetry tone cutting gently into quiet stillness",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_33_huygens_alone_forever",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9433,
+          "weight": 0.66,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 serene haunting wide shot of the silent unlit circular ESA Huygens lander resting motionless at center frame on Titan's damp dark plain strewn with water-ice pebbles, bright unbroken golden-orange haze stretching infinitely behind it, quiet timeless monument 750 million miles from Earth, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow quiet zoom-out leaving Huygens silent in Titan's endless orange fog",
+          "sfx_prompt": "quiet fading ambient breeze dissolving into pure silence",
+          "sfx_volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "seg_11_philae_comet_chase",
+      "chapter_title": "COMET 67P · 2014",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Our fourth machine did not land on a planet or a moon at all. After a ten-year chase across four billion miles of space, the European spacecraft Rosetta caught up to Comet 67P, a jagged two-and-a-half-mile mountain of ice and carbon rock hurtling through the solar system at tens of thousands of miles per hour. On November 12, 2014, Rosetta released a washing-machine-sized lander named Philae to attempt humanity's first soft landing on a comet.",
+      "visuals": [
+        {
+          "id": "shot_34_comet67p_sunlit_cliffs",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9434,
+          "weight": 0.19,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic razor-sharp 70mm space documentary wide shot of Comet 67P Churyumov-Gerasimenko filling three quarters of frame, its iconic double-lobed jagged gray-charcoal cliffs and fractured dusty craters brightly illuminated by harsh blazing directional sunlight casting crisp stark shadows, delicate pale sunlit gas and dust jets venting subtly off a sunlit ridge against deep space, photorealistic Rosetta mission photography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow sweeping orbital documentary flyby across the brightly sunlit jagged charcoal cliffs and terraced craters of double-lobed Comet 67P as faint delicate sunlit dust wisps drift off its sunlit edge, cinematic 70mm space documentary",
+          "sfx_prompt": "deep majestic low orbital space resonance with subtle icy crystalline shimmer",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_35_rosetta_releasing_philae",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9435,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sharp orbital documentary photograph of the compact boxy dark-solar-paneled three-legged ESA Philae comet lander descending centered toward the brightly sunlit jagged gray cratered plains of Comet 67P filling the lower two thirds of frame, crisp harsh directional sunlight glinting off its three spider-like metallic landing legs and dark octagonal solar hood, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-in following the compact three-legged Philae lander descending toward sunlit Comet 67P",
+          "sfx_prompt": "subtle quiet spacecraft release click and deep quiet orbital hum",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_36_comet_surface_boulders",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9436,
+          "weight": 0.405,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 stark high-contrast close-range documentary photograph of sunlit jagged gray-brown comet cliffs and fractured dusty boulders at landing site Agilkia on Comet 67P, brilliant white directional sunlight carving razor-sharp shadows across alien rugged terrain with bright cliff faces filling eighty percent of frame, authentic OSIRIS space photography, 35mm film grain",
+          "prompt": "Slow pan right across the starkly sunlit jagged cliffs and dusty boulders of Comet 67P",
+          "sfx_prompt": "hushed austere deep-space stillness with faint sub-bass pulse",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_12_philae_harpoon_bounce",
+      "chapter_title": "COMET 67P · 2014",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Landing on a comet comes with a bizarre trap: gravity is roughly one hundred thousand times weaker than on Earth. A walking-speed touchdown is fast enough to throw you right back into space. To stay pinned down, Philae carried two explosive anchoring harpoons and a top thruster to push it into the dust. At touchdown, both failed. Instead of sticking, Philae rebounded in eerie slow motion, tumbling across towering comet cliffs for nearly two full hours.",
+      "visuals": [
+        {
+          "id": "shot_37_philae_touchdown_bounce",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9437,
+          "weight": 0.19,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic 70mm space documentary shot of the boxy dark-solar-paneled three-legged ESA Philae lander centered just above the brightly sunlit dusty boulder-strewn ground of Comet 67P, thin puffs of sunlit gray comet dust lifting gently in weightless slow motion beneath its three spider-like landing legs as it rebounds slowly upward away from jagged brightly lit cliffs, crisp harsh space sunlight, zero fire or explosion, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow surreal microgravity documentary shot capturing the three-legged boxy Philae lander gently rebounding upward in eerie slow motion off sunlit gray comet dust while weightless dust particles drift silently beneath its landing gear against bright sunlit comet cliffs, cinematic 70mm documentary",
+          "sfx_prompt": "soft muffled dry metallic thump on loose gravel followed by tense hollow low-frequency drone",
+          "sfx_volume": 0.36
+        },
+        {
+          "id": "shot_38_philae_tumbling_past_cliffs",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9438,
+          "weight": 0.19,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking cinematic documentary shot of the tiny boxy three-legged ESA Philae lander tumbling very slowly in weightless microgravity at center frame high above monumental brightly sunlit vertical gray comet cliffs and deep dark canyon chasms on Comet 67P, brilliant directional sunlight illuminating towering rugged rock faces filling most of the frame, photorealistic 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow weightless tracking shot following the tiny three-legged Philae lander drifting and rotating slowly across towering sunlit vertical cliffs and deep jagged chasms on Comet 67P, cinematic 70mm space documentary",
+          "sfx_prompt": "tense hushed sub-bass suspense swell with faint distant metallic creak",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_39_dark_cliff_crevice_shadow",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9439,
+          "weight": 0.62,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 stark dramatic documentary photograph of a deep jagged overhang crevice carved into towering brightly sunlit gray basalt-like cliffs on Comet 67P, blazing directional sunlight illuminating the upper jagged rock rim while an icy pitch-dark shadowed crack opens below at center frame, authentic Rosetta comet terrain realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow steady zoom-in toward the deep shadowed cliff crevice named Abydos on Comet 67P",
+          "sfx_prompt": "low ominous hollow tension hum in deep vacuum stillness",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_13_philae_57_hours_shadow",
+      "chapter_title": "COMET 67P · 2014",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "When the tumbling finally stopped, Philae lay wedged sideways inside a jagged cliff crack later named Abydos, with one landing leg pointing straight up at the sky. Worse, the towering rock wall blocked almost all sunlight. Its solar panels received barely ninety minutes of light during each twelve-hour rotation, far too little to recharge. Racing against a dying primary battery, Philae scrambled through 57 frantic hours of science, sniffing organic molecules on a comet for the first time before its power hit zero and it fell into hibernation.",
+      "visuals": [
+        {
+          "id": "shot_40_philae_wedged_abydos",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9440,
+          "weight": 0.16,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 poignant sharp 70mm documentary shot of the compact boxy dark-solar-paneled ESA Philae lander wedged awkwardly sideways at center frame inside a jagged dark gray rock crevice on Comet 67P with one slender metallic landing leg sticking straight upward toward a narrow wedge of brilliant sunlit cliff wall above, razor-sharp contrast between blazing sunlit upper boulders and cold deep shadow around the trapped lander, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow haunting documentary push-in toward the boxy ESA Philae lander wedged sideways inside a jagged cliff crack on Comet 67P with one metallic leg sticking upward while a razor-sharp shaft of harsh sunlight edges slowly across the rough rock wall above, cinematic 70mm documentary",
+          "sfx_prompt": "quiet rapid mechanical scientific instrument clicks slowing gently beneath low suspense drone",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_41_philae_cliff_wall_pov",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9441,
+          "weight": 0.42,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 authentic low-angle documentary photograph looking out from inside a shadowed comet crevice toward a towering craggy gray-charcoal wall of fractured comet rock rising starkly in blazing white sunlight just meters away, jagged edges framed against deep black space, photorealistic comet surface photography, 35mm film grain",
+          "prompt": "Slow pan left along the towering sunlit cliff wall trapping Philae inside Abydos",
+          "sfx_prompt": "hushed cold metallic ticking and deep silent tension",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_42_comet_organic_ice_vent",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9442,
+          "weight": 0.42,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 crisp macro documentary photograph of dark porous carbon-rich comet crust veined with pale crystalline ancient ice grains glistening briefly in sharp low-angle white sunlight, delicate microscopic sunlit vapor particles lifting silently into vacuum, photorealistic planetary science cinematography, 35mm film grain",
+          "prompt": "Slow zoom-in across dark porous carbon-rich comet crust glittering with ancient ice grains",
+          "sfx_prompt": "soft crystalline shimmer and low muted sub-bass drone",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_14_philae_surprise_wakeup",
+      "chapter_title": "COMET 67P · 2014",
+      "speed": 0.92,
+      "pad_sec": 0.5,
+      "tail_silence_sec": 1.7,
+      "narration": "Everyone assumed Philae was gone for good. Then, seven months later, in June 2015, Comet 67P swung closer to the Sun. A brief shaft of stronger summer sunlight finally pierced the cliff crack, warming Philae's frozen electronics back to life. Out of nowhere, the little lander woke up and whispered brief bursts of data back to Rosetta before falling silent again. On September 2, 2016, Rosetta swooped within two miles and captured one last photograph: Philae, wedged in its dark crack, still riding the comet through the solar system today.",
+      "visuals": [
+        {
+          "id": "shot_43_sunlight_shaft_wakes_philae",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9443,
+          "weight": 0.16,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 breathtaking hopeful 70mm documentary shot inside the jagged gray cliff crack Abydos on Comet 67P as a brilliant blazing golden-white shaft of stronger summer sunlight finally slices down across the dark solar panels of the sideways-wedged ESA Philae lander centered in frame, crisp light illuminating frost-dusted metallic panels and rough comet rock around it, photorealistic scientific naturalism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow luminous documentary push-in as a bright brilliant shaft of summer sunlight sweeps steadily across the dark solar panels of the sideways-wedged Philae lander inside its comet cliff crevice, bringing crisp warmth to the cold metal, cinematic 70mm documentary",
+          "sfx_prompt": "soft warm awakening electronic chime blending with gentle hopeful low-frequency swell",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_44_rosetta_osiris_flyby",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9444,
+          "weight": 0.16,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 crisp dramatic orbital 70mm documentary shot of ESA's Rosetta spacecraft with its twin gigantic dark blue solar array wings gliding low above the jagged brightly sunlit cliffs and deep shadowed cracks of Comet 67P filling the lower two thirds of frame, crisp orbital sunlight catching the spacecraft's white circular dish antenna, photorealistic space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn orbital tracking shot following the twin-winged Rosetta orbiter swooping low over the jagged sunlit cliffs of Comet 67P to capture its final photograph of the trapped lander below, cinematic 70mm documentary",
+          "sfx_prompt": "quiet high-orbit telemetry pulse fading softly into solemn deep-space calm",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_45_philae_final_osiris_view",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9445,
+          "weight": 0.34,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 high-altitude telephoto documentary photograph looking straight down from two miles above onto jagged brightly sunlit gray ridges and dark shadowed overhangs of Comet 67P, revealing the tiny unmistakable silhouette of the sideways Philae lander with one bright sunlit metallic leg nestled inside a dark cliff crack at center frame, authentic Rosetta OSIRIS scientific photography, 35mm film grain, center-framed subject",
+          "prompt": "Slow telephoto zoom-in onto the tiny unmistakable silhouette of Philae wedged inside its comet cliff crack",
+          "sfx_prompt": "quiet camera shutter click fading into solemn vacuum stillness",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_46_comet_gliding_solar_system",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9446,
+          "weight": 0.34,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 serene expansive space documentary wide shot of sunlit double-lobed Comet 67P drifting majestically across a vast velvet field of crisp stars, trailing a delicate pale luminous veil of sunlit coma dust behind it as it carries its silent hitchhiker through the solar system, photorealistic 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow calm zoom-out watching Comet 67P glide silently through the solar system",
+          "sfx_prompt": "soft fading deep-space tone dissolving into complete silence",
+          "sfx_volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "seg_15_the_silent_fleet",
+      "chapter_title": "THE SILENT FLEET",
+      "speed": 0.92,
+      "pad_sec": 0.5,
+      "narration": "Pause for a second and picture all four of them right now. On Venus, a battered titanium sphere sits in suffocating golden heat. On Mars, a dust-blanketed rover rests inside Perseverance Valley after twenty-eight miles of tracks. On Titan, a frozen saucer lies among water-ice pebbles under minus 290 degree orange fog. And racing across the dark between planets, a three-legged lander still clings inside a comet cliff.",
+      "visuals": [
+        {
+          "id": "shot_47_fleet_venus_mars_memory",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "opportunity_rover",
+          "seed": 9447,
+          "weight": 0.5,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact six-wheeled NASA Opportunity rover from the reference image into a breathtaking golden-hour horizontal 16:9 70mm documentary wide shot, the silent dust-coated rover centered on a sunlit rust-orange ridge in Perseverance Valley looking peacefully out toward the glowing amber Martian horizon as soft long shadows stretch across ancient rock, serene timeless stillness, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow meditative zoom-out across Opportunity resting peacefully in Perseverance Valley",
+          "sfx_prompt": "warm solemn low ambient orchestral space pad",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_48_fleet_titan_comet_memory",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9448,
+          "weight": 0.5,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 serene haunting wide documentary photograph of the lone circular ESA Huygens lander resting motionless at center frame on Titan's frozen dark pebble plain beneath a warm unbroken golden-orange foggy sky, soft tranquil alien twilight, timeless silent monument, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow contemplative pan right past Huygens resting motionless beneath Titan's orange haze",
+          "sfx_prompt": "quiet expansive melancholic ambient space hum",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_16_closing_reflection",
+      "chapter_title": "THE SILENT FLEET",
+      "speed": 0.91,
+      "pad_sec": 0.65,
+      "narration": "None of them will ever wake up again. No human hand will ever brush the dust from their panels. Yet long after every human alive today is gone, those four silent machines will still be sitting where we left them, proof that for a brief moment in cosmic history, we reached across the dark and touched four other worlds. Which of these four machines would you visit first?",
+      "visuals": [
+        {
+          "id": "shot_49_pale_blue_dot_mars_sky",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9449,
+          "weight": 0.22,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 awe-inspiring poetic 70mm space documentary wide shot looking out from a high sunlit rust-orange rocky ridge on Mars into a soft glowing peach-amber twilight sky fading smoothly upward into deep dusk blue, a single tiny luminous pale-blue star-like dot of Earth shining quietly above the distant Martian horizon, serene cosmic perspective, photorealistic planetary cinematography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Very slow contemplative documentary upward tilt from a quiet rust-orange Martian ridge toward the soft glowing twilight horizon where a single tiny pale-blue dot of Earth shines calmly in the darkening sky, cinematic 70mm space documentary",
+          "sfx_prompt": "warm expansive solemn cinematic sub-bass swell gently fading toward silence",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_50_eternal_starlight_fade",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9450,
+          "weight": 0.78,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 quiet monumental 70mm space documentary wide shot looking out across the sunlit crescent edge of a distant ringed gas giant and tiny glowing specks of inner worlds suspended calmly in an infinite crisp velvet field of quiet stars, warm understated cosmic awe, photorealistic deep-space cinematography, subtle 35mm film grain",
+          "prompt": "Slow peaceful zoom-out into the quiet starlit expanse of the solar system",
+          "sfx_prompt": "soft warm solemn deep-space ambient tone fading peacefully into silence",
+          "sfx_volume": 0.22
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "episode_id": "short06b_europa_cracks",
+  "title": "Why Europa's 15-Mile Ice Erases Craters",
+  "channel": "Uncharted Time",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.02,
+  "audio_pad_sec": 0.18,
+  "crossfade_sec": 0.16,
+  "segment_crossfade_sec": 0.35,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.1,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 4,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.35,
+  "end_audio_fade_sec": 1.4,
+  "thumbnail_shots": [
+    "s6b_01_globe",
+    "s6b_06_chaos",
+    "s6b_07_plume"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "BLOOD-RED SCARS",
+      "speed": 1.04,
+      "pad_sec": 0.15,
+      "narration": "You are staring at blood-red cracks across Europa's 15-mile ice that erase themselves without leaving craters behind. What breaks them?",
+      "visuals": [
+        {
+          "id": "s6b_01_globe",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_06_europa_billiard_ball_keyframe.png",
+          "weight": 0.52,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_06_europa_billiard_ball.flac",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "s6b_02_lineae",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_08_red_lineae_flyover.mp4",
+          "weight": 0.48,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_08_red_lineae_flyover.flac",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_02_no_craters",
+      "chapter_title": "BLOOD-RED SCARS",
+      "speed": 1.03,
+      "pad_sec": 0.2,
+      "tail_silence_sec": 0.9,
+      "narration": "Our own Moon is battered by billions of years of asteroid craters. Yet Europa looks like a cracked billiard ball, only forty to ninety million years old. Why?",
+      "visuals": [
+        {
+          "id": "s6b_03_moon",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_07_cratered_moon_contrast_keyframe.png",
+          "weight": 0.5,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_07_cratered_moon_contrast.flac",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "s6b_04_smooth",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_09b_smooth_ice_plain_keyframe.png",
+          "weight": 0.5,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_09b_smooth_ice_plain.flac",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_03_chaos_brine",
+      "chapter_title": "15-MILE MOVING CRUST",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "Its entire frozen shell floats on a liquid ocean. Jupiter's gravity cracks the ice open, pulling warm salty slush upward where radiation bakes it rust-red.",
+      "visuals": [
+        {
+          "id": "s6b_05_crack",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_18_ice_crack_flexing.mp4",
+          "weight": 0.52,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_18_ice_crack_flexing.flac",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "s6b_06_chaos",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_10_chaos_terrain_icebergs.mp4",
+          "weight": 0.48,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_10_chaos_terrain_icebergs.flac",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_04_plumes",
+      "chapter_title": "15-MILE MOVING CRUST",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "In chaos terrain, miles-wide slabs of ice break loose, rotate like Arctic pack ice, and refreeze in place. Some cracks may even vent water plumes straight into space.",
+      "visuals": [
+        {
+          "id": "s6b_07_plume",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_23_water_plume_horizon.mp4",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_23_water_plume_horizon.flac",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_05_close",
+      "chapter_title": "ALIVE FROM BELOW",
+      "speed": 0.99,
+      "pad_sec": 0.45,
+      "narration": "And over millions of years, that churning crust carries radiation-made oxygen down into the dark sea below. Every red scar is proof Europa is still moving.",
+      "visuals": [
+        {
+          "id": "s6b_08_oxygen",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_24_ice_convection_oxygen_keyframe.png",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_24_ice_convection_oxygen.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    }
+  ]
+}

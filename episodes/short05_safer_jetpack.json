@@ -1,0 +1,261 @@
+{
+  "episode_id": "short05_safer_jetpack",
+  "title": "What If an Astronaut's Tether Snaps Outside the ISS?",
+  "channel": "Uncharted Time",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "qwen_edit",
+  "quality_tier": "cinema",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "subject_refs": {
+    "safer_emu": "assets/refs/nasa_safer_emu_upright.jpg"
+  },
+  "style_prefix": "cinematic IMAX space documentary photography, authentic 1990s-2020s NASA orbital EVA realism, harsh directional orbital sunlight, razor-sharp rim lighting on white thermal spacesuit fabric and metallic ISS modules, pitch black deep space void, glowing curved blue Earth atmosphere below, 35mm film grain, slow steady documentary camera",
+  "negative_prompt": "exposed human face, transparent glass visor, visible eyes, visible mouth, flames, fire, glowing rocket exhaust, thick white smoke plume, jet flames, explosion, sparks, sci-fi alien spaceship, propeller airplane, helicopter, cyberpunk neon, glowing lasers, floating text, gibberish letters, diagram arrows, cartoon, anime, plastic CGI toy, deformed hands, extra fingers, logos, watermarks, static frozen image",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.2,
+  "crossfade_sec": 0.16,
+  "segment_crossfade_sec": 0.35,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.1,
+  "sfx_lowpass_hz": 3400,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 4,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.35,
+  "end_audio_fade_sec": 1.6,
+  "thumbnail_shots": [
+    "shot_01_tether_snap",
+    "shot_05_safer_reveal",
+    "shot_08_lifeline_loop"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "YOU'RE UNTETHERED",
+      "voice": "am_michael",
+      "speed": 1.05,
+      "pad_sec": 0.15,
+      "narration": "Your tether just snapped. You're no longer connected to the ISS. And you can't swim back.",
+      "visuals": [
+        {
+          "id": "shot_01_tether_snap",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "subject_ref": "safer_emu",
+          "seed": 8101,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold sun visor, red thigh stripes, white life-support backpack, and lower rectangular SAFER propulsion module from the reference image into a dramatic vertical 9:16 wide low-angle IMAX space documentary photograph outside the International Space Station, a small detached metallic safety tether clasp floating loose near a sunlit silver ISS aluminum handrail in the close lower-left foreground while the lone untethered astronaut floats backward into pitch-black space several meters away from the massive sunlit white truss and modules of the ISS, glowing curved blue Earth horizon with swirling white clouds deep below, harsh directional orbital sunlight, crisp realistic fabric creases, 35mm documentary space cinematography",
+          "prompt": "Dramatic slow pull-back orbital tracking shot outside the International Space Station as the loose metallic tether clip drifts away from the sunlit silver ISS handrail in the foreground and the white NASA EMU astronaut with closed reflective gold visor drifts slowly backward into pitch-black space while the sunlit metallic station truss recedes gently behind, curved glowing blue Earth shining far below, harsh crisp orbital sunlight, realistic weightless physics, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "sharp muffled metallic latch snap transmitted through spacesuit frame followed by sudden heavy muffled astronaut breathing inside helmet and deep cinematic sub-bass impact",
+          "sfx_volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "seg_02_orbital_speed",
+      "chapter_title": "17,500 MPH IN ORBIT",
+      "voice": "am_michael",
+      "speed": 1.03,
+      "pad_sec": 0.15,
+      "narration": "At first, you're still moving with the station at 17,500 miles per hour. But even a small difference in motion can send you drifting apart.",
+      "visuals": [
+        {
+          "id": "shot_02_orbital_speed",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "safer_emu",
+          "seed": 8102,
+          "weight": 0.54,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold sun visor, red thigh stripes, and white life-support backpack from the reference image into an awe-inspiring vertical 9:16 extreme wide orbital documentary photograph high above Earth, the small lone white astronaut floating in deep black space on the lower left while the sunlit International Space Station with its golden-brown solar arrays and white cylindrical modules stretches diagonally across the upper right, a vast curved bright blue Earth limb covered in delicate swirling white clouds filling the lower horizon, stark high-contrast orbital sunlight, realistic monumental scale, 35mm IMAX space documentary photography",
+          "prompt": "Smooth slow orbital tracking shot gliding high above the curved glowing blue Earth and white cloud layer as the lone tiny white NASA astronaut and the massive sunlit International Space Station travel parallel through pitch-black space while the empty dark gap between them widens subtly, majestic quiet orbital motion, crisp sunlight, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "deep quiet atmospheric sub-bass orbital drone with faint continuous spacesuit cooling fan hum inside pressurized helmet",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_02b_drift_apart",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "safer_emu",
+          "seed": 8112,
+          "weight": 0.46,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold sun visor, red thigh stripes, white life-support backpack, and lower boxy SAFER unit from the reference image into a stark vertical 9:16 wide deep-space documentary photograph showing widening orbital separation, the lone white astronaut suspended mid-frame in pitch-black space visibly farther from the bright sunlit International Space Station modules now smaller in the upper distance, dramatic thin blue glowing curve of Earth's atmosphere far below, harsh crisp directional sunlight, 35mm IMAX documentary photography",
+          "prompt": "Smooth slow camera pull-out emphasizing widening silent black void between the untethered NASA astronaut and the distant sunlit International Space Station",
+          "sfx_prompt": "quiet muffled spacesuit internal fan hum and low distant orbital tension drone",
+          "sfx_volume": 0.28
+        }
+      ]
+    },
+    {
+      "id": "seg_03_no_air",
+      "chapter_title": "17,500 MPH IN ORBIT",
+      "voice": "am_michael",
+      "speed": 1.03,
+      "pad_sec": 0.15,
+      "narration": "With no air to push against, flailing won't move you an inch. And no rescue ship can reach you in time.",
+      "visuals": [
+        {
+          "id": "shot_03_no_air",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "subject_ref": "safer_emu",
+          "seed": 8103,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold visor and bulky white EVA gloves from the reference image into a tense vertical 9:16 over-the-shoulder POV space documentary photograph, seen from just behind the astronaut's white helmet and shoulder looking past one outstretched bulky white spacesuit glove reaching across pitch-black space toward the distant sunlit white modules and solar panels of the International Space Station growing smaller in the upper center, faint blue atmospheric glow of Earth along the edge of the dark void, stark orbital shadows, intense isolation, 35mm IMAX documentary photography",
+          "prompt": "Subtle floating backward drift over the astronaut's white helmet and shoulder as the bulky white EVA gloved arm extends slowly outward across pitch-black space toward the distant sunlit International Space Station which drifts steadily farther away, stark silent vacuum isolation, subtle weightless camera float, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "tense rapid muffled breathing inside pressurized spacesuit helmet with faint clipped radio static hiss",
+          "sfx_volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "seg_04_on_your_own",
+      "chapter_title": "17,500 MPH IN ORBIT",
+      "voice": "am_michael",
+      "speed": 0.99,
+      "pad_sec": 0.25,
+      "tail_silence_sec": 0.95,
+      "narration": "You're completely on your own. [0.25s pause] So how do you get back?",
+      "visuals": [
+        {
+          "id": "shot_04_on_your_own",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "subject_ref": "safer_emu",
+          "seed": 8104,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed mirror-like reflective gold sun visor, red thigh stripes, white life-support backpack, and lower boxy SAFER unit from the reference image into a haunting vertical 9:16 medium side-angle documentary photograph floating completely alone in deep pitch-black space, the tiny bright silhouette of the distant International Space Station clearly reflected inside the astronaut's closed reflective gold helmet visor, harsh cold sunlight illuminating one side of the wrinkled white suit fabric and deep black shadow on the other side, vast empty dark cosmos behind, 35mm IMAX documentary photography",
+          "prompt": "Slow steady camera drift pulling slightly away from the lone white NASA astronaut floating weightless in pitch-black space, the astronaut makes one slow futile arm sweep while continuing to drift gently sideways with the tiny bright reflection of the distant station gleaming on the closed gold visor, haunting still isolation, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "slow tense muffled breathing inside spacesuit helmet fading into quiet pressurized stillness",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_05_safer_reveal",
+      "chapter_title": "NASA SAFER · 24 THRUSTERS",
+      "voice": "am_michael",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "NASA has a backup: a compact emergency jetpack called SAFER.",
+      "visuals": [
+        {
+          "id": "shot_05_safer_reveal",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "safer_emu",
+          "seed": 8105,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit, white PLSS life-support backpack, and compact lower rectangular white SAFER propulsion backpack module with its visible miniature dark circular nitrogen thruster port holes from the reference image into a crisp vertical 9:16 rear three-quarter hero close-up documentary photograph in orbit, focusing sharply on the boxy white SAFER emergency propulsion unit bolted snugly around the lower half of the astronaut's backpack, closed gold helmet visor glimpsed in profile at upper right, bright sunlit blue Earth horizon curving dramatically in the background against pitch-black space, razor-sharp NASA industrial hardware textures, 35mm IMAX space cinematography",
+          "prompt": "Slow heroic cinematic dolly-in toward the rear three-quarter angle of the white NASA spacesuit highlighting the compact boxy white SAFER emergency propulsion module and its miniature circular nitrogen thruster ports bolted around the lower life-support backpack, harsh crisp sunlight glinting across the metal latches with glowing curved blue Earth below, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "crisp muffled mechanical latch click transmitted through metallic spacesuit frame with soft pressurized valve chime",
+          "sfx_volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "seg_06_thrusters_stabilize",
+      "chapter_title": "NASA SAFER · 24 THRUSTERS",
+      "voice": "am_michael",
+      "speed": 1.03,
+      "pad_sec": 0.15,
+      "narration": "Its 24 nitrogen thrusters let you maneuver back toward the station. An automatic mode helps stabilize your orientation.",
+      "visuals": [
+        {
+          "id": "shot_06_thrusters_stabilize",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "subject_ref": "safer_emu",
+          "seed": 8106,
+          "weight": 0.56,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold sun visor, red thigh stripes, white life-support backpack, lower boxy SAFER unit, and deployed chest hand-controller from the reference image into a dynamic vertical 9:16 medium side-tracking documentary photograph in low Earth orbit, the astronaut holding the small metallic chest hand controller with bulky white gloves while gliding upright and steady across pitch-black space facing toward the sunlit white modules of the International Space Station on the right, a faint microscopic glint of cold translucent mist catching sunlight right at one tiny thruster port on the lower SAFER pack, glowing blue Earth below, razor-sharp realistic NASA EVA documentary lighting, 35mm film grain",
+          "prompt": "Smooth steady side-tracking shot following the white NASA EMU astronaut in low Earth orbit as a gentle slow body rotation stops cleanly and smoothly into a locked upright orientation facing the sunlit International Space Station ahead, astronaut hands steady on the small metallic chest controller, only a barely visible brief translucent glint at a miniature thruster port on the lower SAFER pack as the astronaut glides calmly forward toward the station hull, realistic weightless orbital physics, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "brief muffled internal pressurized gas valve click and subtle rhythmic low structural vibration felt through the spacesuit chassis",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_06b_attitude_lock",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "safer_emu",
+          "seed": 8116,
+          "weight": 0.44,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed mirror-like reflective gold sun visor, red NASA chest patch, bulky white gloves gripping the deployed silver SAFER chest hand-controller, and white life-support backpack from the reference image into a dramatic vertical 9:16 front three-quarter medium documentary photograph in orbit, the astronaut locked upright and completely stabilized gliding smoothly forward through pitch-black space with bright reflections of the sunlit International Space Station gleaming on the closed gold visor and blue Earth horizon curving behind, crisp orbital rim lighting, 35mm IMAX space cinematography",
+          "prompt": "Slow steady front three-quarter tracking shot keeping the stabilized upright white NASA astronaut centered as the astronaut glides smoothly and calmly forward toward the sunlit station off-camera, steady hands locked on the metallic SAFER chest controller, crisp sunlight reflecting across the closed gold visor, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "soft muffled internal gyroscope stabilization hum and steady calm breathing inside pressurized helmet",
+          "sfx_volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "seg_07_limited_fuel",
+      "chapter_title": "LIMITED LIFE SUPPORT",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "pad_sec": 0.15,
+      "narration": "But SAFER carries only a limited supply of nitrogen. Rescue is never guaranteed.",
+      "visuals": [
+        {
+          "id": "shot_07_limited_fuel",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "safer_emu",
+          "seed": 8107,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed mirror-like reflective gold sun visor, red NASA chest patch, bulky white EVA gloves, and metallic SAFER hand-controller joystick deployed in front of the chest from the reference image into a moody vertical 9:16 tight close-up space documentary photograph, sharp focus on the bulky white gloved thumb poised on the small silver mechanical joystick controller while the closed reflective gold helmet visor above mirrors the dark curved blue horizon of Earth and deep shadows, dramatic high-contrast side sunlight across wrinkled white thermal suit fabric, solemn quiet tension, 35mm IMAX documentary photography",
+          "prompt": "Slow tight cinematic push-in on the astronaut's bulky white gloved hand gripping the small metallic SAFER joystick controller at chest level while the closed reflective gold helmet visor reflects the dim curved blue edge of Earth, subtle micro-adjustment of gloved thumb on controller, deep orbital shadows and solemn stillness, cinematic IMAX space documentary, 35mm film grain",
+          "sfx_prompt": "quiet measured astronaut breathing inside helmet with faint soft rhythmic suit telemetry tone",
+          "sfx_volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "seg_08_lifeline_loop",
+      "chapter_title": "LIMITED LIFE SUPPORT",
+      "voice": "am_michael",
+      "speed": 0.98,
+      "pad_sec": 0.55,
+      "narration": "And your spacesuit's life support is limited, too. [0.35s pause] That's why the tether isn't just a line. It's your lifeline.",
+      "visuals": [
+        {
+          "id": "shot_08_lifeline_loop",
+          "mode": "i2v_14b",
+          "quality_tier": "cinema",
+          "subject_ref": "safer_emu",
+          "seed": 8108,
+          "weight": 1.0,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact white NASA EMU spacesuit astronaut with closed reflective gold sun visor, red thigh stripes, white life-support backpack, and lower SAFER pack from the reference image into an emotional vertical 9:16 medium-wide documentary photograph outside the International Space Station airlock, the lone white astronaut reaching out and firmly gripping a sunlit silver metallic ISS handrail with a bulky white EVA glove while a metallic safety tether clip is securely hooked onto the sunlit rail beside the glove, massive white station exterior illuminated by warm crisp orbital sunlight against pitch-black space and the serene glowing blue curvature of Earth below, 35mm IMAX space documentary cinematography",
+          "prompt": "Emotional slow steady pull-back shot as the white NASA astronaut reaches forward and locks a bulky white gloved hand firmly onto the sunlit metallic handrail of the International Space Station beside a gleaming secured metal safety tether clip, calm weightless stability returning as the glowing blue curvature of Earth shines serenely below in pitch-black space, cinematic IMAX space documentary finale, 35mm film grain",
+          "sfx_prompt": "solid muffled metallic clank transmitted through spacesuit glove grabbing handrail followed by one slow relieved exhale inside helmet",
+          "sfx_volume": 0.38
+        }
+      ]
+    }
+  ]
+}

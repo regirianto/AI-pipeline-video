@@ -152,6 +152,13 @@ class TestPipelineV3Upgrades(unittest.TestCase):
             self.assertTrue(audit["clean"])
             self.assertEqual(audit["cue_count"], 2)
 
+    def test_escape_drawtext_handles_apostrophe_safely(self) -> None:
+        escaped = assemble_video.escape_drawtext("YOU'RE UNTETHERED: 100%")
+        self.assertNotIn("'", escaped)
+        self.assertIn("\u2019", escaped)
+        self.assertIn("\\:", escaped)
+        self.assertIn("\\%", escaped)
+
 
 if __name__ == "__main__":
     unittest.main()

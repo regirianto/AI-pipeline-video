@@ -668,6 +668,40 @@ def main() -> int:
                 pass
             if attempt % 6 == 0:
                 print(f"[vast] Waiting for ComfyUI & lazy downloads ({attempt * 5}s elapsed)...")
+            if attempt > 0 and attempt % 12 == 0:
+                # Peek at remote onstart.log every 60s so slow/failed bootstraps abort immediately instead of burning 25m
+                try:
+                    peek_cmd = [
+                        "ssh",
+                        "-o", "StrictHostKeyChecking=no",
+                        "-o", "UserKnownHostsFile=/dev/null",
+                        "-o", "BatchMode=yes",
+                        "-o", "ConnectTimeout=5",
+                        "-p", str(ssh_port),
+                    ]
+                    ed_key = Path.home() / ".ssh" / "id_ed25519"
+                    if ed_key.exists():
+                        peek_cmd.extend(["-i", str(ed_key)])
+                    peek_cmd.extend([
+                        f"root@{ssh_host}",
+                        "tail -n 4 /workspace/onstart.log /workspace/ONSTART_FAILED",
+                    ])
+                    pr = subprocess.run(peek_cmd, capture_output=True, text=True, timeout=10)
+                    out_lines = [
+                        ln.strip()
+                        for ln in (pr.stdout or "").splitlines()
+                        if ln.strip() and not ln.startswith("==>")
+                    ]
+                    if out_lines:
+                        print(f"  [remote] {' | '.join(out_lines[-3:])}")
+                    if "ONSTART_FAILED" in (pr.stdout or "") and "EXIT=" in (pr.stdout or ""):
+                        raise RuntimeError(
+                            f"Remote onstart.sh failed early on instance {instance_id}: {' | '.join(out_lines[-4:])}"
+                        )
+                except RuntimeError:
+                    raise
+                except Exception:
+                    pass
             time.sleep(5)
         if not ready:
             raise TimeoutError("ComfyUI did not become reachable over SSH tunnel.")

@@ -403,10 +403,12 @@ def concat_av_units_with_crossfade(
 
 
 def escape_drawtext(text: str) -> str:
+    # FFmpeg drawtext=text='...' cannot backslash-escape ASCII single quotes inside single quotes;
+    # converting ASCII apostrophe to typographic right single quote (U+2019) renders cleanly without breaking the filtergraph.
     return (
         text.replace("\\", "\\\\")
         .replace(":", "\\:")
-        .replace("'", "\\'")
+        .replace("'", "\u2019")
         .replace("%", "\\%")
     )
 

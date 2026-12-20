@@ -1,0 +1,157 @@
+{
+  "episode_id": "short06a_europa_ocean",
+  "title": "Why Europa Doesn't Freeze at -260°F",
+  "channel": "Uncharted Time",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.02,
+  "audio_pad_sec": 0.18,
+  "crossfade_sec": 0.16,
+  "segment_crossfade_sec": 0.35,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.1,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 4,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.35,
+  "end_audio_fade_sec": 1.4,
+  "thumbnail_shots": [
+    "s6a_08_vents",
+    "s6a_04_jupiter",
+    "s6a_01_orbit"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "MINUS 260°F · EUROPA",
+      "speed": 1.04,
+      "pad_sec": 0.15,
+      "narration": "You would freeze solid on Europa at minus 260 degrees, yet 15 miles below your boots hides twice Earth's water without freezing. Why?",
+      "visuals": [
+        {
+          "id": "s6a_01_orbit",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_01_europa_orbit_hook_keyframe.png",
+          "weight": 0.5,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_01_europa_orbit_hook.flac",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "s6a_02_fissure",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_03_ice_fissure_plunge.mp4",
+          "weight": 0.5,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_03_ice_fissure_plunge.flac",
+          "sfx_volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "seg_02_far_sun",
+      "chapter_title": "MINUS 260°F · EUROPA",
+      "speed": 1.03,
+      "pad_sec": 0.2,
+      "tail_silence_sec": 0.9,
+      "narration": "Europa orbits five times farther from the Sun than Earth. By sunlight alone, a moon this small should be frozen solid. So what keeps it liquid?",
+      "visuals": [
+        {
+          "id": "s6a_03_tiny_sun",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_14_tiny_distant_sun.mp4",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_14_tiny_distant_sun.flac",
+          "sfx_volume": 0.28
+        }
+      ]
+    },
+    {
+      "id": "seg_03_tidal_flex",
+      "chapter_title": "JUPITER'S TIDAL ENGINE",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "Jupiter. Every three and a half days, its massive gravity stretches and squeezes Europa like clay in a fist, grinding heat straight into its rocky core.",
+      "visuals": [
+        {
+          "id": "s6a_04_jupiter",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_16_jupiter_gravity_eclipse.mp4",
+          "weight": 0.55,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_16_jupiter_gravity_eclipse.flac",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "s6a_05_interior",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_18b_tidal_interior_heat_keyframe.png",
+          "weight": 0.45,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_18b_tidal_interior_heat.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_04_ocean_depth",
+      "chapter_title": "TWICE EARTH'S WATER",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "Beneath that granite-hard ice shell sits a dark saltwater ocean up to one hundred miles deep. Smaller than our Moon, yet holding twice the water of every sea on Earth.",
+      "visuals": [
+        {
+          "id": "s6a_06_under_ice",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_19_under_ice_cathedral_keyframe.png",
+          "weight": 0.55,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_19_under_ice_cathedral.flac",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "s6a_07_abyss",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_20b_ocean_scale_void_keyframe.png",
+          "weight": 0.45,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_20b_ocean_scale_void.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_05_vents_close",
+      "chapter_title": "TWICE EARTH'S WATER",
+      "speed": 0.99,
+      "pad_sec": 0.45,
+      "narration": "And on its rocky seafloor, hydrothermal vents could still be erupting right now in total darkness. That's why an ocean stays alive where sunlight dies.",
+      "visuals": [
+        {
+          "id": "s6a_08_vents",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_21_hydrothermal_vent_eruption.mp4",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_21_hydrothermal_vent_eruption.flac",
+          "sfx_volume": 0.34
+        }
+      ]
+    }
+  ]
+}

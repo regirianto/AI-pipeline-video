@@ -774,7 +774,8 @@ def main() -> int:
                                     raise FileNotFoundError(f"Visual '{sid}' subject_ref not found: {subj_path}")
                                 cache_key = str(subj_path.resolve())
                                 if cache_key not in uploaded_subject_refs:
-                                    uploaded_subject_refs[cache_key] = upload_file_to_comfy(args.comfy_url, subj_path)
+                                    mime = "image/jpeg" if subj_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+                                    uploaded_subject_refs[cache_key] = upload_file(args.comfy_url, subj_path, mime)
                                 patch_map["REF_IMAGE"] = uploaded_subject_refs[cache_key]
                             print(f"[{idx}/{total_items}] Generating keyframe for {sid} (engine={kf_wkey}, mode={mode}, {kf_width}x{kf_height}, seed={seed})...")
                             kf_wf = json.loads(WORKFLOW_MAP[kf_wkey].read_text(encoding="utf-8"))

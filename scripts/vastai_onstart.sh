@@ -4,8 +4,10 @@ set -euo pipefail
 
 mkdir -p /workspace
 exec > >(tee -a /workspace/onstart.log) 2>&1
+trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "EXIT=$rc" > /workspace/ONSTART_FAILED; fi' EXIT
 
 export HF_HUB_ENABLE_HF_TRANSFER=1
+export HF_XET_HIGH_PERFORMANCE=1
 export DEBIAN_FRONTEND=noninteractive
 HARD_TIMEOUT_MIN="${HARD_TIMEOUT_MIN:-90}"
 REQUIRED_MODES="${REQUIRED_MODES:-t2v,i2v,s2v,keyframe}"
@@ -32,7 +34,7 @@ has_mode() {
 echo "[onstart] Running 8-second real HuggingFace download speed check..."
 HF_BPS="$(curl -L -s --max-time 8 -r 0-52428800 -o /dev/null -w '%{speed_download}' https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors 2>/dev/null | cut -d. -f1 || echo 0)"
 HF_MBPS=$(( ${HF_BPS:-0} / 1048576 ))
-MIN_MBPS="${MIN_REAL_DOWNLOAD_MBPS:-8}"
+MIN_MBPS="${MIN_REAL_DOWNLOAD_MBPS:-25}"
 echo "[onstart] Measured real HuggingFace download speed: ${HF_MBPS} MB/s (min required: ${MIN_MBPS} MB/s)"
 if [ "${HF_MBPS}" -lt "${MIN_MBPS}" ]; then
   echo "[onstart] FAIL-FAST: Host download too slow (${HF_MBPS} MB/s < ${MIN_MBPS} MB/s)! Self-destroying to save cost..."

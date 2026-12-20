@@ -1,0 +1,156 @@
+{
+  "episode_id": "short06c_europa_clipper",
+  "title": "Why NASA Can't Orbit Europa in 2030",
+  "channel": "Uncharted Time",
+  "format": "documentary_short",
+  "language": "en",
+  "engine": "wan22",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.02,
+  "audio_pad_sec": 0.18,
+  "crossfade_sec": 0.16,
+  "segment_crossfade_sec": 0.35,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.1,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 4,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.35,
+  "end_audio_fade_sec": 1.4,
+  "thumbnail_shots": [
+    "s6c_06_dive",
+    "s6c_04_hero",
+    "s6c_01_rad"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "RADIATION TRAP",
+      "speed": 1.04,
+      "pad_sec": 0.15,
+      "narration": "You could never park a probe around Europa without radiation destroying it, so how will NASA survive 49 close flybys in 2030?",
+      "visuals": [
+        {
+          "id": "s6c_01_rad",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_25_jupiter_radiation_belts.mp4",
+          "weight": 0.55,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_25_jupiter_radiation_belts.flac",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "s6c_02_glow",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_26_surface_radiation_glow_keyframe.png",
+          "weight": 0.45,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_26_surface_radiation_glow.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_02_belts",
+      "chapter_title": "RADIATION TRAP",
+      "speed": 1.03,
+      "pad_sec": 0.2,
+      "tail_silence_sec": 0.9,
+      "narration": "Europa sits inside Jupiter's radiation belts, twenty thousand times stronger than Earth's Van Allen belts. Stay in orbit, and your electronics fry in months.",
+      "visuals": [
+        {
+          "id": "s6c_03_mag",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_26b_jupiter_magnetosphere_wide_keyframe.png",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_26b_jupiter_magnetosphere_wide.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_03_clipper_vault",
+      "chapter_title": "NASA EUROPA CLIPPER",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "Meet Europa Clipper, launched in October 2024. Its computer sits locked inside an armored aluminum-zinc radiation vault, powered by solar wings one hundred feet wide.",
+      "visuals": [
+        {
+          "id": "s6c_04_hero",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_27_clipper_hero_reveal.mp4",
+          "weight": 0.55,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_27_clipper_hero_reveal.flac",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "s6c_05_vault",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_29_radiation_vault_armor_keyframe.png",
+          "weight": 0.45,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_29_radiation_vault_armor.flac",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_04_49_dives",
+      "chapter_title": "49 CLOSE FLYBYS",
+      "speed": 1.02,
+      "pad_sec": 0.15,
+      "narration": "When it arrives in April 2030, Clipper will orbit Jupiter instead, diving in for 49 quick flybys just sixteen miles above the ice, then retreating to beam data home.",
+      "visuals": [
+        {
+          "id": "s6c_06_dive",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_30_49_diving_flyby.mp4",
+          "weight": 1.0,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_30_49_diving_flyby.flac",
+          "sfx_volume": 0.34
+        }
+      ]
+    },
+    {
+      "id": "seg_05_radar_close",
+      "chapter_title": "49 CLOSE FLYBYS",
+      "speed": 0.99,
+      "pad_sec": 0.45,
+      "narration": "Its ice-penetrating radar will scan straight through the crust while sampling ice grains in flight, searching for a habitable ocean without ever landing.",
+      "visuals": [
+        {
+          "id": "s6c_07_radar",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_31_reason_radar_scan.mp4",
+          "weight": 0.6,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_31_reason_radar_scan.flac",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "s6c_08_glide",
+          "mode": "stock",
+          "video_ref": "outputs/doc03_europa_hidden_ocean/shot_37_clipper_gliding_into_dark.mp4",
+          "weight": 0.4,
+          "sfx_ref": "outputs/doc03_europa_hidden_ocean/sfx/shot_37_clipper_gliding_into_dark.flac",
+          "sfx_volume": 0.28
+        }
+      ]
+    }
+  ]
+}

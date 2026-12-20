@@ -1,0 +1,884 @@
+{
+  "episode_id": "doc03_europa_hidden_ocean",
+  "title": "What's Hiding Under Europa's 15-Mile Ice",
+  "channel": "Uncharted Time",
+  "format": "documentary",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "quality_tier": "pro",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "subject_refs": {
+    "europa_globe": "assets/refs/nasa_europa_globe.jpg",
+    "europa_horizon": "assets/refs/nasa_europa_horizon_jupiter.jpg",
+    "europa_clipper": "assets/refs/nasa_europa_clipper.jpg"
+  },
+  "style_prefix": "cinematic IMAX space and deep-ocean documentary photography, photorealistic scientific naturalism, stark orbital lighting, deep atmospheric shadows, ultra-detailed geological ice and spacecraft textures, subtle 35mm film grain, slow steady documentary camera, center-framed subject",
+  "negative_prompt": "people, humans, astronauts, scuba diver, diver, swimmer, submarine, faces, hands, crowds, planetary rings, saturn rings, saturn, ring system, duplicate planets, two jupiters, train tracks, straight geometric tiles, city grid, flower pot, bowl, cities, buildings, alien monsters, fish, dolphins, flames, fire, explosions, glowing neon lasers, basketball court, diagram lines, labels, floating text, IMAX logo, letters, numbers, arrows, watermarks, logos, cartoon, anime, plastic CGI toy, oversaturated neon, static frozen image",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 0.94,
+  "audio_pad_sec": 0.45,
+  "crossfade_sec": 0.35,
+  "segment_crossfade_sec": 1.0,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.11,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": false,
+  "subtitle_max_words": 7,
+  "chapter_banner_persistent": false,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.5,
+  "end_audio_fade_sec": 2.4,
+  "thumbnail_shots": [
+    "shot_01_europa_orbit_hook",
+    "shot_21_hydrothermal_vent_eruption",
+    "shot_30_49_diving_flyby"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "THE FROZEN PARADOX",
+      "speed": 0.96,
+      "pad_sec": 0.45,
+      "narration": "You would never survive one day on Europa, yet NASA just sent a 2030 mission to what is hiding 15 miles beneath its ice. Why? Out here, four hundred million miles from Earth, sunlight is twenty five times weaker than on a winter afternoon back home.",
+      "visuals": [
+        {
+          "id": "shot_01_europa_orbit_hook",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "quality_tier": "pro",
+          "subject_ref": "europa_globe",
+          "seed": 9101,
+          "weight": 0.3287,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact pale icy moon Europa with its intricate network of reddish-brown surface fractures from the reference image into a breathtaking horizontal 16:9 IMAX space documentary wide shot, Europa centered in crisp harsh directional orbital sunlight against pitch-black deep space, faint banded curvature of colossal Jupiter glowing dimly in the upper left background, razor-sharp ice crust textures, subtle 35mm film grain",
+          "prompt": "Slow majestic IMAX orbital push-in toward the pale fractured ice globe of Europa centered in pitch-black space while the immense banded limb of Jupiter glides subtly behind in dim orbital sunlight, crisp geological ice ridges and reddish fractures coming into sharp relief, cinematic space documentary, 35mm film grain",
+          "sfx_prompt": "deep quiet cinematic space sub-bass swell with faint cold crystalline resonance",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_02_jagged_horizon_cold",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "europa_horizon",
+          "seed": 9102,
+          "weight": 0.6713,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact jagged blue-white frozen ice terrain of Europa under the immense banded orange-and-cream globe of Jupiter from the reference image into a stark horizontal 16:9 wide IMAX documentary landscape, center-framed frozen ice ridges dusted with faint rust-red frost stretching toward a pitch-black starless horizon dominated by colossal Jupiter hanging low in the sky, harsh cold directional sunlight, crisp shadows, 35mm documentary space cinematography",
+          "prompt": "Slow steady zoom-in across Europa's frozen jagged horizon beneath colossal Jupiter",
+          "sfx_prompt": "deep sub-zero icy atmospheric hum and distant low seismic stillness",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_02_the_turn",
+      "chapter_title": "THE FROZEN PARADOX",
+      "speed": 0.94,
+      "pad_sec": 0.55,
+      "narration": "The surface freezes to minus 260 degrees Fahrenheit, hard as solid granite, bathed in radiation strong enough to kill an unprotected human within hours. In the next eight minutes, we are going down through that 15-mile ice shell, into a pitch-black saltwater ocean twice the volume of all Earth's seas combined, and inside the radiation trap NASA has to survive in April 2030.",
+      "visuals": [
+        {
+          "id": "shot_03_ice_fissure_plunge",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9103,
+          "weight": 0.2089,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic aerial documentary photograph looking straight down into a massive jagged chasm splitting an ancient pale-blue and rust-stained planetary ice sheet, deep shadowed vertical ice walls descending into impenetrable midnight blue darkness at the center of frame, harsh cold low-angle sunlight catching crystalline frost edges, photorealistic IMAX planetary cinematography, 35mm film grain",
+          "prompt": "Slow smooth descending camera glide moving straight downward into a colossal jagged ice canyon on Europa as pale frosted cliffs recede upward into cold blue-black abyssal shadow, subtle drifting ice dust catching faint directional sunlight, cinematic IMAX space documentary",
+          "sfx_prompt": "deep low sub-bass glacial groaning and resonant crystalline creak echoing into deep darkness",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_04_abyssal_water_tease",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9104,
+          "weight": 0.5821,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 haunting deep-ocean documentary photograph beneath a colossal ceiling of thick blue-white subterranean ice far above, infinite dark indigo saltwater abyss stretching downward at center frame, faint pale mineral snow drifting suspended in cold still water, eerie natural underwater lighting, IMAX deep-sea documentary photography, 35mm film grain",
+          "prompt": "Slow contemplative downward drift into the pitch-black ocean beneath Europa's ice ceiling",
+          "sfx_prompt": "muffled deep-ocean hydrophone low pressure rumble and quiet water stillness",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_05_clipper_tease",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9105,
+          "weight": 0.2089,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its dark central metallic body, circular high-gain dish antenna, long five-panel dark solar array wings, and thin protruding radar dipole antennas from the reference image into a dramatic horizontal 16:9 IMAX space documentary shot, spacecraft centered and gliding in profile across pitch-black deep space with the bright curved red-streaked horizon of Europa glowing far below, razor-sharp orbital sunlight rim lighting, 35mm film grain",
+          "prompt": "Slow cinematic tracking shot gliding beside NASA's Europa Clipper spacecraft as its massive dark solar wings catch crisp orbital sunlight while sweeping smoothly over Europa's bright fractured icy horizon below against pitch-black space, photorealistic IMAX documentary",
+          "sfx_prompt": "subtle quiet low-frequency spacecraft telemetry hum and soft deep-space drone",
+          "sfx_volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "seg_03_smooth_surface_mystery",
+      "chapter_title": "THE CRACKED SHELL",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "The first real clue arrived in 1979, when NASA's Voyager spacecraft swept past Jupiter and sent back pictures that baffled planetary scientists. Every other ancient moon in our solar system is battered and scarred by billions of years of asteroid impacts. Our own Moon is covered in craters piled on top of older craters. Europa looked like a cracked billiard ball.",
+      "visuals": [
+        {
+          "id": "shot_06_europa_billiard_ball",
+          "mode": "kenburns",
+          "motion": "pan_right_zoom_in",
+          "subject_ref": "europa_globe",
+          "seed": 9106,
+          "weight": 0.5,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact smooth pale-cream and reddish-veined icy globe of Europa from the reference image into a crisp horizontal 16:9 archival space documentary photograph, full sunlit hemisphere centered against stark black deep space showing remarkably smooth bright ice plains crisscrossed by sweeping brown-red tectonic bands with almost zero impact craters, authentic Voyager and Galileo spacecraft photography look, 35mm film grain",
+          "prompt": "Slow pan right and zoom in across Europa's remarkably smooth crater-free icy hemisphere",
+          "sfx_prompt": "quiet vintage deep-space radio carrier hum and faint atmospheric stillness",
+          "sfx_volume": 0.24,
+          "image_ref": "outputs/doc03_europa_hidden_ocean/keyframes/shot_06_europa_billiard_ball_keyframe.png"
+        },
+        {
+          "id": "shot_07_cratered_moon_contrast",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9107,
+          "weight": 0.5,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 ultra-sharp orbital documentary photograph of a heavily cratered ancient gray airless lunar surface in harsh low-angle raking sunlight, thousands of overlapping rocky impact craters casting long pitch-black shadows across dusty gray regolith, stark contrast against deep black space at upper horizon, authentic Apollo and lunar orbiter photography, 35mm film grain",
+          "prompt": "Slow zoom-out over a heavily cratered ancient rocky lunar landscape in harsh sunlight",
+          "sfx_prompt": "low quiet orbital windless drone",
+          "sfx_volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "seg_04_young_active_ice",
+      "chapter_title": "THE CRACKED SHELL",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Across an entire world nearly two thousand miles wide, large impact craters almost vanish. Scientists now estimate Europa's icy skin is geologically young, averaging only forty to ninety million years old. In planetary terms, that was yesterday. Something beneath that crust keeps fracturing the ice, shifting it apart, and erasing old scars from below.",
+      "visuals": [
+        {
+          "id": "shot_08_red_lineae_flyover",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_horizon",
+          "seed": 9308,
+          "weight": 0.2323,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact rugged organic blue-white water-ice landscape and rust-brown mineral frost fissures from the Europa surface reference into a breathtaking horizontal 16:9 low-altitude orbital flyover space photograph, looking obliquely across natural weathered irregular fractured glacier plains and curved organic reddish-brown geological fault ridges winding irregularly across frozen terrain toward a pitch-black starless sky, harsh crisp directional sunlight, realistic NASA space cinematography, subtle 35mm film grain",
+          "prompt": "Smooth steady low-altitude orbital flyover gliding forward above Europa's pale ice plains as sweeping parallel reddish-brown tectonic fracture ridges pass calmly below in crisp directional sunlight against a pitch-black sky, cinematic IMAX planetary documentary",
+          "sfx_prompt": "low atmospheric planetary drone with faint distant deep glacial fracture rumble",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_09_double_ridge_closeup",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9109,
+          "weight": 0.3839,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 detailed ground-level documentary photograph of colossal jagged twin ridges of pale blue-white water ice dusted with rusty reddish-brown mineral salt deposits rising like frozen mountain walls across Europa's barren plain, harsh low orbital sunlight casting long dark blue-black shadows across fractured ice slabs, pitch-black sky above, 35mm IMAX photography",
+          "prompt": "Slow pan left along Europa's towering reddish-stained double ice ridges",
+          "sfx_prompt": "subtle cold crystalline creaking and quiet vacuum stillness",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_09b_smooth_ice_plain",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "europa_globe",
+          "seed": 9309,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact pale fractured icy surface of Europa from the NASA Galileo globe reference into a crisp horizontal 16:9 orbital reconnaissance photograph looking obliquely down across smooth bright natural frozen plains crisscrossed by delicate curved overlapping rust-red geological bands and organic frozen pressure ridges, authentic Voyager and Galileo spacecraft imaging look, crisp sunlight and subtle shadows, 35mm film grain",
+          "prompt": "Slow nadir zoom-in on Europa's smooth crater-free pale ice plains",
+          "sfx_prompt": "quiet cold orbital space hum",
+          "sfx_volume": 0.2,
+          "weight": 0.3839
+        }
+      ]
+    },
+    {
+      "id": "seg_05_red_scars_chaos",
+      "chapter_title": "THE CRACKED SHELL",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Look closer at those rust-red streaks stretching hundreds of miles across the horizon. They are not rivers of dust. They are massive tectonic fractures where warm slush and briny salts from deeper inside Europa welled upward, froze on contact with space, and got baked brown-red by Jupiter's radiation. In regions scientists call chaos terrain, miles-wide slabs of solid ice broke loose, rotated like Arctic pack ice, and refroze in place.",
+      "visuals": [
+        {
+          "id": "shot_10_chaos_terrain_icebergs",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_horizon",
+          "seed": 9110,
+          "weight": 0.1999,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact jagged blue-white and rust-stained frozen surface of Europa under colossal Jupiter from the reference image into a dramatic horizontal 16:9 wide aerial documentary shot of Europa's chaos terrain, massive tilted polygonal ice blocks and jagged frozen rafts jammed together in a fractured matrix of darker reddish-brown refrozen brine, immense striped Jupiter hanging silently above the dark horizon, harsh raking sunlight, IMAX planetary cinematography",
+          "prompt": "Slow sweeping aerial dolly across Europa's jumbled chaos terrain as massive fractured slabs of pale blue ice and rust-stained frozen ridges shift smoothly in perspective beneath colossal Jupiter hanging motionless in the black sky, cinematic IMAX documentary",
+          "sfx_prompt": "deep subtle subterranean ice shift and low resonant tectonic rumble",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_11_ice_crust_scale",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9111,
+          "weight": 0.4,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 photorealistic scientific cross-section visualization of Europa's immense outer water-ice crust extending downward for fifteen miles, frozen pale-blue and rust-veined surface at top transitioning through layers of dense fractured crystalline glacier ice and deeper warmer convecting blue ice slabs hovering above a pitch-black liquid ocean edge at the bottom of frame, cinematic IMAX documentary naturalism, subtle 35mm film grain",
+          "prompt": "Slow downward drift down the 15-mile vertical wall of Europa's solid ice shell",
+          "sfx_prompt": "deep cold glacial pressure hum",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_11b_brine_fracture_macro",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9211,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 tight aerial documentary close-up of Europa's chaos terrain showing angular broken rafts of pale blue-white ice tilted at steep angles inside a dark reddish-brown frozen salt matrix, harsh grazing orbital sunlight casting razor-sharp shadows across the jagged frozen slabs, photorealistic NASA space documentary photography, 35mm film grain",
+          "prompt": "Slow pan right across angular broken ice rafts frozen inside dark reddish brine",
+          "sfx_prompt": "subtle cold crystalline stillness",
+          "sfx_volume": 0.22,
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "seg_06_granite_cold_shell",
+      "chapter_title": "THE CRACKED SHELL",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "At the equator, midday temperatures peak near minus 260 degrees Fahrenheit. At the poles, they plunge to minus 370. At those temperatures, water ice stops acting like ice at all. It behaves like bedrock, locked into a solid frozen shell estimated between ten and twenty-five miles thick. And in the late 1990s, NASA's Galileo spacecraft picked up a strange magnetic twist as it flew past. Something electrically conductive was moving beneath that entire global shell.",
+      "visuals": [
+        {
+          "id": "shot_12_polar_frost_shadows",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "subject_ref": "europa_horizon",
+          "seed": 9112,
+          "weight": 0.413,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact crystalline frozen blue-white ridges of Europa from the reference image into a stark horizontal 16:9 low ground-level polar landscape photograph, razor-sharp spires of granite-hard ice jutting upward in extreme grazing twilight sunlight, deep velvet-black shadows stretching across frozen plains, dim pinpoint distant sun gleaming in pitch-black space, 35mm IMAX documentary photography",
+          "prompt": "Slow horizontal pan across Europa's razor-sharp minus 370 degree polar ice plains",
+          "sfx_prompt": "cold high-altitude eerie resonant hum and deep quiet void",
+          "sfx_volume": 0.22
+        },
+        {
+          "id": "shot_13_galileo_magnetic_flyby",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_globe",
+          "seed": 9313,
+          "weight": 0.174,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact pale fractured icy sphere of Europa from the reference image into a quiet stark horizontal 16:9 deep-space documentary photograph, Europa centered alone in pitch-black starless space in dramatic half-shadow with a very faint soft diffuse cold-blue atmospheric polar glow hugging only its upper shadowed horizon, completely open empty black cosmos surrounding the moon, authentic NASA deep-space photography, subtle 35mm film grain",
+          "prompt": "Slow smooth orbital rotation past the half-shadowed icy globe of Europa as delicate faint electric-blue magnetic field shimmer ripples softly around the darkened horizon in pitch-black space, quiet scientific mystery, cinematic IMAX space documentary",
+          "sfx_prompt": "mysterious low electromagnetic pulse hum and subtle deep-space resonant shimmer",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_13b_deep_magnetic_globe",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "europa_globe",
+          "seed": 9213,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact icy moon Europa from the reference image into a quiet stark horizontal 16:9 scientific documentary shot floating in deep black space, subtle pale sunlit ice shell gleaming coldly against cosmic blackness evoking a hidden conductive saltwater sea churning silently beneath granite-hard ice, 35mm IMAX space cinematography",
+          "prompt": "Slow contemplative zoom-out from Europa's sunlit frozen globe in pitch-black space",
+          "sfx_prompt": "faint low electromagnetic hum in quiet space",
+          "sfx_volume": 0.22,
+          "weight": 0.413
+        }
+      ]
+    },
+    {
+      "id": "seg_07_tidal_paradox_interrupt",
+      "chapter_title": "THE HIDDEN OCEAN",
+      "speed": 0.92,
+      "pad_sec": 0.3,
+      "tail_silence_sec": 1.7,
+      "narration": "The only material that could explain Galileo's magnetic signal was a global ocean of salty liquid water. Yet Europa orbits five times farther from the Sun than Earth. By sunlight alone, a world this small should have frozen solid billions of years ago. So what is keeping an entire ocean liquid in the outer dark?",
+      "visuals": [
+        {
+          "id": "shot_14_tiny_distant_sun",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_globe",
+          "seed": 9114,
+          "weight": 0.2533,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact icy globe of Europa from the reference image into a stark haunting horizontal 16:9 wide deep-space documentary frame, the pale frozen sphere of Europa centered in vast blackness with only a tiny pinpoint cold white Sun shining weakly far away across the void, dramatic thin sunlit crescent along Europa's icy edge, profound cold cosmic isolation, 35mm film grain",
+          "prompt": "Very slow contemplative camera pull-back from the cold sunlit crescent of Europa floating alone in vast black space with only a tiny distant pinpoint Sun gleaming weakly in the background, haunting stillness, cinematic IMAX documentary",
+          "sfx_prompt": "quiet haunting deep-space drone slowly fading into complete tense stillness",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_15_frozen_dark_abyss_wait",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9115,
+          "weight": 0.3734,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 moody scientific documentary frame showing a massive dark fissure crack glowing faintly with cold pale blue light deep inside pitch-black subterranean ice, stark silent expectation, high-contrast IMAX documentary photography, 35mm film grain",
+          "prompt": "Slow tense push-in toward a faint pale-blue fissure deep inside dark subterranean ice",
+          "sfx_prompt": "very faint low sub-bass stillness",
+          "sfx_volume": 0.18
+        },
+        {
+          "id": "shot_15b_outer_dark_silhouette",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "europa_horizon",
+          "seed": 9215,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact dark frozen jagged horizon of Europa from the reference image into an austere horizontal 16:9 twilight landscape with deep pitch-black shadows swallowing the frozen plains and only a tiny cold distant pinprick Sun shining weakly across five hundred million miles of space, haunting quiet stillness, 35mm film grain",
+          "prompt": "Slow zoom-out across Europa's shadowed frozen plain under a tiny distant pinpoint Sun",
+          "sfx_prompt": "quiet fading deep-space stillness",
+          "sfx_volume": 0.16,
+          "weight": 0.3734
+        }
+      ]
+    },
+    {
+      "id": "seg_08_tidal_flexing_engine",
+      "chapter_title": "THE HIDDEN OCEAN",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "The answer hangs overhead: Jupiter. Every three and a half days, Europa races around the giant planet, locked in a gravitational tug-of-war with its neighboring moons Io and Ganymede. That pull stretches Europa's orbit slightly out of round. As Europa swings closer to Jupiter and then farther away, colossal gravity physically stretches and squeezes the entire moon like clay in a fist. That constant tidal flexing grinds heat deep inside its rocky interior.",
+      "visuals": [
+        {
+          "id": "shot_16_jupiter_gravity_eclipse",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_globe",
+          "seed": 9116,
+          "weight": 0.1976,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact icy moon Europa from the reference image into a monumental horizontal 16:9 IMAX space documentary shot, Europa centered in the foreground dwarfed by the overwhelming swirling amber-orange cloud bands and Great Red Spot of colossal Jupiter filling the entire background behind it, dramatic crisp orbital lighting, immense gravitational scale, 35mm film grain",
+          "prompt": "Slow sweeping orbital camera arc gliding past the icy moon Europa while the colossal swirling cloud bands of Jupiter rotate majestically across the entire background, overwhelming scale and gravitational power, cinematic IMAX space documentary",
+          "sfx_prompt": "deep powerful gravitational sub-bass rumble and resonant planetary hum",
+          "sfx_volume": 0.36
+        },
+        {
+          "id": "shot_17_resonant_moons_alignment",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9317,
+          "weight": 0.3024,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 realistic deep-space astronomical photograph showing the curved sunlit amber-and-cream edge of a single colossal Jupiter filling only the far-left quarter of the frame, with three distinct much smaller moons aligned horizontally across pitch-black deep space to the right: tiny sulfur-yellow volcanic Io closest to Jupiter, pale white-and-rust cracked Europa near center, and darker gray cratered Ganymede toward the far right, stark crisp directional sunlight, empty black space on the right side, authentic astronomical documentary photography, subtle 35mm film grain",
+          "prompt": "Slow pan left showing Jupiter's resonant moons Io, Europa, and Ganymede aligned in orbit",
+          "sfx_prompt": "deep harmonic orbital resonance tone",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_18_ice_crack_flexing",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9118,
+          "weight": 0.1976,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic low-angle documentary close-up of a fresh jagged fracture splitting slowly through thick blue-white planetary ice on Europa, fine crystal ice frost shimmering upward along the widening fault line under cold orbital sunlight, dark banded Jupiter faint in the pitch-black sky above, photorealistic IMAX documentary cinematography, 35mm film grain",
+          "prompt": "Slow locked-camera close-up as a jagged tectonic fracture slowly creeps and widens through solid blue-white ice on Europa, releasing a delicate puff of frozen ice crystals into the black vacuum above, realistic planetary physics, cinematic IMAX documentary",
+          "sfx_prompt": "deep resonant glacial ice cracking and heavy low subterranean tectonic groan",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_18b_tidal_interior_heat",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9318,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 photorealistic scientific planetary globe cutaway floating centered in pitch-black deep space, a clean spherical model of Europa with one ninety-degree front-right wedge sliced cleanly open to reveal four distinct concentric spherical layers: thin pale white-blue outer ice crust on the exterior, deep dark sapphire-blue global ocean layer beneath, thick dark charcoal silicate rock mantle with subtle warm deep-red geothermal veins inside, and a dense glowing dark-orange metallic core at the center, austere NASA scientific visualization, subtle 35mm film grain",
+          "prompt": "Slow zoom-in toward the tidally heated rocky mantle inside Europa",
+          "sfx_prompt": "deep low subterranean planetary rumble",
+          "sfx_volume": 0.24,
+          "weight": 0.3024
+        }
+      ]
+    },
+    {
+      "id": "seg_09_twice_earths_water",
+      "chapter_title": "THE HIDDEN OCEAN",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "Now plunge past the bottom of the ice shell. Beneath fifteen miles of frozen ceiling lies a global saltwater ocean estimated forty to one hundred miles deep. Compare that to Earth, where even the Mariana Trench bottoms out at under seven miles. Europa is smaller than our own Moon, yet its dark buried sea holds roughly twice as much liquid water as every ocean on Earth combined.",
+      "visuals": [
+        {
+          "id": "shot_19_under_ice_cathedral",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "quality_tier": "pro",
+          "seed": 9119,
+          "weight": 0.2271,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 awe-inspiring deep-underwater documentary shot looking upward from inside a vast dark sapphire-teal alien ocean toward the undulating frozen underside of Europa's colossal ice ceiling far above, subtle shimmering pale blue refracted twilight filtering weakly along frozen stalactite ice keels, endless abyssal water below, IMAX deep-ocean documentary photography, 35mm film grain",
+          "prompt": "Slow weightless underwater camera glide drifting through a vast dark teal subsurface ocean beneath Europa's towering sculpted underside of solid ice far above, tiny suspended mineral particles floating gently in slow cold ocean currents, cinematic IMAX deep-sea documentary",
+          "sfx_prompt": "deep immersive underwater hydrophone ambient rumble with gentle distant ice creaks above",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_20_abyssal_depth_descent",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9320,
+          "weight": 0.3865,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 completely empty haunting abyssal underwater documentary photograph deep inside an unexplored sixty-mile-deep dark saltwater ocean, vast tranquil open water fading from muted dark prussian indigo near the top edge into impenetrable pure ink-black abyss below, only sparse tiny microscopic specks of pale drifting mineral sediment suspended motionless in vast empty silent water, utter cosmic emptiness and crushing depth, authentic deep-sea documentary photography, 35mm film grain",
+          "prompt": "Slow hypnotic downward drift deeper into Europa's sixty-mile-deep pitch-black ocean",
+          "sfx_prompt": "low muffled abyssal water pressure drone and quiet slow current",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_20b_ocean_scale_void",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9220,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 monumental deep-ocean documentary wide shot inside an endless pitch-black sapphire abyss, colossal hanging sculpted ridges of blue-white ice stretching miles overhead like an inverted frozen mountain range above infinite silent dark water, subtle pale refracted twilight, 35mm film grain",
+          "prompt": "Slow pan left beneath the endless sculpted underside of Europa's 15-mile ice ceiling",
+          "sfx_prompt": "deep hushed underwater pressure drone",
+          "sfx_volume": 0.24,
+          "weight": 0.3865
+        }
+      ]
+    },
+    {
+      "id": "seg_10_seafloor_hydrothermal_vents",
+      "chapter_title": "THE HIDDEN OCEAN",
+      "speed": 0.93,
+      "pad_sec": 0.5,
+      "narration": "What excites astrobiologists most is not just the water. It is what touches the bottom. Unlike some icy moons where high-pressure ice seals off the seafloor, Europa's ocean sits directly on top of a rocky silicate mantle. If tidal flexing heats that rock, superheated mineral-rich water could erupt from deep seafloor hydrothermal vents. On Earth, vents just like these sustain entire ecosystems in total darkness, completely cut off from the Sun.",
+      "visuals": [
+        {
+          "id": "shot_21_hydrothermal_vent_eruption",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9121,
+          "weight": 0.1966,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic deep-sea documentary photograph of towering jagged dark basalt hydrothermal vent chimneys rising from the volcanic rocky seafloor of Europa's dark ocean, dense billowing plumes of superheated dark mineral-rich fluid and shimmering faint pale-amber warm water surging slowly upward into pitch-black abyssal water, illuminated by cold dramatic deep-sea research spotlight, photorealistic IMAX deep-ocean cinematography, 35mm film grain",
+          "prompt": "Slow cinematic deep-sea camera push-in toward towering volcanic basalt hydrothermal vent chimneys on Europa's pitch-black ocean floor as thick plumes of superheated mineral-rich water billow steadily upward through the cold dark abyss, swirling particles catching soft blue-teal deep-sea light, photorealistic IMAX documentary",
+          "sfx_prompt": "deep muffled underwater hydrothermal vent boiling roar and low volcanic seafloor rumble",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_22_rocky_mantle_minerals",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9122,
+          "weight": 0.4017,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 tight macro deep-sea documentary photograph of rugged mineral-encrusted dark volcanic seafloor vents glowing softly in a cold research beam, shimmering plumes of dissolved sulfur and iron minerals drifting upward into ink-black abyssal saltwater, austere scientific naturalism, 35mm IMAX deep-ocean photography",
+          "prompt": "Slow macro zoom-in on mineral-rich hydrothermal vent crusts on Europa's rocky seafloor",
+          "sfx_prompt": "soft deep underwater bubbling hiss and quiet abyssal rumble",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_22b_dark_abyss_floor",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9222,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 wide deep-sea documentary landscape across Europa's volcanic dark basalt seafloor sixty miles below the ice, scattered jagged black pillow-lava formations and distant faint warm mineral plumes rising silently into pitch-black abyssal water, subtle cold research floodlight cutting across center frame, 35mm IMAX deep-ocean cinematography",
+          "prompt": "Slow pan right across Europa's dark volcanic seafloor sixty miles beneath the ice",
+          "sfx_prompt": "quiet deep seafloor ambient hydrophone rumble",
+          "sfx_volume": 0.22,
+          "weight": 0.4017
+        }
+      ]
+    },
+    {
+      "id": "seg_11_plumes_and_oxygen_paradox",
+      "chapter_title": "THE HIDDEN OCEAN",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "And Europa may not even be completely sealed. Hubble telescope observations and re-analyzed Galileo data hint that occasional plumes of water vapor could vent straight out through cracks in the ice into space. Even more surprising, Jupiter's brutal surface radiation splits water molecules in the ice into oxygen. Over millions of years, churning ice could carry that oxygen downward, feeding chemical fuel into the dark sea below.",
+      "visuals": [
+        {
+          "id": "shot_23_water_plume_horizon",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_horizon",
+          "seed": 9123,
+          "weight": 0.2061,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact jagged icy horizon of Europa, colossal banded Jupiter behind, and a slender backlit geyser plume venting upward into pitch-black space from the reference image into a breathtaking horizontal 16:9 wide IMAX documentary shot, the ethereal translucent white-blue water-vapor cryogeyser erupting silently from a fractured ice ridge near center-right, backlit by cold orbital sunlight against dark space and towering Jupiter, 35mm film grain",
+          "prompt": "Slow steady camera dolly along Europa's jagged frozen horizon as a tall delicate translucent plume of ice crystals and water vapor vents silently upward into pitch-black space, backlit by harsh cold sunlight with colossal Jupiter glowing dimly behind, cinematic IMAX documentary",
+          "sfx_prompt": "subtle low pressurized crystalline hiss fading softly into deep atmospheric space hum",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_24_ice_convection_oxygen",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9124,
+          "weight": 0.3969,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 haunting poetic macro scientific photograph inside translucent deep-blue planetary ice filled with delicate shimmering micro-bubbles of trapped pale crystalline gas sinking slowly through layered fractured ice veins toward dark sapphire ocean water below, austere IMAX documentary naturalism, 35mm film grain",
+          "prompt": "Slow downward drift following shimmering frost veins and trapped oxygen bubbles inside blue ice",
+          "sfx_prompt": "soft crystalline glass-like chime resonance and quiet deep hum",
+          "sfx_volume": 0.22
+        },
+        {
+          "id": "shot_24b_surface_ice_vapor",
+          "mode": "kenburns",
+          "motion": "drift_up",
+          "subject_ref": "europa_horizon",
+          "seed": 9224,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact fractured icy surface of Europa and colossal Jupiter from the reference image into a stark horizontal 16:9 backlit silhouette shot, faint wispy backlit clouds of frozen water vapor crystals catching cold rim sunlight along a jagged icy ridge against pitch-black deep space, 35mm IMAX documentary photography",
+          "prompt": "Slow upward drift following sunlit water-vapor crystals rising into black space",
+          "sfx_prompt": "faint icy crystalline whisper in deep vacuum",
+          "sfx_volume": 0.2,
+          "weight": 0.3969
+        }
+      ]
+    },
+    {
+      "id": "seg_12_radiation_trap_interrupt",
+      "chapter_title": "JUPITER'S RADIATION TRAP",
+      "speed": 0.92,
+      "pad_sec": 0.3,
+      "tail_silence_sec": 1.7,
+      "narration": "That brings us to the deadliest obstacle in the outer solar system. Europa orbits right inside the heart of Jupiter's magnetic field, trapped in radiation belts twenty thousand times stronger than Earth's Van Allen belts. High-energy electrons slam into the surface every single second. Park a spacecraft in permanent orbit around Europa, and its electronics will be fried within months. So how do you study a world that destroys anything that stays?",
+      "visuals": [
+        {
+          "id": "shot_25_jupiter_radiation_belts",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_globe",
+          "seed": 9325,
+          "weight": 0.1973,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact pale fractured icy sphere of Europa from the reference image into an ominous horizontal 16:9 deep-space documentary photograph, Europa centered in pitch-black space bathed on its sunlit flank by a faint ghostly diffuse curtain of pale blue-violet auroral shimmer and subtle high-energy cosmic particle haze drifting across empty dark space from off-camera left, stark realistic space photography, clean unobstructed dark frame, subtle 35mm film grain",
+          "prompt": "Slow tense orbital camera drift around Europa as faint eerie streams of glowing violet-blue radiation particles and static shimmer sweep relentlessly across its frozen horizon inside Jupiter's colossal magnetic field, ominous quiet power, cinematic IMAX documentary",
+          "sfx_prompt": "tense low magnetic radiation crackle and ominous deep sub-bass drone fading to quiet",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_26_surface_radiation_glow",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "europa_horizon",
+          "seed": 9126,
+          "weight": 0.4014,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact rugged frozen ice surface of Europa under colossal Jupiter from the reference image into an eerie horizontal 16:9 nightside documentary shot, Europa's darkened frozen ice ridges emitting a faint pale ghostly greenish-blue fluorescence glow on the nightside as invisible high-energy radiation bombards the crust beneath pitch-black space, 35mm film grain",
+          "prompt": "Slow ominous zoom-in across Europa's faintly glowing radiation-bathed nightside ice",
+          "sfx_prompt": "subtle faint Geiger-like electronic static whisper fading to dead silence",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_26b_jupiter_magnetosphere_wide",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "europa_globe",
+          "seed": 9226,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact icy moon Europa from the reference image into a tense horizontal 16:9 wide space documentary view, colossal swirling Jupiter filling the left side of frame radiating faint ethereal blue-violet magnetic radiation arcs engulfing the tiny pale orb of Europa at center right in pitch-black space, 35mm IMAX documentary visualization",
+          "prompt": "Slow zoom-out revealing Europa trapped deep inside Jupiter's colossal magnetic radiation belts",
+          "sfx_prompt": "low tense magnetic static hum fading into stillness",
+          "sfx_volume": 0.22,
+          "weight": 0.4014
+        }
+      ]
+    },
+    {
+      "id": "seg_13_europa_clipper_launch",
+      "chapter_title": "JUPITER'S RADIATION TRAP",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "On October 14th, 2024, NASA launched its answer: Europa Clipper. Riding a Falcon Heavy rocket out of Florida, it began a 1.8-billion-mile journey that will bring it to Jupiter in April 2030. With solar arrays stretching roughly one hundred feet from tip to tip, it is the largest planetary spacecraft NASA has ever built, designed to gather precious dim sunlight half a billion miles from the Sun.",
+      "visuals": [
+        {
+          "id": "shot_27_clipper_hero_reveal",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9127,
+          "weight": 0.2071,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its dark metallic central body, circular high-gain dish antenna, five-panel outstretched dark solar array wings, tall magnetometer boom, and thin radar dipole rods from the reference image into a monumental horizontal 16:9 hero IMAX space documentary shot, spacecraft centered in deep black interplanetary space, crisp directional sunlight glinting cleanly off its dark solar panels and metallic thermal foil, 35mm documentary space cinematography",
+          "prompt": "Slow heroic orbital camera sweep gliding around NASA's massive Europa Clipper spacecraft as its hundred-foot dark solar wings and high-gain dish glint crisply in directional sunlight against deep star-speckled space, majestic quiet engineering scale, cinematic IMAX space documentary",
+          "sfx_prompt": "noble deep cinematic low-brass drone swell and soft spacecraft gyroscopic hum",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_28_solar_wings_closeup",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "subject_ref": "europa_clipper",
+          "seed": 9128,
+          "weight": 0.3965,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact outstretched dark five-panel solar array wing and delicate protruding radar dipole antennas of NASA Europa Clipper from the reference image into a razor-sharp horizontal 16:9 close-up documentary shot in deep space, intricate photovoltaic cell grids catching dim cold sunlight against pitch-black cosmos with distant tiny Jupiter gleaming in the far background, 35mm IMAX space photography",
+          "prompt": "Slow pan right along the vast hundred-foot dark solar array wing of Europa Clipper",
+          "sfx_prompt": "quiet deep-space stillness and faint metallic thermal click",
+          "sfx_volume": 0.22
+        },
+        {
+          "id": "shot_28b_deep_space_trajectory",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "europa_clipper",
+          "seed": 9228,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its vast dark five-panel solar array wings from the reference image into a grand horizontal 16:9 interplanetary cruise documentary shot, spacecraft centered and small against an ocean of crisp pinprick stars and pitch-black deep space traveling across the outer solar system toward a bright amber point of Jupiter far ahead, 35mm film grain",
+          "prompt": "Slow zoom-out showing Europa Clipper crossing 1.8 billion miles of deep space toward Jupiter",
+          "sfx_prompt": "quiet expansive interplanetary deep-space drone",
+          "sfx_volume": 0.22,
+          "weight": 0.3965
+        }
+      ]
+    },
+    {
+      "id": "seg_14_radiation_vault_and_49_flybys",
+      "chapter_title": "JUPITER'S RADIATION TRAP",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "narration": "Inside its core sits a thick-walled aluminum-zinc radiation vault, shielding the spacecraft's computers like an armored bank safe. Even with that armor, Clipper will not linger at Europa. Instead, it will swing through a wide looping orbit around Jupiter, diving quickly into the radiation zone for 49 close flybys, then retreating back to safer space to beam its data home and recover.",
+      "visuals": [
+        {
+          "id": "shot_29_radiation_vault_armor",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "europa_clipper",
+          "seed": 9329,
+          "weight": 0.3882,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact dark metallic central body, circular matte dark high-gain dish antenna, and attached five-panel dark solar wing roots of NASA Europa Clipper from the reference image into a tight dramatic horizontal 16:9 aerospace engineering close-up in deep space, focusing sharply on the heavy dark armored octagonal metallic aluminum-zinc radiation vault enclosure bolted at the center of the spacecraft bus wrapped in crinkled black-and-silver multi-layer thermal insulation foil, harsh directional orbital rim light against pitch-black space, photorealistic NASA space documentary photography, subtle 35mm film grain",
+          "prompt": "Slow tight push-in on the armored aluminum-zinc radiation vault of Europa Clipper",
+          "sfx_prompt": "low resonant solid metallic hum and subtle precision telemetry pulse",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_30_49_diving_flyby",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9130,
+          "weight": 0.2236,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its massive dark outstretched solar arrays and protruding radar antennas from the reference image into a dramatic horizontal 16:9 high-speed diving flyby shot, Clipper swooping low and centered directly over Europa's vast curved pale-and-rust-streaked frozen crust filling the lower half of frame while pitch-black space stretches above, razor-sharp crisp orbital sunlight, 35mm IMAX space documentary",
+          "prompt": "Dynamic smooth orbital tracking shot following NASA's Europa Clipper as it swoops rapidly at low altitude over Europa's bright fractured reddish-veined ice crust rushing past far below, crisp sunlight glinting off its dark wings and dish, cinematic IMAX space documentary",
+          "sfx_prompt": "smooth rising deep sub-bass flyby whoosh and quiet precision instrument hum",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_30b_jupiter_loop_orbit",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "subject_ref": "europa_clipper",
+          "seed": 9230,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its outstretched dark solar wings and circular high-gain dish from the reference image into a wide dramatic horizontal 16:9 orbital shot high above Jupiter's swirling amber cloud tops, Clipper sweeping out into darker safer space after a close pass while tiny bright Europa gleams in the distance, 35mm IMAX space cinematography",
+          "prompt": "Slow pan left following Europa Clipper looping widely around Jupiter between close flybys",
+          "sfx_prompt": "quiet orbital sub-bass resonance",
+          "sfx_volume": 0.22,
+          "weight": 0.3882
+        }
+      ]
+    },
+    {
+      "id": "seg_15_instruments_16_miles",
+      "chapter_title": "JUPITER'S RADIATION TRAP",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "On its closest passes, Europa Clipper will skim just sixteen miles above the fractured ice, firing nine science instruments simultaneously. Its ice-penetrating radar will send radio waves straight through the frozen crust to measure how thick the shell truly is and hunt for pockets of liquid water trapped inside. Meanwhile, its dust analyzer will scoop up microscopic ice grains kicked off the surface, tasting the chemistry of Europa's hidden ocean without ever touching down.",
+      "visuals": [
+        {
+          "id": "shot_31_reason_radar_scan",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9131,
+          "weight": 0.1831,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its thin dark radar dipole antennas from the reference image into an awe-inspiring horizontal 16:9 low-altitude flyby photograph just sixteen miles above Europa's jagged rust-streaked ice cliffs, subtle translucent faint cyan-white radar scan wave rings pulsing softly downward from the spacecraft's antennas onto the fractured ice terrain below, dramatic stark orbital shadows, photorealistic IMAX documentary, 35mm film grain",
+          "prompt": "Smooth steady low-altitude tracking shot beside Europa Clipper skimming low over jagged ice canyons as subtle delicate translucent cyan radar pulses sweep downward from its long thin dipole antennas across the fractured surface below, quiet high-tech documentary precision, 35mm film grain",
+          "sfx_prompt": "clean soft rhythmic low sonar-like radar ping and quiet spacecraft electronic hum",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_32_suda_ice_grains",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9132,
+          "weight": 0.4084,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 ultra-crisp macro space documentary shot of microscopic sparkling translucent ice crystals and salt dust grains drifting through pitch-black orbital vacuum illuminated by sharp cold side sunlight, bright pale curved icy limb of Europa softly out of focus behind, austere scientific macro cinematography, 35mm film grain",
+          "prompt": "Slow macro zoom-in through glistening microscopic Europa ice grains suspended in dark vacuum",
+          "sfx_prompt": "delicate faint crystalline micro-impact sparkle ticks in quiet deep space",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_32b_ice_cliff_low_pass",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "subject_ref": "europa_horizon",
+          "seed": 9232,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact jagged blue-white and rust-veined fractured ice terrain of Europa from the reference image into a razor-sharp horizontal 16:9 low-altitude orbital reconnaissance photograph looking obliquely across razor-edged ice canyons and deep shadowed fissures sixteen miles below, crisp directional sunlight, authentic NASA planetary imaging look, 35mm film grain",
+          "prompt": "Slow reconnaissance pan right sixteen miles above Europa's jagged fractured ice cliffs",
+          "sfx_prompt": "subtle quiet precision spacecraft telemetry tick",
+          "sfx_volume": 0.22,
+          "weight": 0.4084
+        }
+      ]
+    },
+    {
+      "id": "seg_16_honest_science_guardrail",
+      "chapter_title": "APRIL 2030",
+      "speed": 0.94,
+      "pad_sec": 0.5,
+      "narration": "It is worth being completely honest about what Europa Clipper will and will not do. It is not a life-detection mission. It will not photograph alien creatures swimming in the dark, and it will not drill through fifteen miles of solid ice. Its job is far more fundamental: to determine whether Europa has all three ingredients life as we know it requires. Liquid water, organic chemistry, and lasting energy.",
+      "visuals": [
+        {
+          "id": "shot_33_three_ingredients_ocean",
+          "mode": "kenburns",
+          "motion": "pan_right_zoom_in",
+          "seed": 9133,
+          "weight": 0.3911,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 atmospheric scientific documentary photograph of Europa's pitch-black rocky ocean floor where a warm mineral plume rises gently through cold dark teal water toward a distant faint crystalline ice ceiling far above, quiet balanced composition conveying water, rock chemistry, and geothermal energy, photorealistic IMAX deep-sea cinematography, 35mm film grain",
+          "prompt": "Slow contemplative pan right and zoom in across Europa's warm mineral seafloor beneath dark water",
+          "sfx_prompt": "quiet solemn underwater low harmonic drone",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_34_clipper_data_to_earth",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9134,
+          "weight": 0.2178,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its large circular high-gain dish antenna and dark outstretched solar arrays from the reference image into a serene horizontal 16:9 documentary shot high in quiet black space, the high-gain dish pointed calmly back toward a tiny pale blue starlike point of distant Earth across the dark cosmos while Europa's crescent glows softly below, crisp subtle rim light, 35mm IMAX space cinematography",
+          "prompt": "Slow serene orbital camera pull-back from NASA's Europa Clipper spacecraft pointing its circular high-gain dish peacefully across pitch-black space toward distant stars while Europa's pale icy crescent shines quietly below, solemn contemplative space documentary",
+          "sfx_prompt": "soft distant deep-space radio telemetry tone fading calmly into warm low drone",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_34b_deep_ice_mystery",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9234,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 quiet contemplative deep-space documentary frame showing Europa's bright fractured ice limb curving serenely across the upper third while deep pitch-black shadow covers the rest of the frozen moon below, austere scientific humility and wonder, 35mm IMAX cinematography",
+          "prompt": "Slow contemplative drift along the silent shadowed limb of Europa",
+          "sfx_prompt": "soft solemn ambient space pad",
+          "sfx_volume": 0.2,
+          "weight": 0.3911
+        }
+      ]
+    },
+    {
+      "id": "seg_17_what_confirmation_means",
+      "chapter_title": "APRIL 2030",
+      "speed": 0.93,
+      "pad_sec": 0.5,
+      "narration": "Think about what changes if Clipper confirms those conditions in 2030. For all of human history, we have known only one world with a living ocean. Earth sits in the narrow warm zone around a star. Europa does not. If a frozen moon warmed only by gravity can sustain a habitable sea, then oceans capable of hosting life may be far more common across the universe than sunlit worlds like ours.",
+      "visuals": [
+        {
+          "id": "shot_35_earth_vs_europa_reflection",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9135,
+          "weight": 0.3919,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 poetic wide space documentary shot of Earth's glowing sapphire-blue ocean limb covered in delicate white clouds curving peacefully across the lower frame against deep black starry cosmos, warm sunlit atmosphere contrasting with vast dark interstellar space beyond, authentic IMAX orbital cinematography, 35mm film grain",
+          "prompt": "Slow contemplative zoom-out from Earth's sunlit blue ocean horizon into deep starry cosmos",
+          "sfx_prompt": "warm solemn ambient orchestral space hum",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_36_europa_jupiter_twilight",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_horizon",
+          "seed": 9136,
+          "weight": 0.2162,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact jagged blue-white frozen plains of Europa with immense banded Jupiter rising majestically over the dark horizon from the reference image into a breathtaking horizontal 16:9 twilight documentary vista, warm amber-gold reflected Jupiterlight softly illuminating the crystalline ice ridges across the foreground while deep starry cosmos stretches above, serene philosophical awe, 35mm IMAX cinematography",
+          "prompt": "Slow majestic horizontal camera glide over Europa's jagged frozen plains glowing softly in warm reflected amber light from colossal Jupiter rising serenely over the dark horizon, profound cosmic stillness, cinematic IMAX documentary",
+          "sfx_prompt": "quiet expansive melancholic ambient sub-bass swell",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_36b_cosmic_ocean_worlds",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9236,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 awe-inspiring deep-space documentary vista of a rich Milky Way starfield arching across pitch-black cosmos above the dimly lit icy crescent of a distant outer-system ocean moon, profound quiet cosmic scale suggesting countless hidden oceans across the galaxy, 35mm film grain",
+          "prompt": "Slow contemplative zoom-in toward the Milky Way arching above a silent frozen ocean world",
+          "sfx_prompt": "warm expansive deep-space harmonic swell",
+          "sfx_volume": 0.22,
+          "weight": 0.3919
+        }
+      ]
+    },
+    {
+      "id": "seg_18_quiet_close",
+      "chapter_title": "APRIL 2030",
+      "speed": 0.91,
+      "pad_sec": 0.85,
+      "narration": "Right now, as you watch this, Europa Clipper is falling quietly through the dark toward Jupiter. Fifteen miles beneath a frozen world, a pitch-black ocean keeps churning in total silence, waiting for its first close look. If 2030 confirms that hidden sea is habitable, should humanity build a melt-probe to go through the ice next? Tell me what you think below.",
+      "visuals": [
+        {
+          "id": "shot_37_clipper_gliding_into_dark",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "europa_clipper",
+          "seed": 9337,
+          "weight": 0.2323,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact NASA Europa Clipper spacecraft with its dark outstretched five-panel solar array wings, circular dish antenna, and thin dark radar rods from the reference image into a serene wide horizontal 16:9 deep-space documentary photograph, Clipper centered and gliding gracefully away into pitch-black star-speckled cosmos toward the smooth ringless banded amber-cream crescent of distant Jupiter and the tiny bright white dot of Europa floating ahead on the upper right, tranquil orbital twilight rim light, authentic NASA space cinematography, subtle 35mm film grain",
+          "prompt": "Slow emotional camera pull-back as NASA's Europa Clipper glides peacefully deeper into the quiet darkness of space toward the distant pale icy orb of Europa and giant crescent Jupiter ahead, calm lingering stillness, cinematic IMAX space documentary finale",
+          "sfx_prompt": "gentle fading deep-space sub-bass tone drifting peacefully into silence",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_38_europa_final_silence",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "europa_globe",
+          "seed": 9138,
+          "weight": 0.3838,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact pale fractured icy globe of Europa from the reference image into a quiet haunting horizontal 16:9 final frame, Europa growing small and solitary near center frame wrapped in vast pitch-black cosmos with only a razor-thin crescent of pale sunlight along its frozen limb, deep peaceful wonder, 35mm IMAX space documentary",
+          "prompt": "Slow quiet zoom-out leaving Europa's pale frozen crescent solitary in vast dark space",
+          "sfx_prompt": "soft deep resonant space note fading gently to silence",
+          "sfx_volume": 0.2
+        },
+        {
+          "id": "shot_38b_dark_ocean_stillness",
+          "mode": "kenburns",
+          "motion": "drift_down",
+          "seed": 9238,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 poetic quiet deep-underwater shot inside Europa's pitch-black dark teal ocean far below the ice, tiny pale mineral specks drifting peacefully in total timeless silence with only a whisper of faint icy blue glow miles above, serene philosophical finale, 35mm IMAX cinematography",
+          "prompt": "Slow peaceful drift through the silent dark ocean beneath Europa's ice",
+          "sfx_prompt": "gentle fading low abyssal resonance dissolving into silence",
+          "sfx_volume": 0.18,
+          "weight": 0.3838
+        }
+      ]
+    }
+  ]
+}
