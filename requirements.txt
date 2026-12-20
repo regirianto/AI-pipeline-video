@@ -8,3 +8,9 @@ soundfile>=0.12.1
 
 # Optional lightweight fallback TTS (requires ffmpeg):
 # edge-tts>=6.1.12
+
+# Local Read-Only YouTube Studio Analytics MCP Server:
+mcp>=2.0.0
+google-api-python-client>=2.140.0
+google-auth-oauthlib>=1.2.1
+google-auth-httplib2>=0.2.0

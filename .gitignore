@@ -1,4 +1,7 @@
 .env
+.secrets/
+client_secret*.json
+token.json
 outputs/
 models/
 __pycache__/

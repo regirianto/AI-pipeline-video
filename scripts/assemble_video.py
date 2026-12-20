@@ -1131,8 +1131,8 @@ def apply_mastering_and_beds(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Assemble clips into final YouTube MP4 with FFmpeg (v2.5)")
     parser.add_argument("--episode", required=True, help="Path to episode JSON")
-    parser.add_argument("--clips-dir", required=True, help="Directory containing rendered outputs / keyframes / audio")
-    parser.add_argument("--out", required=True, help="Final output .mp4 path")
+    parser.add_argument("--clips-dir", default="", help="Directory containing rendered outputs / keyframes / audio (defaults to outputs/<episode_id>)")
+    parser.add_argument("--out", default="", help="Final output .mp4 path (defaults to outputs/<episode_id>/final/<episode_id>_final.mp4)")
     parser.add_argument("--ambient", default="", help="Optional continuous ambient bed audio file override")
     parser.add_argument("--ambient-vol", type=float, default=None, help="Ambient bed volume multiplier")
     parser.add_argument("--bgm", default="", help="Optional BGM audio file override")
@@ -1152,8 +1152,9 @@ def main() -> int:
         return 1
 
     episode = json.loads(Path(args.episode).read_text(encoding="utf-8"))
-    clips_dir = Path(args.clips_dir)
-    out_path = Path(args.out)
+    ep_id = episode["episode_id"]
+    clips_dir = Path(args.clips_dir) if args.clips_dir else (Path(__file__).resolve().parent.parent / "outputs" / ep_id)
+    out_path = Path(args.out) if args.out else (clips_dir / "final" / f"{ep_id}_final.mp4")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     width, height = episode.get("resolution", [1280, 720])

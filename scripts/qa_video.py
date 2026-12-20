@@ -291,8 +291,13 @@ def main() -> int:
     ffmpeg = shutil.which("ffmpeg")
 
     report: Dict[str, Any] = {"episode_id": ep_id}
-    if args.video:
-        vid_path = Path(args.video)
+    vid_arg = args.video
+    if not vid_arg and not args.keyframes_only:
+        default_final = clips_dir / "final" / f"{ep_id}_final.mp4"
+        if default_final.is_file():
+            vid_arg = str(default_final)
+    if vid_arg:
+        vid_path = Path(vid_arg)
         report["video"] = probe_video_info(vid_path)
         report["loudness"] = measure_loudness(vid_path)
         report["srt"] = audit_srt(vid_path.with_suffix(".srt"))
