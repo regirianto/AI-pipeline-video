@@ -51,6 +51,9 @@ Reference excerpts from channel scripts:
 - **Proven Failure Pattern (`short05` SAFER, Dec 2026):** `37.9% Stayed to watch` (`62.1% Swiped away`) caused by ~70% pitch-black opening frame at `0:00–0:03` + hypothetical `"What If"` premise (`hookscore.py 44 WEAK`), even though engaged viewers held `66%` (`0:35/0:53`).
 - **Mandatory Pre-Flight Targets for Every New Episode:**
   - Real historical missions & concrete engineering/survival limits over hypothetical `"What If"` premises.
+  - **Locked Sub-Niche Focus (YPP Strategy — Opsi A):** Stay strictly on **"Real Space Missions & Engineering Survival Limits"** (e.g., Venera 13, Voyager 1, Opportunity, Huygens, Philae) until browse/suggested traction and YPP thresholds stabilize. Pause off-cluster topics (pyramids, dinosaurs, hypothetical `"What If"`).
+  - **Photorealistic Transparency Label:** Add a subtle `AI RECONSTRUCTION` corner caption (first 2–3 seconds) on photorealistic historical mission shots in new episodes to avoid `"real footage"` confusion and strengthen YPP review trust.
+  - **Monetization Tracking Target (Post-Feb 1, 2027):** Fan Funding `500 subs + 3,000 long-form watch hours`; Full YPP `1,000 subs + 8,000 long-form watch hours` (prioritize long-form retention & Shorts → Long-Form Related Video funnel; Shorts watch hours do NOT count toward watch-hour thresholds).
   - Bright, high-contrast, object-filled `0:00–0:02` opening frame (`>= 75%` frame coverage; never open on a pitch-black void).
   - `title.py` score `100/100` (`<= 40 chars` mobile-safe, concrete figure, zero title/thumb word overlap) and `hookscore.py >= 73 STRONG`.
   - Shorts target: `Stayed to watch >= 65%`, `APV >= 80%`.
