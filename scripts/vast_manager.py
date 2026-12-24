@@ -41,7 +41,7 @@ def load_dotenv(env_path: Path) -> None:
         key, val = line.split("=", 1)
         key = key.strip()
         val = val.strip().strip('"').strip("'")
-        if not key or not val or val == "your_vastai_api_key_here":
+        if not key or not val or val in {"your_vastai_api_key_here", "your_hf_token_here"}:
             continue
         if not os.environ.get(key):
             os.environ[key] = val
@@ -296,7 +296,7 @@ def run_cmd(cmd: list[str], capture: bool = True, check: bool = True) -> subproc
 BLOCKED_COUNTRY_SUFFIXES = (", CN", ", RU", ", BY", ", IR", ", KP")
 # Known throttled, hung-docker, or broken-SSH Vast.ai hosts/offers observed in live runs
 BLOCKED_HOST_IDS = {115630, 93197, 134600, 108684}
-BLOCKED_OFFER_IDS = {61536397, 49545596, 60834319, 60309203, 60356222, 60356216}
+BLOCKED_OFFER_IDS = {61536397, 49545596, 60834319, 60309203, 60356222, 60356216, 22338209}
 
 
 def is_allowed_geo(offer: dict) -> bool:
@@ -406,7 +406,13 @@ def wait_for_instance_ssh(instance_id: int, timeout_sec: int = 360) -> tuple[str
             continue
         status = str(info.get("actual_status") or "loading")
         status_msg = str(info.get("status_msg") or "")
-        if "invalid hostPort" in status_msg or "docker: Error" in status_msg:
+        if (
+            "invalid hostPort" in status_msg
+            or "docker: Error" in status_msg
+            or "Error response from daemon" in status_msg
+            or "Error: failed to start containers" in status_msg
+            or "failed to create task for container" in status_msg
+        ):
             raise RuntimeError(f"Vast.ai host failed to start container: {status_msg.strip()}")
         ssh_host = info.get("ssh_host")
         ssh_port = info.get("ssh_port")
@@ -419,11 +425,30 @@ def wait_for_instance_ssh(instance_id: int, timeout_sec: int = 360) -> tuple[str
     raise TimeoutError(f"Instance {instance_id} did not become ready within {timeout_sec}s")
 
 
+def build_container_env_flags(
+    hard_timeout_min: int,
+    req_modes: list[str],
+    api_key: str = "",
+    hf_token: str = "",
+    redact: bool = False,
+) -> str:
+    """Build Vast.ai --env string with optional VAST_API_KEY and HF_TOKEN (redacted for display logs)."""
+    parts = [
+        f"-e HARD_TIMEOUT_MIN={int(hard_timeout_min)}",
+        f"-e REQUIRED_MODES={','.join(req_modes)}",
+    ]
+    if api_key:
+        parts.append("-e VAST_API_KEY=<REDACTED>" if redact else f"-e VAST_API_KEY={api_key}")
+    if hf_token:
+        parts.append("-e HF_TOKEN=<REDACTED>" if redact else f"-e HF_TOKEN={hf_token}")
+    return " ".join(parts)
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     load_dotenv(ROOT / ".env")
-    parser = argparse.ArgumentParser(description="Ephemeral Vast.ai GPU Manager (v2.6)")
+    parser = argparse.ArgumentParser(description="Ephemeral Vast.ai GPU Manager (v2.8)")
     parser.add_argument("--config", default=str(ROOT / "config.yaml"), help="Path to config.yaml")
     parser.add_argument("--episode", default=str(ROOT / "episodes" / "ep01_milo_apples.json"), help="Episode JSON path")
     parser.add_argument("--stage", choices=["keyframes", "animate", "all"], default="all", help="Pipeline stage to execute")
@@ -442,6 +467,8 @@ def main() -> int:
         help="GPU selection tier: standard (RTX 6000Ada/L40S <=$0.85/hr) or fast (H100 80GB / RTX PRO 6000 <=$1.65/hr)",
     )
     parser.add_argument("--reuse-existing-sfx", action="store_true", help="Keep already-generated SFX files instead of re-running MMAudio")
+    parser.add_argument("--keep-alive", action="store_true", help="Keep Vast.ai instance alive after a successful run (for fast QA + selective reroll; in-container API watchdog remains armed)")
+    parser.add_argument("--reuse-instance", type=int, default=None, help="Attach to an existing running Vast.ai instance ID instead of renting a new GPU")
     parser.add_argument("--dry-run", action="store_true", help="Print plan and commands without renting any GPU")
     parser.add_argument("--run", action="store_true", help="Rent GPU, run episode stage, download incrementally, auto-destroy")
     parser.add_argument("--status", action="store_true", help="Show active Vast.ai instances using .env API key")
@@ -512,28 +539,32 @@ def main() -> int:
         default_tier=default_tier,
     )
 
-    api_key = os.environ.get("VAST_API_KEY", "")
-    env_parts = [
-        f"-e HARD_TIMEOUT_MIN={hard_timeout_min}",
-        f"-e REQUIRED_MODES={','.join(req_modes)}",
-    ]
-    env_display = " ".join(env_parts + (["-e VAST_API_KEY=<REDACTED>"] if api_key else []))
-    env_runtime = " ".join(env_parts + ([f"-e VAST_API_KEY={api_key}"] if api_key else []))
+    api_key = os.environ.get("VAST_API_KEY", "").strip()
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    env_display = build_container_env_flags(
+        hard_timeout_min, req_modes, api_key=api_key, hf_token=hf_token, redact=True
+    )
 
     if args.dry_run or not args.run:
-        print("=== VAST.AI EPHEMERAL DRY-RUN PLAN v2.7 ($0.00 SPENT) ===")
+        print("=== VAST.AI EPHEMERAL DRY-RUN PLAN v2.8 ($0.00 SPENT) ===")
         print(f"Config          : {args.config}")
         print(f"Episode         : {ep_path} (stage={args.stage}, quality_tier={eff_quality}, gpu_tier={eff_gpu_tier})")
         print(f"Lazy Modes      : {req_modes if req_modes else ['NONE (local-only, $0 GPU!)']}")
-        if req_modes:
+        if args.reuse_instance is not None:
+            print(f"Reuse Instance  : ID={args.reuse_instance} (skips search & create; attaches via SSH)")
+        elif req_modes:
             print(f"Primary query   : vastai search offers \"{primary_query}\" -o \"dph+\"")
             print(f"Fallback query  : vastai search offers \"{fallback_query}\" -o \"dph+\"")
             print(f"Docker image    : {vcfg.get('docker_image')}")
             print(f"Disk            : {disk_gb} GB")
             print(f"Env flags       : {env_display}")
         print(f"Vast.ai CLI     : {resolve_vastai_cli()}")
+        print(f"HF Auth         : {'ENABLED (HF_TOKEN set -> faster HuggingFace downloads)' if hf_token else 'ANONYMOUS (set HF_TOKEN in .env for faster downloads)'}")
         print(f"API Watchdog    : {'ARMED (VAST_API_KEY set)' if api_key else 'LOCAL-ONLY (set VAST_API_KEY env to arm in-container API self-destroy)'}")
-        print(f"Local Guard     : mandatory finally: vastai destroy instance <ID>")
+        if args.keep_alive:
+            print(f"Local Guard     : --keep-alive ACTIVE (keeps instance after SUCCESS; still destroys on error; API watchdog stays armed)")
+        else:
+            print(f"Local Guard     : mandatory finally: vastai destroy instance <ID>")
         print("Status          : DRY-RUN OK")
         return 0
 
@@ -550,77 +581,95 @@ def main() -> int:
 
     instance_id: Optional[int] = None
     ssh_tunnel: Optional[subprocess.Popen] = None
+    run_succeeded = False
     try:
         needs_14b = "i2v_14b" in req_modes or "s2v" in req_modes
         needs_qwen_edit = "keyframe_qwen_edit" in req_modes
         min_ram_gb = 48 if (needs_14b or needs_qwen_edit) else 24
 
-        # Normalize onstart script to pure LF (\n) for Linux containers
-        onstart_lf = onstart_path.read_text(encoding="utf-8").replace("\r\n", "\n")
-        onstart_lf_path = ROOT / "scripts" / ".vastai_onstart_lf.tmp"
+        ssh_host = ""
+        ssh_port = 0
+        if args.reuse_instance is not None:
+            instance_id = int(args.reuse_instance)
+            print(f"[vast] Reusing existing instance ID={instance_id} (skipping search & model re-download)...")
+            ssh_host, ssh_port = wait_for_instance_ssh(instance_id, timeout_sec=120)
+        else:
+            # Normalize onstart script to pure LF (\n) for Linux containers
+            onstart_lf = onstart_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+            onstart_lf_path = ROOT / "scripts" / ".vastai_onstart_lf.tmp"
 
-        for create_try in range(1, 4):
-            offer = search_best_offer(
-                vcfg,
-                disk_gb,
-                min_cpu_ram_gb=min_ram_gb,
-                prefer_high_vram=needs_14b,
-                prefer_48gb_first=needs_720p_14b,
-                gpu_tier=eff_gpu_tier,
-            )
-            if not offer:
-                print("ERROR: No Vast.ai GPU offers matched config.yaml filters.", file=sys.stderr)
-                return 2
+            for create_try in range(1, 4):
+                offer = search_best_offer(
+                    vcfg,
+                    disk_gb,
+                    min_cpu_ram_gb=min_ram_gb,
+                    prefer_high_vram=needs_14b,
+                    prefer_48gb_first=needs_720p_14b,
+                    gpu_tier=eff_gpu_tier,
+                )
+                if not offer:
+                    print("ERROR: No Vast.ai GPU offers matched config.yaml filters.", file=sys.stderr)
+                    return 2
 
-            offer_timeout_min = compute_dynamic_timeout_minutes(
-                episode,
-                args.stage,
-                cfg_timeout_min=int(vcfg.get("hard_timeout_minutes", 90)),
-                allowed_modes=allowed_modes,
-                allowed_shots=allowed_shots,
-                cli_quality=args.quality,
-                default_tier=default_tier,
-                gpu_name=str(offer.get("gpu_name") or ""),
-            )
-            offer_env_parts = [
-                f"-e HARD_TIMEOUT_MIN={offer_timeout_min}",
-                f"-e REQUIRED_MODES={','.join(req_modes)}",
-            ]
-            offer_env_runtime = " ".join(offer_env_parts + ([f"-e VAST_API_KEY={api_key}"] if api_key else []))
+                offer_timeout_min = compute_dynamic_timeout_minutes(
+                    episode,
+                    args.stage,
+                    cfg_timeout_min=int(vcfg.get("hard_timeout_minutes", 90)),
+                    allowed_modes=allowed_modes,
+                    allowed_shots=allowed_shots,
+                    cli_quality=args.quality,
+                    default_tier=default_tier,
+                    gpu_name=str(offer.get("gpu_name") or ""),
+                )
+                offer_env_runtime = build_container_env_flags(
+                    offer_timeout_min,
+                    req_modes,
+                    api_key=api_key,
+                    hf_token=hf_token,
+                    redact=False,
+                )
 
-            onstart_lf_path.write_bytes(onstart_lf.encode("utf-8"))
-            create_cmd = vastai_cmd(
-                "create", "instance", str(offer["id"]),
-                "--image", str(vcfg.get("docker_image")),
-                "--disk", str(disk_gb),
-                "--ssh", "--cancel-unavail",
-                "--env", offer_env_runtime,
-                "--onstart", str(onstart_lf_path),
-                "--raw",
-            )
-            print(f"[vast] Creating ephemeral instance (attempt {create_try}/3)...")
-            try:
-                res = run_cmd(create_cmd, check=False)
-            finally:
-                if onstart_lf_path.exists():
-                    onstart_lf_path.unlink()
+                onstart_lf_path.write_bytes(onstart_lf.encode("utf-8"))
+                create_cmd = vastai_cmd(
+                    "create", "instance", str(offer["id"]),
+                    "--image", str(vcfg.get("docker_image")),
+                    "--disk", str(disk_gb),
+                    "--ssh", "--cancel-unavail",
+                    "--env", offer_env_runtime,
+                    "--onstart", str(onstart_lf_path),
+                    "--raw",
+                )
+                print(f"[vast] Creating ephemeral instance (attempt {create_try}/3)...")
+                try:
+                    res = run_cmd(create_cmd, check=False)
+                finally:
+                    if onstart_lf_path.exists():
+                        onstart_lf_path.unlink()
 
-            raw_out = (res.stdout or "").strip()
-            if res.returncode == 0 and raw_out.startswith("{"):
-                created = json.loads(raw_out)
-                if created.get("new_contract"):
-                    instance_id = int(created["new_contract"])
-                    print(f"[vast] Created instance ID={instance_id}")
-                    break
-            print(f"[vast] Offer {offer['id']} became unavailable ({raw_out[:120] or (res.stderr or '').strip()[:120]}). Trying next...")
-            BLOCKED_OFFER_IDS.add(int(offer["id"]))
-            time.sleep(2)
+                raw_out = (res.stdout or "").strip()
+                if res.returncode == 0 and raw_out.startswith("{"):
+                    created = json.loads(raw_out)
+                    if created.get("new_contract"):
+                        instance_id = int(created["new_contract"])
+                        print(f"[vast] Created instance ID={instance_id}")
+                        try:
+                            ssh_host, ssh_port = wait_for_instance_ssh(instance_id, timeout_sec=360)
+                            break
+                        except Exception as boot_exc:
+                            print(f"[vast] Host boot failed on offer {offer['id']} ({boot_exc}). Destroying & trying next offer...")
+                            destroy_instance(instance_id)
+                            instance_id = None
+                            BLOCKED_OFFER_IDS.add(int(offer["id"]))
+                            time.sleep(2)
+                            continue
+                print(f"[vast] Offer {offer['id']} became unavailable ({raw_out[:120] or (res.stderr or '').strip()[:120]}). Trying next...")
+                BLOCKED_OFFER_IDS.add(int(offer["id"]))
+                time.sleep(2)
 
-        if instance_id is None:
-            print("ERROR: Failed to create Vast.ai instance after 3 attempts.", file=sys.stderr)
-            return 3
+            if instance_id is None or not ssh_host:
+                print("ERROR: Failed to create & boot a healthy Vast.ai instance after 3 attempts.", file=sys.stderr)
+                return 3
 
-        ssh_host, ssh_port = wait_for_instance_ssh(instance_id, timeout_sec=600)
         port = int(vcfg.get("comfyui_port", 8188))
 
         def open_tunnel() -> subprocess.Popen:
@@ -747,12 +796,21 @@ def main() -> int:
             run_cmd(_build_ep_cmd(args.stage), capture=False)
 
         print("[vast] Stage complete! Incremental outputs & manifest.json saved locally.")
+        run_succeeded = True
         return 0
     finally:
         if ssh_tunnel is not None:
             ssh_tunnel.terminate()
         if instance_id is not None:
-            destroy_instance(instance_id)
+            if args.keep_alive and run_succeeded:
+                print(
+                    f"[vast] --keep-alive active: instance ID={instance_id} kept RUNNING for fast QA/reroll.\n"
+                    f"  -> Reuse   : python scripts/vast_manager.py --episode {ep_path} --stage {args.stage} --reuse-instance {instance_id} --shots <shot_ids> --run\n"
+                    f"  -> Destroy : python scripts/vast_manager.py --destroy {instance_id}\n"
+                    f"  -> Safety  : In-container API watchdog remains armed."
+                )
+            else:
+                destroy_instance(instance_id)
 
 
 if __name__ == "__main__":

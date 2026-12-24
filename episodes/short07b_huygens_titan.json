@@ -1,0 +1,137 @@
+{
+  "episode_id": "short07b_huygens_titan",
+  "title": "The 2005 Probe Still Sitting on Titan",
+  "channel": "Uncharted Time",
+  "format": "short",
+  "language": "en",
+  "engine": "wan22",
+  "quality_tier": "pro",
+  "altered_synthetic_disclosure": true,
+  "resolution": [720, 1280],
+  "output_resolution": "1080p",
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.22,
+  "crossfade_sec": 0.25,
+  "segment_crossfade_sec": 0.4,
+  "color_grade": "calm_space",
+  "film_grain": 2,
+  "voice_polish": "documentary",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.10,
+  "bgm_path": "assets/bgm_wonder.mp3",
+  "bgm_volume": 0.12,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 3,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.3,
+  "end_audio_fade_sec": 1.2,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "HUYGENS · TITAN · 2005",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "You are looking at the 2005 probe that landed 750 million miles away on Titan and never stopped transmitting, even after nobody was listening. Why?",
+      "visuals": [
+        {
+          "id": "s07b_01_parachute",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_25_huygens_parachute_haze.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_25_huygens_parachute_haze.flac",
+          "sfx_volume": 0.36,
+          "weight": 0.52
+        },
+        {
+          "id": "s07b_01b_saturn_orbit",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_22_saturn_titan_orbit.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_22_saturn_titan_orbit.flac",
+          "sfx_volume": 0.28,
+          "weight": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_02_descent_world",
+      "chapter_title": "HUYGENS · TITAN · 2005",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "After a seven-year ride with Cassini, Huygens plunged for two and a half hours through freezing orange haze at minus 290 degrees, where liquid methane carves rivers through rocks made of solid water ice.",
+      "visuals": [
+        {
+          "id": "s07b_02_rivers",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_26_titan_methane_river_channels_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_26_titan_methane_river_channels.flac",
+          "sfx_volume": 0.26,
+          "weight": 0.50
+        },
+        {
+          "id": "s07b_03_touchdown",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_28_huygens_touchdown_surface.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_28_huygens_touchdown_surface.flac",
+          "sfx_volume": 0.36,
+          "weight": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_03_72_minute_twist",
+      "chapter_title": "HUYGENS · TITAN · 2005",
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "Engineers expected it to last only a few minutes after landing. Instead, Huygens sent back photos for 72 minutes, and did not even stop because it broke. Its relay orbiter Cassini simply dipped below Titan's horizon.",
+      "visuals": [
+        {
+          "id": "s07b_04_fog",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_31_huygens_transmitting_fog.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_31_huygens_transmitting_fog.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.50
+        },
+        {
+          "id": "s07b_05_cassini",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_32_cassini_dipping_horizon.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_32_cassini_dipping_horizon.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_04_outro_cta",
+      "chapter_title": "HUYGENS · TITAN · 2005",
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "For two more hours, Huygens kept whispering into an empty orange sky until its battery finally went cold. It is still sitting there today, one of four silent spacecraft left on alien worlds.",
+      "visuals": [
+        {
+          "id": "s07b_06a_empty_sky",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_33a_titan_empty_amber_sky_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_33a_titan_empty_amber_sky.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.48
+        },
+        {
+          "id": "s07b_06_alone",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_33_huygens_alone_forever_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_33_huygens_alone_forever.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.52
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,9 @@ trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "EXIT=$rc" > /workspace/ONSTART_FAILE
 
 export HF_HUB_ENABLE_HF_TRANSFER=1
 export HF_XET_HIGH_PERFORMANCE=1
+if [ -n "${HF_TOKEN:-}" ]; then
+  export HF_TOKEN
+fi
 export DEBIAN_FRONTEND=noninteractive
 HARD_TIMEOUT_MIN="${HARD_TIMEOUT_MIN:-90}"
 REQUIRED_MODES="${REQUIRED_MODES:-t2v,i2v,s2v,keyframe}"

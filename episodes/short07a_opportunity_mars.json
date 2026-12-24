@@ -1,0 +1,153 @@
+{
+  "episode_id": "short07a_opportunity_mars",
+  "title": "The 90-Day Rover That Lasted 15 Years",
+  "channel": "Uncharted Time",
+  "format": "short",
+  "language": "en",
+  "engine": "wan22",
+  "quality_tier": "pro",
+  "altered_synthetic_disclosure": true,
+  "resolution": [720, 1280],
+  "output_resolution": "1080p",
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.22,
+  "crossfade_sec": 0.25,
+  "segment_crossfade_sec": 0.4,
+  "color_grade": "calm_space",
+  "film_grain": 2,
+  "voice_polish": "documentary",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_desert.wav",
+  "ambient_volume": 0.10,
+  "bgm_path": "assets/bgm_wonder.mp3",
+  "bgm_volume": 0.12,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 3,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.3,
+  "end_audio_fade_sec": 1.2,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "OPPORTUNITY · MARS · 2004",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "You are looking at a 90-day Mars rover that survived 5,111 freezing days before dying. How?",
+      "visuals": [
+        {
+          "id": "s07a_01_valley",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_09_opportunity_valley_wide.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_09_opportunity_valley_wide.flac",
+          "sfx_volume": 0.35,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "seg_02_dust_miracle",
+      "chapter_title": "OPPORTUNITY · MARS · 2004",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "NASA built Opportunity in 2004 expecting Martian dust to suffocate its solar panels within three months. Instead, passing Martian winds and dust devils periodically swept its panels clean again.",
+      "visuals": [
+        {
+          "id": "s07a_02_dust_devil",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_11_mars_dust_devil_cleaning.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_11_mars_dust_devil_cleaning.flac",
+          "sfx_volume": 0.38,
+          "weight": 0.52
+        },
+        {
+          "id": "s07a_03_tracks",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_12_rover_tracks_endless_plain_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_12_rover_tracks_endless_plain.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.48
+        }
+      ]
+    },
+    {
+      "id": "seg_03_record_drive",
+      "chapter_title": "OPPORTUNITY · MARS · 2004",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "For nearly 15 years it rolled 28.06 miles across Martian craters, longer than a marathon, holding the off-world driving record until Perseverance finally passed it in October 2026.",
+      "visuals": [
+        {
+          "id": "s07a_04_endeavour",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_14_endeavour_crater_rim.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_14_endeavour_crater_rim.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.50
+        },
+        {
+          "id": "s07a_05_valley_stat",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_16_perseverance_valley_vista_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_16_perseverance_valley_vista.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_04_final_storm",
+      "chapter_title": "OPPORTUNITY · MARS · 2018",
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "Then in June 2018, a planet-wide dust storm blotted out the Sun. Its batteries froze before the sky cleared. NASA sent over a thousand recovery commands, and heard only silence.",
+      "visuals": [
+        {
+          "id": "s07a_06_storm",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_18_global_dust_storm_wall.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_18_global_dust_storm_wall.flac",
+          "sfx_volume": 0.40,
+          "weight": 0.50
+        },
+        {
+          "id": "s07a_07_buried",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_19_opportunity_buried_twilight.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_19_opportunity_buried_twilight.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.50
+        }
+      ]
+    },
+    {
+      "id": "seg_05_outro_cta",
+      "chapter_title": "OPPORTUNITY · MARS · 2018",
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "Today Opportunity still sits parked in Perseverance Valley, and it is only one of four spacecraft we left behind on alien worlds.",
+      "visuals": [
+        {
+          "id": "s07a_08_parked",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_21_opportunity_parked_forever_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_21_opportunity_parked_forever.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.52
+        },
+        {
+          "id": "s07a_09_pale_blue_dot",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_49_pale_blue_dot_mars_sky.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_49_pale_blue_dot_mars_sky.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.48
+        }
+      ]
+    }
+  ]
+}

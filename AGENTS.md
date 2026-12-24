@@ -51,6 +51,14 @@ Before writing or critiquing ANY content, read:
 
 ## 3. GPU & Production Pipeline Guardrails
 
+- **Mandatory $0 Pre-Flight QA Gate (BEFORE renting ANY Vast.ai GPU!):**
+  1. Run `python scripts/preflight_qa.py --episode episodes/<episode_id>.json` after `generate_audio.py` and fix ALL blocking errors (`error_count == 0`):
+     - Zero Ken Burns shots exceeding safe hold cap (`<= 14.5s` long-form, `<= 8.5s` shorts) and zero `i2v_14b` clamping overflows (`<= 5.06s`).
+     - Zero `"IMAX"` watermark triggers or negative phrases (`no fire`, `zero lava`, `zero ocean`, `zero sun`, etc.) inside positive keyframe/motion prompts.
+     - Every `tail_silence_sec` satisfies `>= segment_crossfade_sec + 0.50s`.
+     - Zero unnormalized raw 4-digit calendar years left in `normalize_tts_text()`.
+  2. **Mandatory Direct WAV Audio Listen-Check:** Use `read_file` directly on EVERY WAV listed under `mandatory_wav_listen_check` (all segments containing spacecraft/foreign proper nouns, rare dates, or heteronyms) to verify by ear that Kokoro-82M pronounced every name and year naturally before Stage A! Fix any mispronunciation in `scripts/tts_text_normalizer.py` + add a unit test, then re-listen to verify.
+  3. Review `HERO_WITHOUT_SUBJECT_REF` warnings and add commercial-safe `subject_refs` (NASA JPL Public Domain or custom Banana3 refs — never ESA `CC BY-SA` / `NC` directly) for recurring hero spacecraft before Stage A.
 - **Never spin up Vast.ai GPU instances** without explicit user approval and a clear cost estimate.
 - After any Vast.ai run (Stage A or Stage B), always verify `python scripts/vast_manager.py --status` reports `Total: 0 instances`.
 - Keep unit tests passing (`python -m unittest discover -s tests -v`) after any code change in `scripts/`.

@@ -17,3 +17,4 @@ Follow `ai-video-pipeline/AGENTS.md` on EVERY content discussion, evaluation, id
    - Chapters / Retention / Channel Audit -> `yt-chapters`, `yt-retention`, `yt-audit`
 3. **Never blur tool output with personal opinion:** explicitly label what came from the skill tool (`hookscore.py`, `title.py`, `swipe.py`, etc.) vs. editorial/pipeline notes.
 4. **Never invent data, view counts, or unverified facts**, and close creative/packaging runs with the skill gate: **Ship it, or change it?**
+5. **Mandatory Pre-Flight QA + WAV Listen-Check before ANY Vast.ai GPU run:** Always run `python scripts/preflight_qa.py --episode <ep.json>` (`0` blocking errors) AND inspect/listen to every flagged WAV via `read_file` to catch Kokoro pronunciation bugs, overly long static Ken Burns holds, or negation triggers in positive prompts before spending GPU credits.

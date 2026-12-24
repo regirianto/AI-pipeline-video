@@ -245,10 +245,11 @@ _RE_BETWEEN_YEARS = re.compile(
     re.IGNORECASE,
 )
 _RE_CONTEXT_YEAR = re.compile(
-    r"\b((?:in|from|to|since|by|until|circa|around|year|during|before|after|of)\s+)"
+    rf"\b((?:in|from|to|since|by|until|circa|around|year|during|before|after|of|"
+    rf"a|an|the|that|this|its|their|our|day|{_MONTHS_PATTERN})\s+)"
     r"(1\d{3}|20\d{2})\b"
-    r"(?!\s*(?:years?|months?|days?|hours?|meters?|metres?|kilometers?|miles?|feet|tons?|tonnes?|"
-    r"workers?|people|blocks?|stones?|dollars?|euros?|pounds?|percent|%|million|billion|thousand)\b)",
+    r"(?!\s*(?:years?|months?|days?|hours?|minutes?|seconds?|meters?|metres?|kilometers?|miles?|feet|tons?|tonnes?|"
+    r"workers?|people|blocks?|stones?|dollars?|euros?|pounds?|degrees?|percent|%|million|billion|thousand|sols?)\b)",
     re.IGNORECASE,
 )
 _RE_HYPHEN_COMPOUND = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(-[A-Za-z]+(?:-[A-Za-z]+)*)\b")
@@ -261,6 +262,18 @@ _RE_METAL_LEAD = re.compile(
     r"|\b(lead)(\s+(?:shielding|shields?|pipes?|piping|weights?|bullets?|shot|paint|foil|plates?|lining|casing|blocks?|bars?|ingots?|metal|oxide))\b",
     re.IGNORECASE,
 )
+
+# Proper-noun phonetic guides for Kokoro-82M / espeak-ng (display subtitles stay original spelling)
+_PROPER_NOUN_PHONETICS = [
+    (re.compile(r"\bHuygens's\b"), "Hoy-gunz's"),
+    (re.compile(r"\bHuygens'\b"), "Hoy-gunz'"),
+    (re.compile(r"\bHuygens\b"), "Hoy-gunz"),
+    (re.compile(r"\bPhilae's\b"), "Fee-lay's"),
+    (re.compile(r"\bPhilae\b"), "Fee-lay"),
+    (re.compile(r"\bAbydos\b"), "Ah-bye-dose"),
+    (re.compile(r"\bAgilkia\b"), "Ah-gil-kee-ah"),
+    (re.compile(r"\bNASA's\b"), "Nasa's"),
+]
 
 
 def strip_pause_markers(text: str) -> str:
@@ -306,5 +319,9 @@ def normalize_tts_text(text: str) -> str:
 
     # 9. Heteronym disambiguation: metal 'lead' (/lɛd/) vs verb 'lead' (/liːd/)
     out = _RE_METAL_LEAD.sub(_replace_metal_lead, out)
+
+    # 10. Proper-noun phonetic pronunciation guides for Kokoro-82M (subtitles remain unmodified)
+    for pattern, phonetic in _PROPER_NOUN_PHONETICS:
+        out = pattern.sub(phonetic, out)
 
     return out

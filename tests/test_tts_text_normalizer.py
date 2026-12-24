@@ -138,6 +138,20 @@ class TestTtsTextNormalizer(unittest.TestCase):
             "Led shielding protected the core, and this clue will lead us to the truth.",
         )
 
+    def test_space_proper_nouns_and_modifier_years(self) -> None:
+        self.assertEqual(
+            normalize_tts_text("A 1982 Soviet lander dropped on Venus, and by June 2018 NASA's rover stopped."),
+            "A nineteen eighty-two Soviet lander dropped on Venus, and by June twenty eighteen Nasa's rover stopped.",
+        )
+        self.assertEqual(
+            normalize_tts_text("On Christmas Day 2004, Huygens left for Titan; later Philae landed in Abydos."),
+            "On Christmas Day two thousand four, Hoy-gunz left for Titan; later Fee-lay landed in Ah-bye-dose.",
+        )
+        self.assertEqual(
+            normalize_tts_text("Philae's battery died before October 2026."),
+            "Fee-lay's battery died before October twenty twenty-six.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

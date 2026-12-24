@@ -1,0 +1,128 @@
+{
+  "episode_id": "short07c_philae_comet",
+  "title": "The 2014 Lander Still Riding a Comet",
+  "channel": "Uncharted Time",
+  "format": "short",
+  "language": "en",
+  "engine": "wan22",
+  "quality_tier": "pro",
+  "altered_synthetic_disclosure": true,
+  "resolution": [720, 1280],
+  "output_resolution": "1080p",
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 1.0,
+  "audio_pad_sec": 0.22,
+  "crossfade_sec": 0.25,
+  "segment_crossfade_sec": 0.4,
+  "color_grade": "calm_space",
+  "film_grain": 2,
+  "voice_polish": "documentary",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_deep_space.wav",
+  "ambient_volume": 0.10,
+  "bgm_path": "assets/bgm_tension.mp3",
+  "bgm_volume": 0.12,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": true,
+  "subtitle_max_words": 3,
+  "subtitle_margin_v": 92,
+  "chapter_banner_persistent": true,
+  "chapter_banner_style": "uncharted_time",
+  "end_black_sec": 0.3,
+  "end_audio_fade_sec": 1.2,
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "PHILAE · COMET 67P · 2014",
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "You are looking at a 2014 lander lost inside a freezing comet cliff for 7 months before breaking silence. Why?",
+      "visuals": [
+        {
+          "id": "s07c_01_bright_open",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_45_philae_final_osiris_view_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_45_philae_final_osiris_view.flac",
+          "sfx_volume": 0.30,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "seg_02_bounce_fissure",
+      "chapter_title": "PHILAE · COMET 67P · 2014",
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "When Philae touched down on Comet 67P, its anchoring harpoons failed to fire. In almost zero gravity, it bounced half a mile high, tumbled for two hours, and wedged sideways inside a pitch-black fissure.",
+      "visuals": [
+        {
+          "id": "s07c_02_bounce",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_37_philae_touchdown_bounce.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_37_philae_touchdown_bounce.flac",
+          "sfx_volume": 0.36,
+          "weight": 0.46
+        },
+        {
+          "id": "s07c_03_tumbling",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_38_philae_tumbling_past_cliffs.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_38_philae_tumbling_past_cliffs.flac",
+          "sfx_volume": 0.34,
+          "weight": 0.54
+        }
+      ]
+    },
+    {
+      "id": "seg_03_57_hours_wakeup",
+      "chapter_title": "PHILAE · COMET 67P · 2015",
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "Starved of sunlight, Philae ran science for 57 hours before going dark. Everyone thought it was gone forever. Then as the comet neared the Sun in June 2015, a shaft of light warmed its batteries, and for 85 seconds the lost lander spoke again.",
+      "visuals": [
+        {
+          "id": "s07c_04_wedged",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_40_philae_wedged_abydos.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_40_philae_wedged_abydos.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.45
+        },
+        {
+          "id": "s07c_05_wakeup",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_43_sunlight_shaft_wakes_philae.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_43_sunlight_shaft_wakes_philae.flac",
+          "sfx_volume": 0.35,
+          "weight": 0.55
+        }
+      ]
+    },
+    {
+      "id": "seg_04_outro_cta",
+      "chapter_title": "PHILAE · COMET 67P · 2016",
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "Rosetta finally spotted Philae in 2016 from 1.7 miles away. Today it still rides that comet through the dark, one of four silent spacecraft we left on alien worlds.",
+      "visuals": [
+        {
+          "id": "s07c_06_rosetta",
+          "mode": "stock",
+          "video_ref": "outputs/doc04_probes_on_alien_worlds/shot_44_rosetta_osiris_flyby.mp4",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_44_rosetta_osiris_flyby.flac",
+          "sfx_volume": 0.32,
+          "weight": 0.50
+        },
+        {
+          "id": "s07c_07_comet_gliding",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "image_ref": "outputs/doc04_probes_on_alien_worlds/keyframes/shot_46_comet_gliding_solar_system_keyframe.png",
+          "sfx_ref": "outputs/doc04_probes_on_alien_worlds/sfx/shot_46_comet_gliding_solar_system.flac",
+          "sfx_volume": 0.25,
+          "weight": 0.50
+        }
+      ]
+    }
+  ]
+}

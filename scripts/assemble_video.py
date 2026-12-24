@@ -136,11 +136,21 @@ def render_kenburns(
     Supported motions: zoom_in, zoom_out, pan_left, pan_right, drift_up, drift_down, pan_right_zoom_in.
     """
     n_frames = max(12, int(round(max(0.5, duration_sec) * fps)))
-    ss_mult = 2.5 if max(width, height) >= 1600 else 3.0
+    max_dim = max(width, height)
+    if max_dim >= 1920:
+        # 1.5x supersample capped cleanly so 1080p/1440p Ken Burns stays smooth & fast on CPU
+        ss_mult = min(1.5, 2880.0 / float(max_dim))
+        mid_mult = 1.0
+    elif max_dim >= 1600:
+        ss_mult = 1.75
+        mid_mult = 1.0
+    else:
+        ss_mult = 2.5
+        mid_mult = 1.25
     up_w = int(round(width * ss_mult / 2.0)) * 2
     up_h = int(round(height * ss_mult / 2.0)) * 2
-    mid_w = int(round(width * 1.5 / 2.0)) * 2
-    mid_h = int(round(height * 1.5 / 2.0)) * 2
+    mid_w = int(round(width * mid_mult / 2.0)) * 2
+    mid_h = int(round(height * mid_mult / 2.0)) * 2
 
     p_expr = f"(0.5*(1-cos(PI*on/{n_frames})))"
 
@@ -184,7 +194,7 @@ def render_kenburns(
         ffmpeg, "-y", "-i", str(image_path),
         "-vf", vf,
         "-frames:v", str(n_frames),
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15",
         "-an",
         str(out_mp4),
     ])
@@ -229,7 +239,7 @@ def prepare_video_only_visual(
             "-i", str(src),
             "-t", f"{target_dur:.3f}",
             "-vf", vf_scale,
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15",
             "-an",
             str(out_mp4),
         ])
@@ -240,10 +250,16 @@ def prepare_video_only_visual(
     if not clip.exists():
         raise FileNotFoundError(f"Missing clip for visual '{sid}': {clip}")
 
+    clip_vf = vf_scale
+    if max(int(width), int(height)) > 1280:
+        clip_vf = (
+            f"scale={width}:{height}:flags=lanczos:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},unsharp=5:5:0.35:5:5:0.0,fps={fps},format=yuv420p"
+        )
     run_ffmpeg([
         ffmpeg, "-y", "-i", str(clip),
-        "-vf", vf_scale,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-vf", clip_vf,
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15",
         "-an",
         str(out_mp4),
     ])
@@ -424,6 +440,59 @@ def sanitize_overlay_title(title: str) -> str:
     return clean
 
 
+def parse_output_resolution(spec: Any, base_w: int, base_h: int) -> Tuple[int, int]:
+    """
+    Resolve output mastering resolution from episode JSON or CLI string:
+      - None / "" -> (base_w, base_h)
+      - [W, H] -> (int(W), int(H))
+      - "1080p" / "1440p" / "720p" -> orientation-aware standard YouTube resolution
+      - "1920x1080" -> (1920, 1080)
+    """
+    bw, bh = int(base_w), int(base_h)
+    if not spec:
+        return bw, bh
+    is_portrait = bh > bw
+    if isinstance(spec, (list, tuple)) and len(spec) == 2:
+        return max(320, int(spec[0])), max(320, int(spec[1]))
+    s = str(spec).strip().lower()
+    presets = {
+        "720p": (720, 1280) if is_portrait else (1280, 720),
+        "1080p": (1080, 1920) if is_portrait else (1920, 1080),
+        "1440p": (1440, 2560) if is_portrait else (2560, 1440),
+        "2k": (1440, 2560) if is_portrait else (2560, 1440),
+    }
+    if s in presets:
+        return presets[s]
+    m = re.match(r"^(\d{3,4})\s*[xX]\s*(\d{3,4})$", s)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    return bw, bh
+
+
+def build_voice_polish_filter(preset: Any) -> str:
+    """
+    Return FFmpeg audio filter chain for broadcast documentary voiceover polish ($0 local):
+      - highpass=75Hz: removes low-end rumble
+      - +1.5dB @ 160Hz: subtle narrator chest warmth
+      - +1.5dB @ 3.2kHz: consonant clarity for 55+ viewers & TV speakers
+      - gentle 2.5:1 compressor + safety limiter: smooth, non-fatiguing 9-minute loudness
+    """
+    if not preset:
+        return ""
+    key = "documentary" if preset is True else str(preset).strip().lower()
+    if key in ("none", "off", "false", "0"):
+        return ""
+    if key in ("documentary", "broadcast", "warm", "true", "1"):
+        return (
+            "highpass=f=75,"
+            "equalizer=f=160:width_type=o:width=1.2:g=1.5,"
+            "equalizer=f=3200:width_type=o:width=1.0:g=1.5,"
+            "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=120:makeup=1.5,"
+            "alimiter=limit=0.95"
+        )
+    return ""
+
+
 def maybe_overlay_chapter_title(
     ffmpeg: str,
     in_mp4: Path,
@@ -433,11 +502,13 @@ def maybe_overlay_chapter_title(
     is_portrait: bool = False,
     persistent: bool = False,
     banner_style: str = "default",
+    res_scale: float = 1.0,
 ) -> Path:
     """Optionally draw a documentary chapter title banner (timed or persistent across clip)."""
     title = sanitize_overlay_title(title)
     if not title:
         return in_mp4
+
     font_opt = ""
     for font_cand in (
         Path("C:/Windows/Fonts/segoeuib.ttf"),
@@ -454,28 +525,33 @@ def maybe_overlay_chapter_title(
     if not lines:
         return in_mp4
 
+
+    sc = max(0.75, float(res_scale))
     if is_portrait:
         enable_opt = "" if persistent else ":enable='between(t,0.15,3.8)'"
         if banner_style == "uncharted_time":
-            # Refined gold/off-white (#E8DFC8), wide tracking, top safe zone (~11% of 1920 = y=210)
-            box_h = 56 if len(lines) == 1 else (36 * len(lines) + 22)
-            fsize = 24 if len(lines) == 1 else 22
-            y_box = 205
-            parts = [f"drawbox=x=64:y={y_box}:w=iw-128:h={box_h}:color=black@0.46:t=fill{enable_opt}"]
+            # Refined gold/off-white (#E8DFC8), wide tracking, top safe zone (~11% height)
+            box_h = int(round((56 if len(lines) == 1 else (36 * len(lines) + 22)) * sc))
+            fsize = int(round((24 if len(lines) == 1 else 22) * sc))
+            y_box = int(round(205 * sc))
+            x_pad = int(round(64 * sc))
+            parts = [f"drawbox=x={x_pad}:y={y_box}:w=iw-{x_pad * 2}:h={box_h}:color=black@0.46:t=fill{enable_opt}"]
             for li, ln in enumerate(lines):
                 tracked = " ".join(list(ln.upper())) if len(ln) <= 28 else ln.upper()
-                y_pos = y_box + 16 + li * 34
+                y_pos = y_box + int(round((16 + li * 34) * sc))
                 parts.append(
                     f"drawtext=text='{escape_drawtext(tracked)}'{font_opt}:fontcolor=#E8DFC8:fontsize={fsize}:"
                     f"shadowcolor=black@0.75:shadowx=2:shadowy=2:"
                     f"x=(w-text_w)/2:y={y_pos}{enable_opt}"
                 )
         else:
-            box_h = 68 if len(lines) == 1 else (40 * len(lines) + 28)
-            fsize = 30 if len(lines) == 1 else 28
-            parts = [f"drawbox=x=32:y=110:w=iw-64:h={box_h}:color=black@0.54:t=fill{enable_opt}"]
+            box_h = int(round((68 if len(lines) == 1 else (40 * len(lines) + 28)) * sc))
+            fsize = int(round((30 if len(lines) == 1 else 28) * sc))
+            x_pad = int(round(32 * sc))
+            y_box = int(round(110 * sc))
+            parts = [f"drawbox=x={x_pad}:y={y_box}:w=iw-{x_pad * 2}:h={box_h}:color=black@0.54:t=fill{enable_opt}"]
             for li, ln in enumerate(lines):
-                y_pos = 128 + li * 40
+                y_pos = int(round((128 + li * 40) * sc))
                 parts.append(
                     f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize={fsize}:"
                     f"x=(w-text_w)/2:y={y_pos}{enable_opt}"
@@ -483,13 +559,16 @@ def maybe_overlay_chapter_title(
         vf = ",".join(parts)
     else:
         enable_opt = "" if persistent else ":enable='between(t,0.3,3.5)'"
-        box_h = 64 if len(lines) == 1 else (36 * len(lines) + 24)
-        parts = [f"drawbox=x=40:y=ih-{box_h + 46}:w=iw-80:h={box_h}:color=black@0.48:t=fill{enable_opt}"]
+        box_h = int(round((64 if len(lines) == 1 else (36 * len(lines) + 24)) * sc))
+        x_pad = int(round(40 * sc))
+        fsize = int(round(28 * sc))
+        y_off = int(round(46 * sc))
+        parts = [f"drawbox=x={x_pad}:y=ih-{box_h + y_off}:w=iw-{x_pad * 2}:h={box_h}:color=black@0.48:t=fill{enable_opt}"]
         for li, ln in enumerate(lines):
-            y_pos = (box_h + 28) - li * 36
+            y_pos = int(round((box_h + 28 * sc) - li * 36 * sc))
             parts.append(
-                f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize=28:"
-                f"x=64:y=ih-{y_pos}{enable_opt}"
+                f"drawtext=text='{escape_drawtext(ln)}'{font_opt}:fontcolor=white:fontsize={fsize}:"
+                f"x={int(round(64 * sc))}:y=ih-{y_pos}{enable_opt}"
             )
         vf = ",".join(parts)
     try:
@@ -497,13 +576,178 @@ def maybe_overlay_chapter_title(
             ffmpeg, "-y", "-i", str(in_mp4),
             "-vf", vf,
             "-r", str(fps),
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15", "-pix_fmt", "yuv420p",
             "-an",
             str(out_mp4),
         ])
         return out_mp4
     except RuntimeError:
         # Fallback cleanly if ffmpeg build lacks libfreetype/drawtext
+        return in_mp4
+
+
+def render_callout_card_png(
+    callout: Any,
+    out_png: Path,
+    video_w: int,
+    video_h: int,
+) -> Optional[Path]:
+    """Render a sleek Calm-Space documentary telemetry/stat card to transparent RGBA PNG."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    if not callout:
+        return None
+    if isinstance(callout, str):
+        parts = [p.strip() for p in callout.split("|") if p.strip()]
+        cfg: Dict[str, Any] = {
+            "kicker": parts[0] if len(parts) >= 2 else "",
+            "value": parts[1] if len(parts) >= 2 else parts[0],
+            "subtitle": parts[2] if len(parts) >= 3 else "",
+        }
+    elif isinstance(callout, dict):
+        cfg = callout
+    else:
+        return None
+
+    kicker = sanitize_overlay_title(str(cfg.get("kicker") or "")).upper()
+    value = sanitize_overlay_title(str(cfg.get("value") or ""))
+    subtitle = sanitize_overlay_title(str(cfg.get("subtitle") or ""))
+    if not (kicker or value or subtitle):
+        return None
+
+    is_portrait = int(video_h) > int(video_w)
+    scale = (int(video_w) / 720.0) * 0.85 if is_portrait else (int(video_w) / 1280.0)
+
+    def _load_font(size: int, bold: bool = True):
+        cands = (
+            ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+            if bold
+            else ("C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+        )
+        for fp in cands:
+            if Path(fp).exists():
+                return ImageFont.truetype(fp, size)
+        return ImageFont.load_default()
+
+    f_kicker = _load_font(int(20 * scale), bold=True)
+    f_value = _load_font(int(36 * scale), bold=True)
+    f_sub = _load_font(int(22 * scale), bold=False)
+
+    dummy = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dummy)
+    lines_spec = []
+    if kicker:
+        lines_spec.append(("kicker", kicker, f_kicker, (232, 223, 200, 235)))  # Warm champagne gold
+    if value:
+        lines_spec.append(("value", value, f_value, (255, 255, 255, 255)))
+    if subtitle:
+        lines_spec.append(("subtitle", subtitle, f_sub, (205, 214, 226, 235)))
+
+    max_tw = 0
+    total_th = 0
+    measured = []
+    for kind, txt, fnt, col in lines_spec:
+        bbox = dd.textbbox((0, 0), txt, font=fnt)
+        tw = bbox[2] - bbox[0]
+        th = bbox[3] - bbox[1]
+        max_tw = max(max_tw, tw)
+        measured.append((kind, txt, fnt, col, tw, th))
+        total_th += th + int(10 * scale)
+
+    pad_x = int(28 * scale)
+    pad_y = int(20 * scale)
+    accent_w = int(6 * scale)
+    card_w = min(int(video_w * 0.84), max_tw + pad_x * 2 + accent_w + 10)
+    card_h = total_th + pad_y * 2 - int(6 * scale)
+
+    img = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    # Translucent dark obsidian documentary panel with crisp hairline border + warm gold accent bar
+    draw.rounded_rectangle(
+        [0, 0, card_w - 1, card_h - 1],
+        radius=int(10 * scale),
+        fill=(10, 14, 20, 204),
+        outline=(232, 223, 200, 90),
+        width=2,
+    )
+    draw.rectangle(
+        [0, int(8 * scale), accent_w, card_h - int(8 * scale)],
+        fill=(232, 223, 200, 245),
+    )
+
+    cy = pad_y
+    tx = accent_w + pad_x
+    for _, txt, fnt, col, _, th in measured:
+        draw.text((tx, cy), txt, font=fnt, fill=col)
+        cy += th + int(10 * scale)
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png)
+    return out_png
+
+
+def maybe_overlay_callout_card(
+    ffmpeg: str,
+    in_mp4: Path,
+    out_mp4: Path,
+    callout: Any,
+    width: int,
+    height: int,
+    fps: int,
+    tmp_dir: Path,
+) -> Path:
+    """Composite a documentary stat/telemetry callout card with smooth fade-in/out."""
+    if not callout:
+        return in_mp4
+    card_png = tmp_dir / f"{out_mp4.stem}_callout.png"
+    rendered = render_callout_card_png(callout, card_png, width, height)
+    if not rendered:
+        return in_mp4
+
+    cfg = callout if isinstance(callout, dict) else {}
+    clip_dur = probe_duration(in_mp4, fallback=5.0)
+    start_sec = float(cfg.get("start_sec", 0.35))
+    dur_sec = float(cfg.get("duration_sec", min(4.2, max(1.8, clip_dur - start_sec - 0.35))))
+    end_sec = min(clip_dur - 0.1, start_sec + dur_sec)
+    if end_sec <= start_sec + 0.5:
+        start_sec = 0.15
+        end_sec = max(start_sec + 0.8, clip_dur - 0.1)
+    fade_d = min(0.35, (end_sec - start_sec) * 0.25)
+
+    is_portrait = int(height) > int(width)
+    pos = str(cfg.get("position") or ("top_center" if is_portrait else "bottom_left")).lower()
+    if pos == "top_left":
+        ox, oy = "56", "56"
+    elif pos == "top_right":
+        ox, oy = "W-w-56", "56"
+    elif pos == "top_center":
+        ox, oy = "(W-w)/2", "290" if is_portrait else "56"
+    elif pos == "bottom_right":
+        ox, oy = "W-w-56", "H-h-140" if not is_portrait else "H-h-520"
+    else:  # bottom_left (clears bottom chapter title bar!)
+        ox, oy = "56", "H-h-140" if not is_portrait else "H-h-520"
+
+    fc = (
+        f"[1:v]format=rgba,"
+        f"fade=t=in:st={start_sec:.3f}:d={fade_d:.3f}:alpha=1,"
+        f"fade=t=out:st={max(start_sec, end_sec - fade_d):.3f}:d={fade_d:.3f}:alpha=1[card];"
+        f"[0:v][card]overlay=x={ox}:y={oy}:shortest=1:enable='between(t,{start_sec:.3f},{end_sec:.3f})'[vout]"
+    )
+    cmd = [
+        ffmpeg, "-y",
+        "-i", str(in_mp4),
+        "-loop", "1", "-t", f"{clip_dur:.3f}", "-i", str(rendered),
+        "-filter_complex", fc,
+        "-map", "[vout]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+        "-r", str(fps), "-pix_fmt", "yuv420p", "-an",
+        str(out_mp4),
+    ]
+    try:
+        run_ffmpeg(cmd)
+        return out_mp4
+    except Exception as exc:
+        print(f"  [warn] callout card overlay failed ({exc}); keeping clean clip.")
         return in_mp4
 
 
@@ -568,6 +812,7 @@ def sync_video_with_audio(
     sfx_events: Optional[List[Dict[str, Any]]] = None,
     sfx_ducking: bool = True,
     sfx_lowpass_hz: Optional[int] = None,
+    voice_polish: Any = "none",
 ) -> float:
     """
     Mux continuous narration audio + timed per-visual SFX/foley onto a video clip/segment.
@@ -615,9 +860,12 @@ def sync_video_with_audio(
     else:
         cmd.extend(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"])
 
+    vo_polish_chain = build_voice_polish_filter(voice_polish) if has_vo else ""
+    vo_prefix = f"aformat=sample_rates=48000:channel_layouts=stereo,{vo_polish_chain}," if vo_polish_chain else "aformat=sample_rates=48000:channel_layouts=stereo,"
+
     filter_parts: List[str] = []
     if not sfx_list:
-        filter_parts.append("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[aout]")
+        filter_parts.append(f"[1:a]{vo_prefix}apad[aout]")
     else:
         sfx_labels: List[str] = []
         for idx, ev in enumerate(sfx_list):
@@ -645,12 +893,12 @@ def sync_video_with_audio(
 
         if has_vo:
             if sfx_ducking:
-                filter_parts.append("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,asplit=2[vo_main][vo_sfx_sc]")
+                filter_parts.append(f"[1:a]{vo_prefix}apad,asplit=2[vo_main][vo_sfx_sc]")
                 filter_parts.append(
                     "[sfx_bus][vo_sfx_sc]sidechaincompress=threshold=0.03:ratio=2.2:attack=80:release=350:makeup=1[sfx_out]"
                 )
             else:
-                filter_parts.append("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[vo_main]")
+                filter_parts.append(f"[1:a]{vo_prefix}apad[vo_main]")
                 filter_parts.append("[sfx_bus]acopy[sfx_out]")
             filter_parts.append("[vo_main][sfx_out]amix=inputs=2:duration=first:dropout_transition=1:normalize=0[aout]")
         else:
@@ -990,18 +1238,20 @@ def apply_mastering_and_beds(
     end_black_sec: float = 0.0,
     end_audio_fade_sec: float = 1.1,
     color_grade: str = "none",
+    film_grain: int = 0,
 ) -> str:
     """
     Mix ambient bed & BGM (with optional sidechaincompress ducking under narrator),
-    apply YouTube -14 LUFS loudness normalization, and optionally burn in captions.
+    apply YouTube -14 LUFS loudness normalization, optional film grain, and optionally burn in captions.
     """
     has_ambient = ambient_path is not None and ambient_path.exists()
     has_bgm = bgm_path is not None and bgm_path.exists()
     has_burn = burn_srt_path is not None and burn_srt_path.exists() and burn_srt_path.stat().st_size > 0
     grade_key = str(color_grade or "none").strip().lower()
     grade_filter = COLOR_GRADE_PRESETS.get(grade_key, "")
+    grain_strength = max(0, min(12, int(film_grain or 0)))
 
-    if not has_ambient and not has_bgm and not loudnorm and not has_burn and not grade_filter:
+    if not has_ambient and not has_bgm and not loudnorm and not has_burn and not grade_filter and grain_strength <= 0:
         shutil.copy2(merged_mp4, out_path)
         return "none"
 
@@ -1091,6 +1341,9 @@ def apply_mastering_and_beds(
     if grade_filter:
         v_chain_parts.append(grade_filter)
         tags.append(f"grade={grade_key}")
+    if grain_strength > 0 and "noise=" not in grade_filter:
+        v_chain_parts.append(f"noise=alls={grain_strength}:allf=t+u")
+        tags.append(f"grain={grain_strength}")
     if has_burn and burn_srt_path is not None:
         esc_srt = escape_subtitles_path(burn_srt_path)
         if is_portrait:
@@ -1143,6 +1396,9 @@ def main() -> int:
     parser.add_argument("--no-loudnorm", action="store_true", help="Disable YouTube -14 LUFS loudness normalization")
     parser.add_argument("--burn-subtitles", action="store_true", help="Burn .srt subtitles into video (ideal for YouTube Shorts)")
     parser.add_argument("--color-grade", default="", help="Optional unified film color grade preset (calm_space, venus_amber, abyss_teal, archival_film, warm_desert)")
+    parser.add_argument("--output-resolution", default="", help="Optional mastering output resolution override (e.g. 1080p, 1440p, 1920x1080, 2560x1440) for VP9/TV sharpness")
+    parser.add_argument("--film-grain", type=int, default=None, help="Optional subtle film grain strength (0-12, recommended 3 for dark space skies)")
+    parser.add_argument("--voice-polish", default="", help="Optional narrator broadcast EQ/compressor preset (documentary | none)")
     parser.add_argument("--subtitle-align", default="", choices=["", "proportional", "whisper", "auto"], help="Subtitle timestamp alignment mode")
     args = parser.parse_args()
 
@@ -1157,8 +1413,11 @@ def main() -> int:
     out_path = Path(args.out) if args.out else (clips_dir / "final" / f"{ep_id}_final.mp4")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    width, height = episode.get("resolution", [1280, 720])
+    base_w, base_h = episode.get("resolution", [1280, 720])
+    out_res_spec = args.output_resolution or episode.get("output_resolution") or ""
+    width, height = parse_output_resolution(out_res_spec, int(base_w), int(base_h))
     is_portrait = int(height) > int(width)
+    res_scale = (int(height) / 1280.0) if is_portrait else (int(height) / 720.0)
     fps = int(episode.get("fps", 24))
     pad_sec = float(episode.get("audio_pad_sec", 0.35))
     crossfade_sec = args.crossfade if args.crossfade is not None else float(episode.get("crossfade_sec", 0.0))
@@ -1174,6 +1433,9 @@ def main() -> int:
     end_black_sec = float(episode.get("end_black_sec", 0.0))
     end_audio_fade_sec = float(episode.get("end_audio_fade_sec", 1.1))
     color_grade = (args.color_grade or episode.get("color_grade") or "none").strip().lower()
+    raw_grain = args.film_grain if args.film_grain is not None else episode.get("film_grain", 0)
+    film_grain = 3 if raw_grain is True else int(raw_grain or 0)
+    voice_polish = args.voice_polish if args.voice_polish else episode.get("voice_polish", "none")
     subtitle_align = (args.subtitle_align or episode.get("subtitle_align") or "proportional").strip().lower()
     ep_language = str(episode.get("language", "en") or "en")
 
@@ -1222,8 +1484,10 @@ def main() -> int:
 
         # ---- FORMAT A: DOCUMENTARY SEGMENTS (continuous narration + timed SFX across multi-clip B-roll) ----
         if episode.get("segments"):
+            total_segs = len(episode["segments"])
             for s_idx, seg in enumerate(episode["segments"]):
                 seg_id = seg["id"]
+                print(f"[assemble] Segment {s_idx + 1}/{total_segs}: {seg_id} ({len(seg.get('visuals', []))} visuals @ {width}x{height})...", flush=True)
                 seg_am = am_segs.get(seg_id, {})
                 seg_text = (seg.get("narration") or seg.get("dialogue") or "").strip()
 
@@ -1249,6 +1513,11 @@ def main() -> int:
                     prepare_video_only_visual(
                         ffmpeg, vis, clips_dir, v_out, t_dur, width, height, fps, rm_shots
                     )
+                    if vis.get("callout"):
+                        v_out = maybe_overlay_callout_card(
+                            ffmpeg, v_out, tmp_dir / f"seg{s_idx:02d}_v{v_idx:02d}_{vid}_card.mp4",
+                            vis.get("callout"), width, height, fps, tmp_dir,
+                        )
                     vis_clips.append(v_out)
                     unit_count += 1
 
@@ -1266,6 +1535,7 @@ def main() -> int:
                     ffmpeg, seg_vid_raw, tmp_dir / f"seg{s_idx:02d}_titled.mp4",
                     seg.get("chapter_title", ""), fps, is_portrait=is_portrait,
                     persistent=banner_persistent, banner_style=banner_style,
+                    res_scale=res_scale,
                 )
 
                 seg_speech_dur = probe_duration(seg_audio, fallback=0.0) if (seg_audio and seg_audio.exists()) else 0.0
@@ -1276,7 +1546,7 @@ def main() -> int:
                 seg_dur = sync_video_with_audio(
                     ffmpeg, seg_vid_titled, seg_audio, seg_final, fps,
                     pad_sec=seg_pad, sfx_events=seg_sfx_events, sfx_ducking=ducking,
-                    sfx_lowpass_hz=seg_lp,
+                    sfx_lowpass_hz=seg_lp, voice_polish=voice_polish,
                 )
                 seg_audio_flags.append({
                     "ambient_mute": bool(seg.get("ambient_mute", False)),
@@ -1343,6 +1613,7 @@ def main() -> int:
                     dur = sync_video_with_audio(
                         ffmpeg, vid_only, shot_audio, norm, fps,
                         pad_sec=pad_sec, sfx_events=shot_sfx_events, sfx_ducking=ducking,
+                        voice_polish=voice_polish,
                     )
 
                 unit_durations.append(dur)
@@ -1394,7 +1665,10 @@ def main() -> int:
             end_black_sec=end_black_sec,
             end_audio_fade_sec=end_audio_fade_sec,
             color_grade=color_grade,
+            film_grain=film_grain,
         )
+        if build_voice_polish_filter(voice_polish):
+            master_summary = f"voice_polish={voice_polish}, {master_summary}"
         if eff_seg_xfade > 0.01:
             master_summary = f"seg_xfade={eff_seg_xfade:.2f}s, {master_summary}"
 

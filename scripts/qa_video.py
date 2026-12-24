@@ -76,6 +76,37 @@ def probe_video_info(video_path: Path) -> Dict[str, Any]:
     return info
 
 
+def measure_image_luma(img_path: Path, is_portrait: bool = False) -> Dict[str, Any]:
+    """Measure BT.709 luminance on opening frame to catch dark-void 0:00 swipe-away leaks."""
+    if not img_path.exists():
+        return {"exists": False}
+    im = Image.open(img_path).convert("RGB")
+    im.thumbnail((320, 320))
+    raw = im.tobytes()
+    if not raw:
+        return {"exists": True, "mean_luma": 0.0, "passed": False}
+    lumas = [
+        0.2126 * raw[i] + 0.7152 * raw[i + 1] + 0.0722 * raw[i + 2]
+        for i in range(0, len(raw), 3)
+    ]
+    n = len(lumas)
+    mean_luma = sum(lumas) / n
+    dark_pct = (sum(1 for y in lumas if y < 25.0) / n) * 100.0
+    bright_mid_pct = (sum(1 for y in lumas if y >= 60.0) / n) * 100.0
+    min_luma = 65.0 if is_portrait else 50.0
+    max_dark = 55.0 if is_portrait else 65.0
+    passed = (mean_luma >= min_luma) and (dark_pct <= max_dark)
+    return {
+        "exists": True,
+        "image": str(img_path.name),
+        "mean_luma": round(mean_luma, 1),
+        "dark_pct": round(dark_pct, 1),
+        "bright_mid_pct": round(bright_mid_pct, 1),
+        "thresholds": {"min_mean_luma": min_luma, "max_dark_pct": max_dark},
+        "passed": passed,
+    }
+
+
 def measure_loudness(video_path: Path) -> Dict[str, Any]:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg or not video_path.exists():
@@ -325,6 +356,11 @@ def main() -> int:
         sheet_out = build_contact_sheet(sheet_items, clips_dir / sheet_name)
         if sheet_out:
             report["contact_sheet"] = str(sheet_out)
+
+        if sheet_items:
+            w_res, h_res = episode.get("resolution", [1920, 1080])
+            is_port = int(h_res) > int(w_res)
+            report["opening_frame_luma"] = measure_image_luma(sheet_items[0][2], is_portrait=is_port)
 
         if args.thumbnails and sheet_items:
             thumbs = export_thumbnails(
