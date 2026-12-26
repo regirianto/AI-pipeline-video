@@ -273,6 +273,10 @@ _PROPER_NOUN_PHONETICS = [
     (re.compile(r"\bAbydos\b"), "Ah-bye-dose"),
     (re.compile(r"\bAgilkia\b"), "Ah-gil-kee-ah"),
     (re.compile(r"\bNASA's\b"), "Nasa's"),
+    (re.compile(r"\bDAVINCI\b"), "da Vin-chee"),
+    (re.compile(r"\bHalley's\b"), "Hal-eez"),
+    (re.compile(r"\bHalley\b"), "Hal-ee"),
+    (re.compile(r"\bVega\b"), "Vay-guh"),
 ]
 
 

@@ -152,7 +152,9 @@ def render_kenburns(
     mid_w = int(round(width * mid_mult / 2.0)) * 2
     mid_h = int(round(height * mid_mult / 2.0)) * 2
 
-    p_expr = f"(0.5*(1-cos(PI*on/{n_frames})))"
+    # Continuous-momentum documentary curve: non-zero velocity at frame 0 (eliminates frozen-PNG stall after cuts)
+    t_norm = f"(on/{n_frames})"
+    p_expr = f"(0.35*{t_norm}+0.65*sin(1.5707963*{t_norm}))"
 
     if motion == "zoom_out":
         z_expr = f"1.14-0.14*{p_expr}"
@@ -177,6 +179,22 @@ def render_kenburns(
     elif motion == "pan_right_zoom_in":
         z_expr = f"1.04+0.12*{p_expr}"
         x_expr = f"(iw-iw/zoom)*{p_expr}"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif motion == "pan_left_zoom_in":
+        z_expr = f"1.04+0.12*{p_expr}"
+        x_expr = f"(iw-iw/zoom)*(1-{p_expr})"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif motion == "pan_right_zoom_out":
+        z_expr = f"1.16-0.12*{p_expr}"
+        x_expr = f"(iw-iw/zoom)*{p_expr}"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif motion == "drift_up_zoom_in":
+        z_expr = f"1.04+0.12*{p_expr}"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(1-{p_expr})"
+    elif motion == "push_fast":
+        z_expr = f"1.0+0.20*{p_expr}"
+        x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
     else:  # zoom_in (default)
         z_expr = f"1.0+0.14*{p_expr}"
@@ -224,6 +242,19 @@ def prepare_video_only_visual(
         render_kenburns(
             ffmpeg, img_path, out_mp4, target_dur, width, height, fps,
             motion=item.get("motion", "zoom_in"),
+        )
+        return out_mp4
+
+    if mode == "graphic":
+        scripts_dir = Path(__file__).resolve().parent
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import render_infographics
+
+        bg_img = resolve_optional_path(item.get("image_ref", ""), [clips_dir]) if item.get("image_ref") else None
+        graphic_cfg = item.get("graphic") or {}
+        render_infographics.render_graphic_clip(
+            ffmpeg, graphic_cfg, out_mp4, target_dur, width, height, fps=fps, bg_image_path=bg_img,
         )
         return out_mp4
 
@@ -748,6 +779,252 @@ def maybe_overlay_callout_card(
         return out_mp4
     except Exception as exc:
         print(f"  [warn] callout card overlay failed ({exc}); keeping clean clip.")
+        return in_mp4
+
+
+def render_ai_disclosure_badge_png(
+    label_text: str,
+    out_png: Path,
+    video_w: int,
+    video_h: int,
+) -> Optional[Path]:
+    """Render a subtle YPP-compliant 'AI RECONSTRUCTION' corner transparency badge to RGBA PNG."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    clean = sanitize_overlay_title(str(label_text or "")).upper().strip()
+    if not clean:
+        return None
+
+    is_portrait = int(video_h) > int(video_w)
+    scale = (int(video_w) / 1080.0) if is_portrait else (int(video_w) / 1280.0)
+    scale = max(0.75, scale)
+
+    font = None
+    font_px = max(13, int(round((17 if is_portrait else 15) * scale)))
+    for fp in (
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if Path(fp).exists():
+            font = ImageFont.truetype(fp, font_px)
+            break
+    if font is None:
+        font = ImageFont.load_default()
+
+    tracked = " ".join(clean.split())
+    dummy = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dummy)
+    bbox = dd.textbbox((0, 0), tracked, font=font)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+
+    pad_x = max(10, int(round(14 * scale)))
+    pad_y = max(6, int(round(7 * scale)))
+    dot_d = max(5, int(round(6 * scale)))
+    dot_gap = max(6, int(round(8 * scale)))
+
+    badge_w = pad_x * 2 + dot_d + dot_gap + tw
+    badge_h = pad_y * 2 + th
+
+    img = Image.new("RGBA", (badge_w, badge_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle(
+        [0, 0, badge_w - 1, badge_h - 1],
+        radius=max(4, int(round(6 * scale))),
+        fill=(10, 14, 20, 156),
+        outline=(232, 223, 200, 76),
+        width=1,
+    )
+    dot_y = (badge_h - dot_d) // 2
+    draw.ellipse(
+        [pad_x, dot_y, pad_x + dot_d, dot_y + dot_d],
+        fill=(232, 223, 200, 215),
+    )
+    tx = pad_x + dot_d + dot_gap
+    ty = pad_y - bbox[1]
+    draw.text((tx, ty), tracked, font=font, fill=(238, 241, 246, 218))
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png)
+    return out_png
+
+
+def maybe_overlay_ai_disclosure(
+    ffmpeg: str,
+    in_mp4: Path,
+    out_mp4: Path,
+    episode: Dict[str, Any],
+    width: int,
+    height: int,
+    fps: int,
+    tmp_dir: Path,
+) -> Path:
+    """Burn a subtle 2.75s 'AI RECONSTRUCTION' corner caption on the opening clip when disclosure is active."""
+    if not bool(episode.get("altered_synthetic_disclosure", False)):
+        return in_mp4
+    if not bool(episode.get("ai_reconstruction_label", True)):
+        return in_mp4
+
+    label_text = str(episode.get("ai_reconstruction_text") or "AI RECONSTRUCTION").strip()
+    badge_png = tmp_dir / f"{out_mp4.stem}_ai_disclosure.png"
+    rendered = render_ai_disclosure_badge_png(label_text, badge_png, width, height)
+    if not rendered:
+        return in_mp4
+
+    clip_dur = probe_duration(in_mp4, fallback=4.0)
+    start_sec = 0.20
+    end_sec = min(max(1.20, clip_dur - 0.15), 3.00)
+    if end_sec <= start_sec + 0.40:
+        return in_mp4
+    fade_d = 0.28
+
+    is_portrait = int(height) > int(width)
+    res_sc = (int(height) / 1280.0) if is_portrait else (int(height) / 720.0)
+    if is_portrait:
+        # Sits cleanly above the uncharted_time chapter banner (y=205*sc) and below Shorts top bar
+        ox = "(W-w)/2"
+        oy = str(int(round(150 * max(0.75, res_sc))))
+    else:
+        margin_x = int(round(36 * max(0.75, res_sc)))
+        margin_y = int(round(32 * max(0.75, res_sc)))
+        ox = f"W-w-{margin_x}"
+        oy = str(margin_y)
+
+    fc = (
+        f"[1:v]format=rgba,"
+        f"fade=t=in:st={start_sec:.3f}:d={fade_d:.3f}:alpha=1,"
+        f"fade=t=out:st={max(start_sec, end_sec - fade_d):.3f}:d={fade_d:.3f}:alpha=1[aibadge];"
+        f"[0:v][aibadge]overlay=x={ox}:y={oy}:shortest=1:enable='between(t,{start_sec:.3f},{end_sec:.3f})'[vout]"
+    )
+    cmd = [
+        ffmpeg, "-y",
+        "-i", str(in_mp4),
+        "-loop", "1", "-t", f"{clip_dur:.3f}", "-i", str(rendered),
+        "-filter_complex", fc,
+        "-map", "[vout]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+        "-r", str(fps), "-pix_fmt", "yuv420p", "-an",
+        str(out_mp4),
+    ]
+    try:
+        run_ffmpeg(cmd)
+        return out_mp4
+    except Exception as exc:
+        print(f"  [warn] AI disclosure badge overlay failed ({exc}); keeping clean clip.")
+        return in_mp4
+
+
+def render_related_cta_badge_png(
+    label_text: str,
+    out_png: Path,
+    video_w: int,
+    video_h: int,
+) -> Optional[Path]:
+    """Render a sleek silent Shorts funnel pointer pill above the YouTube Related Video tap zone."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    clean = sanitize_overlay_title(str(label_text or "")).upper().strip()
+    if not clean:
+        return None
+
+    is_portrait = int(video_h) > int(video_w)
+    scale = max(0.75, (int(video_w) / 1080.0) if is_portrait else (int(video_w) / 1280.0))
+
+    font = None
+    font_px = max(14, int(round((20 if is_portrait else 17) * scale)))
+    for fp in (
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if Path(fp).exists():
+            font = ImageFont.truetype(fp, font_px)
+            break
+    if font is None:
+        font = ImageFont.load_default()
+
+    disp = f"▶  {clean}"
+    dummy = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dummy)
+    bbox = dd.textbbox((0, 0), disp, font=font)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+
+    pad_x = max(14, int(round(20 * scale)))
+    pad_y = max(8, int(round(10 * scale)))
+    bw = pad_x * 2 + tw
+    bh = pad_y * 2 + th
+
+    img = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle(
+        [0, 0, bw - 1, bh - 1],
+        radius=max(6, int(round(10 * scale))),
+        fill=(12, 16, 24, 198),
+        outline=(229, 154, 60, 215),
+        width=2,
+    )
+    draw.text((pad_x, pad_y - bbox[1]), disp, font=font, fill=(244, 238, 224, 245))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png)
+    return out_png
+
+
+def maybe_overlay_related_cta(
+    ffmpeg: str,
+    in_mp4: Path,
+    out_mp4: Path,
+    episode: Dict[str, Any],
+    width: int,
+    height: int,
+    fps: int,
+    tmp_dir: Path,
+) -> Path:
+    """Burn a silent 2.2s visual pointer at the end of a Short directing viewers to the Related Video link."""
+    cta_label = str(episode.get("related_video_cta_label") or "").strip()
+    if not cta_label:
+        return in_mp4
+    badge_png = tmp_dir / f"{out_mp4.stem}_related_cta.png"
+    rendered = render_related_cta_badge_png(cta_label, badge_png, width, height)
+    if not rendered:
+        return in_mp4
+
+    clip_dur = probe_duration(in_mp4, fallback=3.0)
+    show_dur = min(2.4, max(0.8, clip_dur - 0.25))
+    start_sec = max(0.10, clip_dur - show_dur - 0.10)
+    end_sec = max(start_sec + 0.5, clip_dur - 0.05)
+    fade_d = min(0.25, (end_sec - start_sec) * 0.25)
+
+    is_portrait = int(height) > int(width)
+    if is_portrait:
+        ox = "(W-w)/2"
+        oy = str(int(round(int(height) * 0.715)))
+    else:
+        ox = "56"
+        oy = "H-h-96"
+
+    fc = (
+        f"[1:v]format=rgba,"
+        f"fade=t=in:st={start_sec:.3f}:d={fade_d:.3f}:alpha=1,"
+        f"fade=t=out:st={max(start_sec, end_sec - fade_d):.3f}:d={fade_d:.3f}:alpha=1[ctabadge];"
+        f"[0:v][ctabadge]overlay=x={ox}:y={oy}:shortest=1:enable='between(t,{start_sec:.3f},{end_sec:.3f})'[vout]"
+    )
+    cmd = [
+        ffmpeg, "-y",
+        "-i", str(in_mp4),
+        "-loop", "1", "-t", f"{clip_dur:.3f}", "-i", str(rendered),
+        "-filter_complex", fc,
+        "-map", "[vout]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+        "-r", str(fps), "-pix_fmt", "yuv420p", "-an",
+        str(out_mp4),
+    ]
+    try:
+        run_ffmpeg(cmd)
+        return out_mp4
+    except Exception as exc:
+        print(f"  [warn] related CTA badge overlay failed ({exc}); keeping clean clip.")
         return in_mp4
 
 
@@ -1432,6 +1709,10 @@ def main() -> int:
     ep_sfx_lowpass = int(episode["sfx_lowpass_hz"]) if episode.get("sfx_lowpass_hz") else None
     end_black_sec = float(episode.get("end_black_sec", 0.0))
     end_audio_fade_sec = float(episode.get("end_audio_fade_sec", 1.1))
+    if is_portrait and bool(episode.get("loop_ending", False)):
+        # Seamless Shorts auto-replay loop (>100% APV): strip trailing black screen & long fade-out
+        end_black_sec = 0.0
+        end_audio_fade_sec = min(end_audio_fade_sec, 0.12)
     color_grade = (args.color_grade or episode.get("color_grade") or "none").strip().lower()
     raw_grain = args.film_grain if args.film_grain is not None else episode.get("film_grain", 0)
     film_grain = 3 if raw_grain is True else int(raw_grain or 0)
@@ -1537,6 +1818,16 @@ def main() -> int:
                     persistent=banner_persistent, banner_style=banner_style,
                     res_scale=res_scale,
                 )
+                if s_idx == 0:
+                    seg_vid_titled = maybe_overlay_ai_disclosure(
+                        ffmpeg, seg_vid_titled, tmp_dir / f"seg{s_idx:02d}_disclosed.mp4",
+                        episode, width, height, fps, tmp_dir,
+                    )
+                if s_idx == total_segs - 1 and episode.get("related_video_cta_label"):
+                    seg_vid_titled = maybe_overlay_related_cta(
+                        ffmpeg, seg_vid_titled, tmp_dir / f"seg{s_idx:02d}_cta.mp4",
+                        episode, width, height, fps, tmp_dir,
+                    )
 
                 seg_speech_dur = probe_duration(seg_audio, fallback=0.0) if (seg_audio and seg_audio.exists()) else 0.0
                 seg_tail_sil = float(seg.get("tail_silence_sec", 0.0))

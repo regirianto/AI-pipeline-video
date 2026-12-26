@@ -1,0 +1,1113 @@
+{
+  "episode_id": "doc05_venus_soviet_probes",
+  "title": "Every Probe Sent Into Venus's 855°F Sky",
+  "thumbnail_text": "127 MINUTES",
+  "thumbnail_compare_pair": [
+    "32 MIN LIMIT",
+    "127 MIN ALIVE"
+  ],
+  "channel": "Uncharted Time",
+  "format": "documentary",
+  "language": "en",
+  "engine": "wan22",
+  "keyframe_engine": "z_image",
+  "quality_tier": "pro",
+  "audience_tier": "general_documentary",
+  "altered_synthetic_disclosure": true,
+  "ai_reconstruction_label": true,
+  "subject_refs": {
+    "venera_lander": "assets/refs/ref_venera13.jpg"
+  },
+  "style_prefix": "cinematic 70mm space documentary photography, photorealistic scientific naturalism, stark directional golden atmospheric light, rich volcanic basalt and metal textures, subtle 35mm film grain, slow steady documentary camera, center-framed subject",
+  "negative_prompt": "people, humans, astronauts, faces, hands, crowds, blue earth sky, green grass, trees, liquid water ocean, molten lava rivers, open fire, flames, explosions, sci-fi neon lasers, glowing plasma, wheels, rover tires, cartoon, anime, plastic CGI toy, floating text, IMAX logo, letters, numbers, watermarks, logos, static frozen image",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "default_voice": "am_michael",
+  "narration_speed": 0.94,
+  "audio_pad_sec": 0.45,
+  "crossfade_sec": 0.35,
+  "segment_crossfade_sec": 1.0,
+  "color_grade": "calm_space",
+  "subtitle_align": "whisper",
+  "ambient_bed_path": "assets/ambient_venus_rumble.wav",
+  "ambient_volume": 0.11,
+  "bgm_path": "assets/bgm_cinematic.mp3",
+  "bgm_volume": 0.11,
+  "sfx_lowpass_hz": 3600,
+  "ducking": true,
+  "loudnorm": true,
+  "burn_subtitles": false,
+  "subtitle_max_words": 7,
+  "chapter_banner_persistent": false,
+  "chapter_banner_style": "uncharted_time",
+  "output_resolution": "1080p",
+  "film_grain": 3,
+  "voice_polish": "documentary",
+  "end_black_sec": 0.5,
+  "end_audio_fade_sec": 2.4,
+  "thumbnail_shots": [
+    "shot_01_bright_venus_armada_hook",
+    "shot_16_venera9_disc_freefall",
+    "shot_29_venera13_color_triumph",
+    "shot_35_venera14_lens_cap_irony"
+  ],
+  "segments": [
+    {
+      "id": "seg_01_hook",
+      "chapter_title": "THE 855°F GRAVEYARD",
+      "speed": 0.95,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_cinematic.mp3",
+      "narration": "You have 32 minutes on Venus before 855-degree heat crushes your hull, yet this 1982 probe refused to die. Why? Between 1970 and 1985, eleven human-built machines sustained live broadcasts from the surface of Venus, ten dedicated Soviet landers and one accidental American survivor. Not a single one lasted longer than two hours and seven minutes, and learning how to buy those 127 minutes cost years of imploded hulls deep inside an alien sky.",
+      "visuals": [
+        {
+          "id": "shot_01_bright_venus_armada_hook",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9601,
+          "weight": 0.13,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 armored lander with its bolted dark-olive-gray titanium sphere, wide circular drag-brake disc collar, helical top antenna cage, and toothed steel base ring from the reference image into a bright high-contrast horizontal 16:9 70mm space documentary shot, lander filling center frame on flat cracked dark basalt slabs under a luminous golden-amber sulfuric sky, crisp warm directional light catching steel rivets, subtle heat shimmer, 35mm film grain, center-framed subject",
+          "prompt": "Slow majestic documentary push-in toward the armored matte dark-gray Soviet Venera lander resting centered on cracked dark volcanic basalt beneath a bright glowing golden-amber sky on Venus, subtle atmospheric heat shimmer rippling across the horizon, cinematic 70mm space documentary, 35mm film grain",
+          "sfx_prompt": "deep warm planetary atmospheric wind rumble with faint metallic hull resonance",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_02_venus_acid_cloud_top",
+          "mode": "kenburns",
+          "motion": "push_fast",
+          "seed": 9602,
+          "weight": 0.174,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sunlit orbital 70mm space documentary photograph of planet Venus filling three quarters of frame, brilliant creamy-yellow and warm amber banded sulfuric acid cloud tops swirling across the sunlit crescent against crisp dark space, stark orbital sunlight, scientific planetary photography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow orbital zoom-in toward the bright swirling golden-yellow sulfuric cloud deck of Venus",
+          "sfx_prompt": "deep quiet orbital sub-bass drone with distant atmospheric wind",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_03_venus_basalt_plain_wide",
+          "mode": "kenburns",
+          "motion": "pan_right_zoom_in",
+          "seed": 9603,
+          "weight": 0.174,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 ground-level 70mm planetary documentary photograph of a vast dry fractured charcoal-gray volcanic basalt plain on Venus glowing under a bright diffused golden-ochre overcast sky, layered flat angular stone slabs stretching to a hazy amber horizon, scientific naturalism, subtle 35mm film grain",
+          "prompt": "Slow steady pan right across fractured volcanic basalt slabs beneath Venus's glowing amber overcast sky",
+          "sfx_prompt": "dense heavy warm planetary wind pressing across flat volcanic rock",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_04_venera_close_rivets_heat",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "venera_lander",
+          "seed": 9604,
+          "weight": 0.174,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image into a dramatic horizontal 16:9 close documentary detail shot of its bolted matte titanium pressure sphere, circular steel aerodynamic drag collar, and toothed landing ring resting on dry ochre-dusted basalt rock in bright golden Venusian light, 35mm film grain, center-framed subject",
+          "prompt": "Slow contemplative zoom-out revealing the armored Venera titanium pressure hull on Venusian basalt",
+          "sfx_prompt": "faint metallic thermal ticking amidst steady low atmospheric rumble",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_04b_venus_record_tease_graphic",
+          "mode": "graphic",
+          "weight": 0.174,
+          "image_ref": "assets/refs/ref_venera13.jpg",
+          "graphic": {
+            "template": "comparison_bars",
+            "kicker": "VENERA 13 · MARCH 1, 1982",
+            "title": "DESIGN TARGET VS. ACTUAL SURVIVAL",
+            "subtitle": "Surface conditions: ~855°F (457°C) at 89 Earth atmospheres",
+            "unit": "MIN",
+            "max_value": 135,
+            "items": [
+              {
+                "label": "Engineered Limit",
+                "note": "Predicted thermal failure",
+                "value": 32,
+                "value_label": "32 MIN",
+                "accent": "danger"
+              },
+              {
+                "label": "Venera 13 Actual",
+                "note": "Unbroken Venus surface record",
+                "value": 127,
+                "value_label": "127 MIN",
+                "accent": "amber",
+                "highlight": true
+              }
+            ],
+            "footer": "Source: NASA NSSDCA Master Catalog (1981-106D)"
+          }
+        },
+        {
+          "id": "shot_04c_venus_graveyard_horizon",
+          "mode": "kenburns",
+          "motion": "pan_left_zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9657,
+          "weight": 0.174,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image positioned slightly off-center on a wide sunlit fractured dark volcanic basalt plain of Venus under a luminous warm amber sulfuric sky, dense glowing haze across the distant horizon, 70mm space documentary photography, 35mm film grain",
+          "prompt": "Slow diagonal push-in across the silent basalt plain toward the lone armored Venera lander",
+          "sfx_prompt": "deep atmospheric wind sweeping across flat dark volcanic slabs",
+          "sfx_volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "seg_02_context_stakes",
+      "chapter_title": "THE 855°F GRAVEYARD",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_cinematic.mp3",
+      "narration": "For centuries, astronomers stared at Earth's twin sister and saw only an unbroken mirror of pale yellow clouds. Many imagined warm oceans or humid swamps hiding underneath. Instead, thirty miles of sulfuric acid haze trap a runaway carbon dioxide atmosphere nearly ninety times thicker than Earth's air at sea level. Stepping onto that plain feels like sinking three thousand feet beneath an ocean heated hot enough to melt solid lead.",
+      "visuals": [
+        {
+          "id": "shot_05_venus_crescent_mirror",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9605,
+          "weight": 0.31,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 high-resolution 70mm space documentary photograph of the luminous pale-gold cloud-wrapped globe of Venus illuminated by fierce directional sunlight, thick silky sulfur cloud bands hiding every trace of terrain beneath, scientific astronomy aesthetic, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow pan left across the reflective pale-gold cloud bands wrapping Venus",
+          "sfx_prompt": "low resonant planetary hum and quiet upper-atmosphere wind shear",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_06_acid_cloud_plunge_pov",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9606,
+          "weight": 0.15,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 immersive 70mm space documentary aerial shot descending inside a towering canyon of dense luminous yellow-ochre and amber sulfuric clouds on Venus, thick warm backlit cloud walls swirling upward around the camera, rich atmospheric depth, scientific photorealism, subtle 35mm film grain",
+          "prompt": "Smooth slow downward documentary descent through dense swirling luminous amber and ochre sulfuric cloud layers on Venus as thick golden mist rushes gently upward past the lens, 70mm space documentary",
+          "sfx_prompt": "heavy dense atmospheric wind roaring softly through thick cloud layers",
+          "sfx_volume": 0.32
+        },
+        {
+          "id": "shot_07_crushing_surface_haze_callout",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9607,
+          "weight": 0.27,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 stark ground-level 70mm documentary photograph of dry dark jagged basalt slabs on Venus shimmering with intense optical heat refraction under a thick glowing orange-gold sky, oppressive dense air, scientific planetary realism, subtle 35mm film grain",
+          "prompt": "Slow push-in across heat-shimmering dark basalt plates under dense orange-gold air",
+          "sfx_prompt": "deep oppressive low-frequency pressure rumble",
+          "sfx_volume": 0.26,
+          "callout": {
+            "kicker": "VENUS SURFACE ENVIRONMENT",
+            "value": "855°F TO 887°F · 90 ATM",
+            "subtitle": "Hotter than molten lead at 3,000-foot ocean pressure",
+            "position": "bottom_left",
+            "start_sec": 0.5,
+            "duration_sec": 4.8
+          }
+        },
+        {
+          "id": "shot_08_ochre_horizon_ridge",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9608,
+          "weight": 0.27,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 wide 70mm documentary landscape of low weathered volcanic ridges on Venus bathed in bright diffused amber-yellow overcast light, fine mineral dust settled between flat fractured rock shelves, austere scientific naturalism, 35mm film grain",
+          "prompt": "Slow pan right across weathered volcanic ridges under bright amber overcast skies",
+          "sfx_prompt": "steady muffled warm wind across barren stone",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_03_crushed_in_midair",
+      "chapter_title": "CRUSHED MID-AIR · 1967",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "tail_silence_sec": 1.75,
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "Nobody knew how violent that ocean of air really was until October 18, 1967. A compact three-foot Soviet spherical entry capsule dropped beneath a heat-resistant parachute and began radioing the first direct chemical readings ever taken inside an alien sky. Engineers had built its metal shell to withstand roughly twenty to twenty-five atmospheres. Around fifteen miles above the rocks, the crushing carbon dioxide exceeded that limit, and the signal vanished in mid-air.",
+      "visuals": [
+        {
+          "id": "shot_09_1967_sphere_parachute_cloud",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9609,
+          "weight": 0.135,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 70mm historical space documentary shot of a compact spherical matte-gray 1967 Soviet atmospheric entry capsule suspended beneath taut shroud lines and a small white heat-resistant drogue canopy descending through bright swirling yellow-amber Venusian clouds, diffused golden light, authentic Cold War aerospace realism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow tracking shot following the compact spherical matte-gray entry capsule hanging beneath taut parachute lines as it descends steadily into thick swirling golden-amber clouds on Venus, 70mm documentary",
+          "sfx_prompt": "high atmospheric wind buffeting taut parachute shroud lines and metal hull",
+          "sfx_volume": 0.33
+        },
+        {
+          "id": "shot_10_capsule_altitude_graphic",
+          "mode": "graphic",
+          "weight": 0.2883,
+          "graphic": {
+            "template": "altitude_profile",
+            "kicker": "OCTOBER 18, 1967 · VENERA 4 DESCENT",
+            "title": "VENUS ATMOSPHERIC CRUSH PROFILE",
+            "subtitle": "Early capsules underestimated crushing lower-atmosphere density",
+            "milestones": [
+              {
+                "position": 0.05,
+                "altitude": "34 MI UP",
+                "label": "Sulfuric Acid Cloud Deck",
+                "detail": "Parachute opens inside upper carbon dioxide haze",
+                "accent": "champagne"
+              },
+              {
+                "position": 0.52,
+                "altitude": "15 MI UP",
+                "label": "Venera 4 Crushed Mid-Air (~20 ATM)",
+                "detail": "Pressure hull collapses miles before reaching ground",
+                "accent": "danger",
+                "danger": true
+              },
+              {
+                "position": 0.96,
+                "altitude": "0 MI · FLOOR",
+                "label": "Venus Surface: ~855°F · 90 ATM",
+                "detail": "Equivalent to 3,000 feet beneath Earth's ocean",
+                "accent": "amber"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shot_11_deep_amber_abyss_below",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9611,
+          "weight": 0.2883,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 atmospheric 70mm space documentary wide shot looking straight down into an endless murky ocean of glowing burnt-orange and deep amber cloud strata on Venus, tiny distant metallic sphere silhouette disappearing into dense golden haze, austere cinematic scale, 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn zoom-out as the tiny entry capsule vanishes into the deep glowing amber cloud abyss",
+          "sfx_prompt": "abrupt radio static cut followed by deep hollow planetary wind",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_12_empty_ochre_cloud_floor",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9612,
+          "weight": 0.2884,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 brooding 70mm documentary wide shot of dense unbroken golden-ochre cloud ceilings hanging low above a shadowy volcanic plain on Venus, untouched dark basalt slabs waiting silently below, scientific photorealism, 35mm film grain",
+          "prompt": "Slow quiet pan left across untouched dark basalt plains beneath heavy golden clouds",
+          "sfx_prompt": "low quiet wind rumble fading toward stillness",
+          "sfx_volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "seg_04_first_touchdown_1970",
+      "chapter_title": "FIRST TOUCHDOWN · 1970",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "Two more reinforced capsules met the same crushing fate in May 1969 before designers took an extreme gamble. For December 15, 1970, they forged a thick welded titanium sphere rated to an astonishing 180 atmospheres. Late in the drop its parachute tore, hurling the capsule onto the dark nightside rocks at thirty-seven miles per hour. Engineers thought it was dead, until tape analysts found a faint shifted radio whisper lasting 23 minutes at 887 degrees Fahrenheit. Humanity had soft-landed on another planet for the first time.",
+      "visuals": [
+        {
+          "id": "shot_13_titanium_sphere_forge_detail",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9613,
+          "weight": 0.295,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 crisp industrial 70mm aerospace documentary photograph of a thick-walled machined dull-gray titanium pressure sphere resting on a steel assembly cradle inside a brightly lit 1970 cleanroom bay, heavy bolted equatorial flange and small helical top antenna, authentic Soviet aerospace hardware realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow push-in onto the thick bolted titanium pressure hull engineered for 180 atmospheres",
+          "sfx_prompt": "quiet cleanroom ventilation hum and subtle metallic resonance",
+          "sfx_volume": 0.22
+        },
+        {
+          "id": "shot_14_1970_hard_touchdown_roll",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9614,
+          "weight": 0.115,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic 70mm space documentary ground shot of a compact spherical matte-gray titanium landing capsule resting tilted on its side against rough dark volcanic basalt rocks on Venus, dim warm amber-orange atmospheric glow illuminating kicked-up mineral dust settling slowly in dense air, scientific naturalism, 35mm film grain, center-framed subject",
+          "prompt": "Slow low-angle documentary push-in toward the tilted matte-gray titanium landing sphere resting on its side across rough dark basalt rock as fine ochre dust drifts slowly in dense warm amber air, 70mm space documentary",
+          "sfx_prompt": "heavy dull metallic thud settling on stone followed by dense muffled wind",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_15_23min_whisper_callout",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9615,
+          "weight": 0.295,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 atmospheric 70mm space documentary shot of the tilted spherical titanium capsule sitting alone on a dim amber-lit rocky plain on Venus, small top antenna pointing slightly sideways against a glowing warm orange horizon haze, austere historical milestone, 35mm film grain, center-framed subject",
+          "prompt": "Slow steady pan right past the tilted 1970 titanium capsule transmitting faintly from Venus",
+          "sfx_prompt": "faint rhythmic vintage radio telemetry pulse echoing softly over low wind",
+          "sfx_volume": 0.28,
+          "callout": {
+            "kicker": "DECEMBER 15, 1970 · FIRST PLANETARY LANDING",
+            "value": "887°F · 90 ATM · 23 MIN",
+            "subtitle": "Tilted on its side, transmitting a faint radio whisper",
+            "position": "bottom_left",
+            "start_sec": 0.5,
+            "duration_sec": 5.0
+          }
+        },
+        {
+          "id": "shot_15b_dayside_light_1972",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9616,
+          "weight": 0.295,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 luminous 70mm planetary documentary wide shot of a flat sunlit volcanic plain on Venus bathed in surprisingly bright diffused golden-amber daylight filtering through high overcast sulfur clouds, sharp rocky textures clear as an overcast afternoon, scientific photorealism, 35mm film grain",
+          "prompt": "Slow revealing zoom-out across bright golden overcast daylight illuminating Venus's rocky floor",
+          "sfx_prompt": "warm steady atmospheric breeze across open volcanic stone",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_05_daylight_discovery_1972",
+      "chapter_title": "GOLDEN DAYLIGHT · 1972",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "Still, one mystery remained. Was the bottom of Venus pitch black beneath thirty miles of clouds, or could a camera actually see? On July 22, 1972, an upgraded capsule touched down on the sunlit hemisphere and broadcast for 50 minutes and 11 seconds. Its light sensor delivered a shock. Bright diffused golden daylight reached all the way to the rocks, as clear as an overcast afternoon on Earth. If engineers could build a bigger machine and keep a quartz window cool, we could photograph the surface.",
+      "visuals": [
+        {
+          "id": "shot_17_1972_dayside_capsule",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9617,
+          "weight": 0.3,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 bright 70mm space documentary photograph of a compact spherical matte-gray 1972 planetary lander resting upright on sunlit ochre-dusted basalt slabs under a luminous golden-yellow overcast sky on Venus, external sensor cable resting cleanly on dry flat stone beside it, scientific photorealism, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-in toward the upright 1972 capsule bathed in bright golden overcast Venusian daylight",
+          "sfx_prompt": "steady crisp telemetry carrier hum beneath warm planetary wind",
+          "sfx_volume": 0.27
+        },
+        {
+          "id": "shot_18_golden_overcast_sky_dome",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9618,
+          "weight": 0.3,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 upward-angled 70mm documentary landscape looking from low dark basalt rocks up into a vast luminous golden-amber overcast cloud dome on Venus, soft diffused sunlight penetrating thick sulfur haze evenly across the horizon, scientific naturalism, 35mm film grain",
+          "prompt": "Slow upward-angled pan left across the glowing golden cloud ceiling illuminating Venus",
+          "sfx_prompt": "expansive warm atmospheric wind sweeping through high cloud deck",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_19_heavy_venera_blueprint_reveal",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9619,
+          "weight": 0.136,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact heavy armored Soviet Venera lander with its bolted dark titanium pressure sphere, wide circular aerodynamic drag-brake disc collar, top helical antenna tower, and toothed steel landing ring from the reference image inside a brightly lit 1975 aerospace integration hall on a steel test stand, crisp tungsten studio lighting glinting off machined metal, 70mm documentary photography, 35mm film grain, center-framed subject",
+          "prompt": "Slow majestic documentary arc around the heavy armored Soviet Venera lander mounted on a steel cleanroom test stand under bright aerospace workshop lights, highlighting its circular metal drag-brake disc collar and bolted titanium sphere, 70mm documentary",
+          "sfx_prompt": "subtle industrial aerospace hall ambience with faint metallic chime",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_20_quartz_viewport_detail",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9620,
+          "weight": 0.264,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image into a tight horizontal 16:9 70mm engineering close-up of its upper titanium pressure hull and thick recessed optical camera housing beneath the circular steel drag disc, crisp cleanroom lighting, authentic 1975 spacecraft metalwork, 35mm film grain, center-framed subject",
+          "prompt": "Slow tight zoom-in on the armored periscope camera housing tucked beneath the steel drag disc",
+          "sfx_prompt": "quiet precision mechanical click in cleanroom silence",
+          "sfx_volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "seg_06_freefall_without_parachute",
+      "chapter_title": "FREEFALL IN ACID · 1975",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "To carry panoramic cameras down intact, engineers in 1975 threw out every normal landing rule. A parachute falling all the way to the ground took nearly an hour, cooking electronics before touchdown. So Venera 9 and Venera 10 mounted their titanium spheres inside a wide flat steel brake disc. Thirty-one miles up, they cut their parachutes completely loose and plunged in bare freefall, letting Venus's soup-thick air slow that metal disc like a coin sinking through water.",
+      "visuals": [
+        {
+          "id": "shot_16_venera9_disc_freefall",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9621,
+          "weight": 0.14,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact heavy Soviet Venera lander with its bolted dark titanium sphere, wide horizontal circular drag-brake disc collar, top antenna cylinder, and toothed steel base ring from the reference image plunging upright in bare freefall through bright swirling golden-amber clouds thirty miles above Venus, bright ochre mist streaming upward around its flat circular brake disc, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Dramatic steady tracking shot beside the armored Soviet Venera lander descending upright in bare freefall through bright golden-amber Venusian clouds as dense ochre mist rushes smoothly upward past its wide circular steel drag-brake collar, 70mm documentary",
+          "sfx_prompt": "deep powerful aerodynamic wind rushing smoothly past heavy steel brake disc",
+          "sfx_volume": 0.35
+        },
+        {
+          "id": "shot_21_disc_wake_turbulence",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9622,
+          "weight": 0.34,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image in a high-angle horizontal 16:9 70mm documentary shot looking down past its top helical antenna and wide circular steel drag-brake collar toward a glowing ocean of amber-gold clouds far below, bright directional golden light, 35mm film grain, center-framed subject",
+          "prompt": "Slow high-angle push-in past the Venera steel drag collar plunging toward lower cloud layers",
+          "sfx_prompt": "steady deep atmospheric roar increasing in density",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_22_venera9_slope_touchdown",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9623,
+          "weight": 0.14,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image resting slightly tilted on a rugged slope of sharp angular dark charcoal volcanic slabs on Venus under a bright glowing amber-yellow sky, fine ochre dust drifting lazily off its toothed circular steel crush ring just after touchdown, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow low-angle documentary push-in toward the armored Soviet Venera lander settled firmly among angular dark volcanic slabs on Venus as a faint wisp of ochre dust drifts away from its toothed steel landing ring in dense amber air, 70mm documentary",
+          "sfx_prompt": "heavy cushioned metallic crush-ring settle on volcanic rock and low wind",
+          "sfx_volume": 0.33
+        },
+        {
+          "id": "shot_23_first_alien_photo_1975",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "subject_ref": "venera_lander",
+          "seed": 9624,
+          "weight": 0.38,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact toothed circular steel base ring of the Soviet Venera lander from the reference image at the lower edge of a crisp high-contrast monochrome black-and-white 1975 panoramic planetary photograph looking out across sharp flat angular volcanic boulders on a Venusian hillside, authentic historic Soviet telephotometer scan texture, 35mm documentary archive aesthetic",
+          "prompt": "Slow archival pan right across the historic 1975 black-and-white panorama of angular rocks on Venus",
+          "sfx_prompt": "rhythmic mechanical telephotometer line-scanner whirr and radio carrier tone",
+          "sfx_volume": 0.28,
+          "callout": {
+            "kicker": "VENERA 9 · OCTOBER 22, 1975",
+            "value": "FIRST SURFACE PHOTO · 53 MIN",
+            "subtitle": "First image ever transmitted from another planet's surface",
+            "position": "top_left",
+            "start_sec": 0.6,
+            "duration_sec": 5.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "seg_07_first_photos_and_stuck_caps",
+      "chapter_title": "FIRST ALIEN PHOTOS · 1975",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "On October 22, 1975, Venera 9 touched down on a steep rocky slope and began scanning line by line. For 53 minutes it beamed back the first photograph ever taken on the surface of another planet, stopping only when its relay orbiter flew past the horizon. Three days later, Venera 10 lasted 65 minutes on a flatter basalt plain. Yet both triumphs carried a warning. On each spacecraft, one of the two protective camera lens caps failed to pop off.",
+      "visuals": [
+        {
+          "id": "shot_24_venera10_flat_plain",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "venera_lander",
+          "seed": 9625,
+          "weight": 0.35,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image sitting centered on wide flat weathered pancake-like dark basalt slabs on Venus under a luminous warm amber-gold overcast sky, timeless planetary photography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow wide zoom-out from Venera 10 resting on broad weathered basalt slabs on Venus",
+          "sfx_prompt": "steady deep planetary wind blowing across wide stone slabs",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_25_orbiter_relay_horizon",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9626,
+          "weight": 0.33,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 high-orbital 70mm space documentary photograph of the bright sunlit golden crescent limb of Venus curving across the lower frame against deep black space as orbital sunlight glints along the upper sulfur cloud haze, serene scientific cinematography, subtle 35mm film grain",
+          "prompt": "Slow orbital pan left along the bright golden cloud limb of Venus against deep space",
+          "sfx_prompt": "fading orbital radio carrier signal over quiet space sub-bass",
+          "sfx_volume": 0.23
+        },
+        {
+          "id": "shot_26_jammed_lens_cap_close",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9627,
+          "weight": 0.32,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image into a tight horizontal 16:9 ground-level close-up on Venus showing a thick circular metallic protective lens cover still clamped stubbornly shut over an angled camera housing under 89 atmospheres of glowing amber haze, 70mm engineering realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow tense zoom-in on a sealed metallic camera cover pinned shut by crushing Venusian air",
+          "sfx_prompt": "muffled metallic strain click pinned under heavy atmospheric pressure",
+          "sfx_volume": 0.27
+        }
+      ]
+    },
+    {
+      "id": "seg_08_accidental_american_survivor",
+      "chapter_title": "THE ACCIDENTAL SURVIVOR · 1978",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "Then, in December 1978, six separate probes plunged into Venus within sixteen days, producing both an astonishing miracle and a heartbreaking failure. First came America's Pioneer Venus mission on December 9, dropping one large parachute probe and three small titanium atmospheric cones built without parachutes or landing gear, expected to die on impact. One small cone died after two seconds, yet the Day Probe slammed into the rocks and transmitted alive for 67 minutes and 37 seconds.",
+      "visuals": [
+        {
+          "id": "shot_27_pioneer_cone_cloud_drop",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9628,
+          "weight": 0.12,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 70mm space documentary shot of a compact blunt-cone brushed-titanium 1978 atmospheric probe with a rounded heat-shield nose plunging steeply downward in clean ballistic freefall through bright glowing yellow-orange sulfuric clouds on Venus, golden mist streaming past its conical metal shell, authentic NASA 1978 hardware realism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Fast steady tracking shot following the compact blunt-cone brushed-titanium atmospheric probe dropping cleanly downward through bright golden-orange Venusian cloud mist, 70mm space documentary",
+          "sfx_prompt": "sharp whistling atmospheric descent wind rushing past compact titanium cone",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_28c_pioneer_four_cones_entry",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9650,
+          "weight": 0.2933,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 orbital 70mm space documentary photograph of one larger conical probe and three smaller silver-titanium atmospheric cones separating cleanly in wide formation above the bright sunlit golden-yellow sulfuric cloud tops of Venus against deep black space, crisp 1978 NASA mission realism, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow orbital zoom-out as the Pioneer Venus multiprobe cones enter Venus's bright golden cloud deck",
+          "sfx_prompt": "clean mechanical release clunk over quiet orbital sub-bass",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_28_pioneer_day_probe_basalt",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9629,
+          "weight": 0.2933,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 dramatic ground-level 70mm space documentary photograph of a compact dented blunt-cone titanium atmospheric probe resting half-tilted in dry dark ochre volcanic gravel and fractured basalt on Venus under a bright golden-amber sky, settled dust around the impact divot, scientific naturalism, 35mm film grain, center-framed subject",
+          "prompt": "Slow incredulous zoom-in toward the unarmored blunt-cone probe still broadcasting from Venusian gravel",
+          "sfx_prompt": "steady clean NASA telemetry beep pulsing resiliently over low Venusian wind",
+          "sfx_volume": 0.28,
+          "callout": {
+            "kicker": "PIONEER VENUS DAY PROBE · DEC 9, 1978",
+            "value": "67 MIN 37 SEC ALIVE",
+            "subtitle": "Small unparachuted cone survived surface impact",
+            "position": "bottom_left",
+            "start_sec": 0.6,
+            "duration_sec": 5.2
+          }
+        },
+        {
+          "id": "shot_28b_golden_dust_haze_wide",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9630,
+          "weight": 0.2934,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 wide 70mm planetary documentary shot of sunlit golden-amber dust haze drifting low over endless dark volcanic rock plates on Venus, quiet monumental isolation, scientific photorealism, 35mm film grain",
+          "prompt": "Slow pan right across warm amber haze drifting over Venus's dark stone floor",
+          "sfx_prompt": "low continuous sulfuric wind sweeping across flat rock",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_09_blind_two_hours_1978",
+      "chapter_title": "BLIND ON THE SURFACE · 1978",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_tension.mp3",
+      "narration": "Twelve days later, Soviet engineers thought their turn would bring the sharpest photographs yet. On December 21 and December 25, 1978, Venera 12 and Venera 11 touched down safely and shattered every survival record, lasting 110 minutes and 95 minutes in the furnace. Inside mission control, teams waited for the images to build. Nothing came. Every single protective camera cover on both landers had failed to release, leaving two heavy armored spacecraft completely blind on an alien world.",
+      "visuals": [
+        {
+          "id": "shot_30_venera12_blind_vigil",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9631,
+          "weight": 0.36,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image standing upright in a stark horizontal 16:9 70mm documentary shot on dark volcanic basalt under a heavy burnt-amber overcast sky on Venus, sealed metal cap covering its optical port, solemn brooding atmosphere, 35mm film grain, center-framed subject",
+          "prompt": "Slow brooding zoom-in toward Venera 12 standing intact yet camera-blind on Venus",
+          "sfx_prompt": "low tense industrial drone mixed with heavy muffled planetary wind",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_31_venera11_christmas_plain",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "subject_ref": "venera_lander",
+          "seed": 9632,
+          "weight": 0.36,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image in a wide horizontal 16:9 70mm planetary documentary landscape surrounded by miles of unseen flat dark basalt plates glowing dimly under dense orange-gold sulfur clouds, lonely monumental scale, 35mm film grain, center-framed subject",
+          "prompt": "Slow wide pan left past Venera 11 sitting blind amidst miles of glowing amber volcanic plains",
+          "sfx_prompt": "deep hollow wind and faint isolated radio telemetry hum",
+          "sfx_volume": 0.25,
+          "callout": {
+            "kicker": "VENERA 11 & 12 · DECEMBER 1978",
+            "value": "110 MIN ALIVE · 0 PHOTOS",
+            "subtitle": "Protective camera covers on both landers failed to release",
+            "position": "top_left",
+            "start_sec": 0.5,
+            "duration_sec": 5.0
+          }
+        },
+        {
+          "id": "shot_32_prechill_engineering_fix",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "venera_lander",
+          "seed": 9633,
+          "weight": 0.28,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera 13 lander from the reference image inside a crisp bright 1981 Soviet spacecraft test chamber with frost-chilled silver cooling hoses detached beside its dark titanium sphere and redesigned pyrotechnic lens-cap release bolts gleaming under workshop lights, 70mm aerospace documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-out revealing the redesigned 1981 Venera 13 lander inside its pre-launch test bay",
+          "sfx_prompt": "crisp cold gas hiss and quiet aerospace workshop hum",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_10_venera13_color_record",
+      "chapter_title": "127 MINUTES · MARCH 1, 1982",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "tail_silence_sec": 1.85,
+      "bgm_path": "assets/bgm_wonder.mp3",
+      "narration": "Four years later, designers came back with every lesson forged into twin masterpieces, Venera 13 and Venera 14. Before entry, they deep-chilled each titanium cabin to fourteen degrees Fahrenheit and packed phase-change lithium nitrate salt inside to absorb incoming heat as it melted. On March 1, 1982, Venera 13 touched down east of Phoebe Regio in roughly 855-degree heat and 89 atmospheres. Both redesigned lens caps fired cleanly away. It drilled volcanic rock, beamed home humanity's first color panoramas of Venus, and outlived its 32-minute target for an all-time record 127 minutes. Then, the heat finally won. The signal died.",
+      "visuals": [
+        {
+          "id": "shot_29a_prechill_lithium_salt_core",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9651,
+          "weight": 0.207,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 armored lander from the reference image in an upper-atmosphere horizontal 16:9 70mm space documentary shot descending cleanly into golden-yellow Venusian cloud tops with pale white frost rime clinging briefly to its pre-chilled dark titanium hull bolts, bright orbital sunlight, 35mm film grain, center-framed subject",
+          "prompt": "Slow push-in onto the frost-chilled Venera 13 titanium pressure sphere entering Venus's golden clouds",
+          "sfx_prompt": "crisp cold metallic thermal contraction and rising atmospheric wind",
+          "sfx_volume": 0.26
+        },
+        {
+          "id": "shot_29_venera13_color_triumph",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9634,
+          "weight": 0.086,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 armored lander with its bolted dark-olive-gray titanium sphere, wide circular drag-brake disc collar, top helical antenna, and toothed steel landing ring from the reference image into a triumphant bright horizontal 16:9 70mm space documentary shot east of Phoebe Regio, small semicircular metallic lens cap lying cleanly out on flat dark basalt slabs nearby under a vivid golden-amber Venusian sky, 35mm film grain, center-framed subject",
+          "prompt": "Slow majestic documentary push-in toward the armored Soviet Venera 13 lander standing proud on dark cracked basalt under a luminous golden-amber Venusian sky with its discarded small metal lens cover resting harmlessly on the rock beside its toothed base ring, 70mm documentary",
+          "sfx_prompt": "crisp metallic pyrotechnic pop followed by warm sweeping Venusian surface wind",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_33_venera13_drill_arm_sample",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9635,
+          "weight": 0.086,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 lander from the reference image into a low-angle horizontal 16:9 70mm documentary close shot as its steel mechanical soil drill head presses into dry dark charcoal volcanic basalt beside its toothed landing ring, fine dark rock powder lifting slightly in dense warm amber daylight, 35mm film grain, center-framed subject",
+          "prompt": "Slow close documentary tracking shot of Venera 13's heavy steel drill mechanism boring steadily into dry dark volcanic basalt beside its toothed steel landing ring in dense golden-amber light, 70mm space documentary",
+          "sfx_prompt": "low muffled mechanical drill grinding into solid basalt rock in dense air",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_34_phoebe_regio_color_panorama",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "subject_ref": "venera_lander",
+          "seed": 9636,
+          "weight": 0.207,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the toothed steel landing ring and calibration bar of the 1982 Soviet Venera 13 lander from the reference image at the lower edge of a sweeping full-color horizontal 16:9 panoramic planetary photograph east of Phoebe Regio on Venus, dark grey basalt slabs and ochre soil glowing beneath a bright orange-amber sulfuric horizon, authentic 1982 color camera aesthetic, 35mm film grain",
+          "prompt": "Slow sweeping pan right across Venera 13's historic first full-color panorama of Venus",
+          "sfx_prompt": "warm resonant telemetry carrier hum and deep planetary wind",
+          "sfx_volume": 0.27,
+          "callout": {
+            "kicker": "VENERA 13 · MARCH 1, 1982 · ALL-TIME RECORD",
+            "value": "127 MINUTES ON VENUS",
+            "subtitle": "Outlived its 32-minute design clock nearly 4 times over",
+            "position": "top_left",
+            "start_sec": 0.6,
+            "duration_sec": 5.5
+          }
+        },
+        {
+          "id": "shot_34c_survival_leaderboard_graphic",
+          "mode": "graphic",
+          "weight": 0.207,
+          "graphic": {
+            "template": "comparison_bars",
+            "kicker": "VERIFIED SURFACE LONGEVITY (1970–1982)",
+            "title": "HOW LONG LANDERS SURVIVED ON VENUS",
+            "subtitle": "Sustained surface transmissions recorded across five milestone missions",
+            "unit": "MIN",
+            "max_value": 135,
+            "items": [
+              {
+                "label": "Venera 7 (1970)",
+                "note": "First soft landing",
+                "value": 23,
+                "value_label": "23 MIN",
+                "accent": "slate"
+              },
+              {
+                "label": "Venera 9 (1975)",
+                "note": "First B&W surface photo",
+                "value": 53,
+                "value_label": "53 MIN",
+                "accent": "champagne"
+              },
+              {
+                "label": "Pioneer Day (1978)",
+                "note": "Accidental NASA impact survivor",
+                "value": 67.6,
+                "value_label": "67 MIN",
+                "accent": "cyan"
+              },
+              {
+                "label": "Venera 12 (1978)",
+                "note": "Camera covers jammed",
+                "value": 110,
+                "value_label": "110 MIN",
+                "accent": "champagne"
+              },
+              {
+                "label": "Venera 13 (1982)",
+                "note": "First color panorama · All-time record",
+                "value": 127,
+                "value_label": "127 MIN",
+                "accent": "amber",
+                "highlight": true
+              }
+            ],
+            "footer": "Source: NASA NSSDCA Master Catalog"
+          }
+        },
+        {
+          "id": "shot_34b_venera13_heat_victory_stillness",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "subject_ref": "venera_lander",
+          "seed": 9637,
+          "weight": 0.207,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 lander from the reference image sitting completely motionless and silent at center frame on vast dark basalt plains under a heavy glowing amber-orange sky, heat shimmer rising softly off its hot titanium hull, solemn documentary stillness, 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn zoom-out leaving Venera 13 falling silent after 127 minutes in the 855-degree furnace",
+          "sfx_prompt": "radio carrier tone dropping out into quiet warm planetary wind",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_11_venera14_lens_cap_irony",
+      "chapter_title": "THE LENS CAP IRONY · 1982",
+      "speed": 0.95,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_cinematic.mp3",
+      "narration": "Four days later, on March 5, 1982, twin lander Venera 14 survived 57 minutes in even harsher conditions around 869 degrees and 94 atmospheres, and delivered spaceflight's greatest stroke of bad luck. Its newly redesigned camera covers popped off flawlessly. Yet one ejected cap landed directly beneath the spot where the spring-loaded soil penetrometer swung down, spoiling the rock test as Venera 14 struck its own discarded camera cap tens of millions of miles from home.",
+      "visuals": [
+        {
+          "id": "shot_35b_ejected_cap_trajectory_rock",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9653,
+          "weight": 0.2926,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 close ground-level 70mm planetary documentary photograph of a small machined circular titanium camera lens cap resting flat on dark fractured basalt rock on Venus bathed in bright golden-amber daylight, fine volcanic dust settled around its rim, scientific hardware realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-in on the discarded circular titanium lens cap resting flat on dark Venusian basalt",
+          "sfx_prompt": "faint metallic ring settling on stone amidst warm planetary wind",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_35_venera14_lens_cap_irony",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9638,
+          "weight": 0.122,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera lander from the reference image into a crisp ground-level horizontal 16:9 70mm documentary close-up on Venus showing its hinged metal mechanical penetrometer arm resting directly atop a small round discarded metallic camera lens cap lying flat on dark basalt rock beside the toothed steel base ring, bright warm amber Venusian daylight, 35mm film grain, center-framed subject",
+          "prompt": "Slow documentary push-in onto the mechanical steel testing arm pressing squarely down onto the small round discarded metal lens cap sitting on dark Venusian basalt beside the toothed steel landing ring, bright amber daylight, 70mm documentary",
+          "sfx_prompt": "crisp metallic spring arm clunk striking hollow metal cap in dense warm air",
+          "sfx_volume": 0.34
+        },
+        {
+          "id": "shot_36_venera14_wide_94atm",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "subject_ref": "venera_lander",
+          "seed": 9639,
+          "weight": 0.2927,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera lander from the reference image resting on flat layered basalt plates near Phoebe Regio under a bright glowing orange-amber overcast sky, small round ejected lens cover visible right beneath its extended testing arm at the base ring, scientific documentary realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow pan left across Venera 14's flat volcanic landing plain at 94 atmospheres",
+          "sfx_prompt": "steady dense Venusian breeze and soft metallic cooling ticks",
+          "sfx_volume": 0.26,
+          "callout": {
+            "kicker": "VENERA 14 · MARCH 5, 1982",
+            "value": "869°F · 94 ATM · 57 MIN",
+            "subtitle": "Soil arm struck its own ejected camera lens cap",
+            "position": "bottom_left",
+            "start_sec": 0.5,
+            "duration_sec": 5.0
+          }
+        },
+        {
+          "id": "shot_37_twin_landers_legacy_plain",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9640,
+          "weight": 0.2927,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 expansive 70mm planetary documentary landscape looking across miles of flat fractured volcanic basalt terraces of Phoebe Regio on Venus glowing beneath unbroken golden-amber sulfuric clouds, austere geological grandeur, 35mm film grain",
+          "prompt": "Slow wide zoom-out over the vast golden-lit basalt terraces of Phoebe Regio",
+          "sfx_prompt": "deep low planetary wind rolling across endless volcanic rock",
+          "sfx_volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seg_12_vega_1985_last_touchdown",
+      "chapter_title": "FINAL TOUCHDOWN · JUNE 1985",
+      "speed": 0.94,
+      "pad_sec": 0.45,
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "Only two more spacecraft ever touched that burning floor. In June 1985, on their way to Halley's Comet, twin missions Vega 1 and Vega 2 released weather balloons high in the clouds and dropped two final heavy landers into nightside darkness near Aphrodite Terra. Because they landed at night, neither carried surface cameras. On June 15, 1985, Vega 2 sampled ancient highland rock and transmitted for roughly 57 minutes. When its radio faded out, humanity's era of landing on Venus ended.",
+      "visuals": [
+        {
+          "id": "shot_38_vega_balloon_cloud_drift",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "seed": 9641,
+          "weight": 0.13,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 poetic 70mm space documentary shot of a spherical pale-white 1985 scientific weather balloon suspending a small slender instrument gondola on a long tether drifting calmly thirty-three miles up inside golden twilight sulfur clouds on Venus, warm dusk amber glow along cloud ridges, scientific aerospace realism, 35mm film grain, center-framed subject",
+          "prompt": "Slow serene tracking shot beside the spherical white 1985 weather balloon and suspended instrument gondola drifting smoothly through glowing twilight amber cloud ridges high above Venus, 70mm space documentary",
+          "sfx_prompt": "high altitude hurricane wind rushing softly past taut balloon tether",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_38b_vega_gondola_cloud_instruments",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9654,
+          "weight": 0.29,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 close 70mm aerospace documentary photograph of a slender cylindrical white-painted scientific instrument gondola suspended beneath taut tether lines high inside glowing golden-amber sulfuric clouds on Venus, anemometer cups glinting in warm dusk light, 35mm film grain, center-framed subject",
+          "prompt": "Slow zoom-out from the suspended scientific weather gondola riding Venus's upper cloud winds",
+          "sfx_prompt": "soft whistling upper-cloud wind and quiet telemetry carrier tone",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_39_vega2_nightside_lander",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9642,
+          "weight": 0.29,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact heavy armored Soviet Venera-class lander from the reference image resting on dark highland volcanic rock of Aphrodite Terra during dim Venusian night twilight, deep warm burnt-amber infrared thermal glow softly outlining its bolted titanium sphere and circular steel drag collar against dark rock, 70mm space documentary, 35mm film grain, center-framed subject",
+          "prompt": "Slow solemn zoom-in on the final 1985 lander sitting in dim warm twilight on Aphrodite Terra",
+          "sfx_prompt": "quiet fading telemetry pulses beneath deep nightside planetary wind",
+          "sfx_volume": 0.26,
+          "callout": {
+            "kicker": "VEGA 2 · JUNE 15, 1985",
+            "value": "LAST SURFACE LANDING",
+            "subtitle": "Over 40 years since any spacecraft touched Venus's rocks",
+            "position": "top_left",
+            "start_sec": 0.6,
+            "duration_sec": 5.2
+          }
+        },
+        {
+          "id": "shot_40_aphrodite_terra_twilight",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9643,
+          "weight": 0.29,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 moody yet readable 70mm documentary landscape of rugged highland basalt ridges on Venus bathed in warm dim amber-copper twilight haze beneath thick overcast clouds, timeless silence, 35mm film grain",
+          "prompt": "Slow contemplative pan right across rugged highland basalt ridges in warm copper twilight",
+          "sfx_prompt": "deep low resonant wind across silent mountain stone",
+          "sfx_volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "seg_13_open_loop_payoff",
+      "chapter_title": "HOW 127 MINUTES WON",
+      "speed": 0.93,
+      "pad_sec": 0.5,
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "That is how engineers finally cheated an 855-degree death clock. Not with exotic electronics that loved the heat, because ordinary silicon still died once the cabin warmed up, and not with active refrigerators that would have drained every battery in minutes. They won by pre-freezing a welded titanium submarine hull in space, cutting the parachute loose to fall fast through the lower oven, and letting melting lithium salt buy two precious hours before Venus inevitably took the machine.",
+      "visuals": [
+        {
+          "id": "shot_41_venera_hero_golden_light",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9644,
+          "weight": 0.137,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 armored lander with its bolted dark titanium sphere, wide circular steel drag-brake collar, helical top antenna, and toothed steel base ring from the reference image into a monumental horizontal 16:9 70mm space documentary portrait on flat cracked basalt under luminous golden-amber Venusian daylight, subtle heat shimmer rising gently around the metal hull, 35mm film grain, center-framed subject",
+          "prompt": "Very slow monumental documentary dolly push toward the silent armored Venera 13 titanium sphere and circular drag collar resting untouched on cracked basalt under glowing golden-amber daylight as faint heat shimmer ripples softly in the dense air, 70mm documentary",
+          "sfx_prompt": "warm solemn cinematic sub-bass swell blended with gentle planetary wind",
+          "sfx_volume": 0.3
+        },
+        {
+          "id": "shot_41b_venus_timeline_graphic",
+          "mode": "graphic",
+          "weight": 0.2876,
+          "graphic": {
+            "template": "mission_timeline",
+            "kicker": "HUMANITY ON VENUS · 1967 TO 2030s",
+            "title": "THE VENUS DESCENT CHRONOLOGY",
+            "subtitle": "From mid-air implosion to a 40-year silence awaiting DAVINCI",
+            "events": [
+              {
+                "year": "1967",
+                "label": "Venera 4",
+                "detail": "Crushed 15 mi up",
+                "accent": "danger"
+              },
+              {
+                "year": "1970",
+                "label": "Venera 7",
+                "detail": "1st landing · 23 min",
+                "accent": "champagne"
+              },
+              {
+                "year": "1975",
+                "label": "Venera 9",
+                "detail": "1st photo · 53 min",
+                "accent": "champagne"
+              },
+              {
+                "year": "1978",
+                "label": "Pioneer & V12",
+                "detail": "67 min / 110 min",
+                "accent": "cyan"
+              },
+              {
+                "year": "1982",
+                "label": "Venera 13",
+                "detail": "Record 127 min",
+                "accent": "amber",
+                "highlight": true
+              },
+              {
+                "year": "1985",
+                "label": "Vega 2",
+                "detail": "Last touchdown",
+                "accent": "slate"
+              },
+              {
+                "year": "2030s",
+                "label": "DAVINCI",
+                "detail": "Planned NASA return",
+                "accent": "cyan"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shot_42_corroded_metal_patina_close",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "subject_ref": "venera_lander",
+          "seed": 9645,
+          "weight": 0.2877,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact armored Soviet Venera lander from the reference image into a poetic horizontal 16:9 macro documentary close-up of weathered dark titanium bolts and steel drag-collar edges dusted with fine ochre mineral sediment after decades under Venus's 855-degree sulfur sky, warm amber light, 35mm film grain, center-framed subject",
+          "prompt": "Slow close zoom-in across ochre-dusted titanium bolts resting for decades on Venus",
+          "sfx_prompt": "quiet timeless wind whisper over weathered metal",
+          "sfx_volume": 0.24
+        },
+        {
+          "id": "shot_43_davinci_future_cloud_horizon",
+          "mode": "kenburns",
+          "motion": "pan_left",
+          "seed": 9646,
+          "weight": 0.2877,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 majestic 70mm orbital space documentary wide shot of the brilliant golden-cream sunlit atmosphere limb of Venus curving gracefully against deep velvet starlit space, warm sunlight scattering through high sulfur cloud layers, serene scientific awe, 35mm film grain",
+          "prompt": "Slow majestic orbital pan left along the sunlit golden atmosphere limb of Venus",
+          "sfx_prompt": "understated warm deep-space ambient chord",
+          "sfx_volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "seg_14_abrupt_ending",
+      "chapter_title": "THE SILENT ELEVEN",
+      "speed": 0.91,
+      "pad_sec": 0.65,
+      "bgm_path": "assets/bgm_melancholy.mp3",
+      "narration": "In the 2030s, NASA's planned DAVINCI mission aims to drop a new titanium descent sphere through those same sulfuric clouds for the first time since 1985. Until that parachute opens, those twentieth-century machines remain the only sustained witnesses humanity has ever placed on Earth's burning twin. Every single one went down into that 855-degree furnace knowing it would never come home, and their silent hulls are still sitting out there in the dark orange wind today, waiting for the next.",
+      "visuals": [
+        {
+          "id": "shot_44b_davinci_sphere_parachute_concept",
+          "mode": "kenburns",
+          "motion": "zoom_in",
+          "seed": 9656,
+          "weight": 0.2906,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 sleek modern 70mm space documentary photograph of a smooth brushed-titanium spherical descent probe suspended beneath a clean white circular parachute high inside bright golden-yellow upper sulfuric clouds of Venus, warm directional sunlight, NASA planetary probe aesthetic, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow hopeful push-in toward a modern titanium descent sphere descending into Venus's bright upper clouds",
+          "sfx_prompt": "clean high-altitude atmospheric breeze and soft distant radio ping",
+          "sfx_volume": 0.25
+        },
+        {
+          "id": "shot_44_silent_lander_horizon_pullback",
+          "mode": "i2v_14b",
+          "quality_tier": "pro",
+          "subject_ref": "venera_lander",
+          "seed": 9647,
+          "weight": 0.128,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Re-stage the exact 1982 Soviet Venera 13 armored lander from the reference image sitting small and solitary in the center distance on vast endless dark volcanic basalt plains of Venus beneath a towering luminous golden-amber overcast sky, timeless cosmic solitude, 70mm space documentary, subtle 35mm film grain, center-framed subject",
+          "prompt": "Very slow contemplative documentary pullback from the solitary armored Venera lander resting motionless on vast dark volcanic basalt plains beneath a glowing golden-amber sky on Venus, 70mm space documentary",
+          "sfx_prompt": "deep warm planetary wind slowly receding into solemn cosmic quiet",
+          "sfx_volume": 0.28
+        },
+        {
+          "id": "shot_45_venus_evening_star_from_space",
+          "mode": "kenburns",
+          "motion": "zoom_out",
+          "seed": 9648,
+          "weight": 0.2907,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 quiet monumental 70mm space documentary wide shot of the glowing golden crescent of Venus suspended calmly in a vast crisp field of distant stars, serene understated cosmic grandeur, photorealistic astronomy cinematography, subtle 35mm film grain, center-framed subject",
+          "prompt": "Slow peaceful zoom-out from the golden crescent of Venus suspended in quiet starlight",
+          "sfx_prompt": "soft warm solemn space ambient swell gently fading",
+          "sfx_volume": 0.22
+        },
+        {
+          "id": "shot_46_final_amber_cloud_fade",
+          "mode": "kenburns",
+          "motion": "pan_right",
+          "seed": 9649,
+          "weight": 0.2907,
+          "use_style_prefix": false,
+          "generate_keyframe_prompt": "Horizontal 16:9 serene minimalist 70mm orbital documentary wide shot looking across the soft golden-amber twilight terminator of Venus fading gently into deep velvet space, quiet lingering contemplation, subtle 35mm film grain",
+          "prompt": "Slow meditative pan right along Venus's soft golden twilight horizon fading into deep space",
+          "sfx_prompt": "quiet warm deep-space tone fading into silence",
+          "sfx_volume": 0.2
+        }
+      ]
+    }
+  ]
+}

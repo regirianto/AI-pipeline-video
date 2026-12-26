@@ -224,7 +224,7 @@ def compute_required_modes(
         sfx_already_done = reuse_existing_sfx and st.get("sfx_status") == "done" and _manifest_file_ready(st.get("sfx_file"))
         if stage in ("animate", "all") and has_sfx_prompt and not sfx_already_done:
             modes.add("sfx")
-        if m == "stock":
+        if m in ("stock", "graphic"):
             continue
         needs_kf = m in ("i2v", "i2v_14b", "s2v", "kenburns") and not shot.get("image_ref")
         kf_already_done = (

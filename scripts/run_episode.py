@@ -47,7 +47,7 @@ WORKFLOW_MAP = {
     "sfx_v2a": ROOT / "workflows" / "wf_sfx_mmaudio.json",
     "sfx_t2a": ROOT / "workflows" / "wf_sfx_mmaudio_text.json",
 }
-VALID_MODES = {"t2v", "i2v", "i2v_14b", "s2v", "ltx25_av", "kenburns", "stock"}
+VALID_MODES = {"t2v", "i2v", "i2v_14b", "s2v", "ltx25_av", "kenburns", "stock", "graphic"}
 GPU_VIDEO_MODES = {"t2v", "i2v", "i2v_14b", "s2v", "ltx25_av"}
 KEYFRAME_MODES = {"i2v", "i2v_14b", "s2v", "kenburns"}
 MODEL_INPUT_KEYS = {
@@ -272,6 +272,11 @@ def validate_episode(ep_path: Path, allow_mixed_engines: bool = False) -> Tuple[
         if mode == "stock":
             if not item.get("video_ref"):
                 raise ValueError(f"Visual '{sid}' (mode='stock') requires 'video_ref'")
+            continue
+
+        if mode == "graphic":
+            if not isinstance(item.get("graphic"), dict) or not item["graphic"].get("template"):
+                raise ValueError(f"Visual '{sid}' (mode='graphic') requires 'graphic' dict with 'template'")
             continue
 
         if mode == "kenburns":
@@ -714,6 +719,11 @@ def main() -> int:
             print(f"[{idx}/{total_items}] [STOCK LOCAL $0] {sid} -> {item['video_ref']}")
             if args.stage == "keyframes":
                 continue
+        elif mode == "graphic":
+            shot_state["video_status"] = "graphic_local"
+            save_manifest_atomic(manifest_path, manifest)
+            print(f"[{idx}/{total_items}] [GRAPHIC LOCAL $0] {sid} -> template={item.get('graphic', {}).get('template')}")
+            continue
         else:
             # ---- STAGE 1: KEYFRAMES (i2v, s2v, kenburns) ----
             resolved_keyframe_path: Optional[Path] = None

@@ -151,6 +151,10 @@ class TestTtsTextNormalizer(unittest.TestCase):
             normalize_tts_text("Philae's battery died before October 2026."),
             "Fee-lay's battery died before October twenty twenty-six.",
         )
+        self.assertEqual(
+            normalize_tts_text("On the way to Halley's Comet, Vega 2 preceded DAVINCI."),
+            "On the way to Hal-eez Comet, Vay-guh 2 preceded da Vin-chee.",
+        )
 
 
 if __name__ == "__main__":

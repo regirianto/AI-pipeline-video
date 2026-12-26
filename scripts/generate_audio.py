@@ -84,7 +84,7 @@ def engine_for_mode(mode: str, episode_engine: str = "wan22") -> str:
         return "ltx25"
     if mode == "i2v_14b":
         return "wan22_14b"
-    if mode in ("kenburns", "stock"):
+    if mode in ("kenburns", "stock", "graphic"):
         return "local_ffmpeg"
     return episode_engine if episode_engine in ("wan22", "ltx25") else "wan22"
 
@@ -113,7 +113,7 @@ def align_frames(duration_sec: float, fps: int, engine: str, pad_sec: float = 0.
 
 def clamp_video_frames(frames: int, mode: str, engine: str) -> Tuple[int, bool]:
     """Clamp t2v/i2v/i2v_14b frames to safe model limits to prevent OOM/temporal drift."""
-    if mode in ("kenburns", "stock", "s2v"):
+    if mode in ("kenburns", "stock", "graphic", "s2v"):
         return frames, False
     if engine in ("ltx25", "ltx25_av") and frames > MAX_LTX_FRAMES:
         return MAX_LTX_FRAMES, True

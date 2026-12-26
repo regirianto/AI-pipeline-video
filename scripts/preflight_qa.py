@@ -18,11 +18,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Tuple
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPTS_DIR.parent
@@ -31,6 +32,52 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from tts_text_normalizer import normalize_tts_text
 
+_YT_TITLE_MOD: Any = None
+_YT_HOOK_MOD: Any = None
+
+
+def _load_yt_skill_modules() -> Tuple[Any, Any]:
+    """Lazy-load local YouTube Creator Skill modules (title.py & hookscore.py)."""
+    global _YT_TITLE_MOD, _YT_HOOK_MOD
+    if _YT_TITLE_MOD is None:
+        t_path = ROOT_DIR / ".agents" / "skills" / "yt-package" / "title.py"
+        if t_path.is_file():
+            spec = importlib.util.spec_from_file_location("yt_package_title", t_path)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _YT_TITLE_MOD = mod
+    if _YT_HOOK_MOD is None:
+        h_path = ROOT_DIR / ".agents" / "skills" / "yt-script" / "hookscore.py"
+        if h_path.is_file():
+            spec = importlib.util.spec_from_file_location("yt_script_hookscore", h_path)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _YT_HOOK_MOD = mod
+    return _YT_TITLE_MOD, _YT_HOOK_MOD
+
+
+def extract_opening_hook_line(narration: str) -> str:
+    """Extract the opening 0-15s hook span (up to first '?' if within 36 words, else first 1-2 sentences)."""
+    text = re.sub(r"\s+", " ", (narration or "").strip())
+    if not text:
+        return ""
+    q_idx = text.find("?")
+    if q_idx != -1:
+        q_span = text[: q_idx + 1].strip()
+        if len(q_span.split()) <= 36:
+            return q_span
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    if not sentences:
+        return text
+    cand = sentences[0].strip()
+    if len(cand.split()) < 10 and len(sentences) > 1:
+        cand2 = f"{cand} {sentences[1].strip()}".strip()
+        if len(cand2.split()) <= 28:
+            return cand2
+    return cand
+
 # Phrases in positive prompts that historically cause diffusion models (Z-Image/Qwen) to draw the forbidden item
 _NEG_POSITIVE_RE = re.compile(
     r"\b(?:no|zero|without|never|avoid)\s+(?:fire|lava|magma|flames?|water|ocean|liquid|sun|wheels?|tires?|rings?|people|humans?|astronauts?|text|logos?|explosion|clouds?)\b",
@@ -38,7 +85,7 @@ _NEG_POSITIVE_RE = re.compile(
 )
 _RAW_YEAR_RE = re.compile(r"\b(1[5-9]\d{2}|20[0-3]\d)\b")
 _TRICKY_PROPER_RE = re.compile(
-    r"\b(?:Huygens|Philae|Abydos|Agilkia|Venera|Cassini|Rosetta|Perseverance|Churyumov|Gerasimenko|"
+    r"\b(?:Huygens|Philae|Abydos|Agilkia|Venera|Vega|Halley(?:'s)?|DAVINCI|Cassini|Rosetta|Perseverance|Churyumov|Gerasimenko|"
     r"Europa|Enceladus|Ganymede|Callisto|Voyager|Meridiani|Jezer\w+|sols?|67P|SAFER|NASA's|ESA's)\b",
     re.IGNORECASE,
 )
@@ -92,12 +139,81 @@ def audit_episode(
                 "detail": f"Reference image not found on disk: {rel_path}",
             })
 
+    # 2b. YouTube YPP synthetic disclosure & skill packaging gates (active on YouTube episodes)
+    title_qa: Optional[Dict[str, Any]] = None
+    hook_qa: Optional[Dict[str, Any]] = None
+    is_youtube_episode = bool(
+        episode.get("title")
+        or episode.get("channel")
+        or ("altered_synthetic_disclosure" in episode)
+    )
+    if is_youtube_episode:
+        if not bool(episode.get("altered_synthetic_disclosure", False)):
+            errors.append({
+                "code": "MISSING_SYNTHETIC_DISCLOSURE",
+                "location": "episode.altered_synthetic_disclosure",
+                "detail": (
+                    "Set \"altered_synthetic_disclosure\": true on YouTube episodes so AI reconstructions "
+                    "comply with YouTube Partner Program synthetic content policy."
+                ),
+            })
+
+        title_mod, hook_mod = _load_yt_skill_modules()
+        ep_title = str(episode.get("title") or "").strip()
+        ep_thumb = str(episode.get("thumbnail_text") or "").strip() or None
+        if ep_title and title_mod is not None:
+            t_res = title_mod.check(ep_title, ep_thumb)
+            title_qa = {
+                "title": t_res["title"],
+                "chars": t_res["chars"],
+                "score": t_res["score"],
+                "issues": t_res["issues"],
+            }
+            if int(t_res["score"]) < 100 or int(t_res["chars"]) > 40:
+                issue_str = "; ".join(f"{k}: {m}" for k, m in t_res["issues"]) or f"{t_res['chars']} chars"
+                warnings.append({
+                    "code": "TITLE_PACKAGING_SUBOPTIMAL",
+                    "location": "episode.title",
+                    "detail": (
+                        f"title.py scored {t_res['score']}/100 ({t_res['chars']} chars; target 100/100 and <=40 mobile chars). "
+                        f"Issues: {issue_str}"
+                    ),
+                })
+
+        if segs and hook_mod is not None:
+            hook_line = extract_opening_hook_line(segs[0].get("narration", ""))
+            if hook_line:
+                parts, verdict, formula_name, _ = hook_mod.score(hook_line)
+                verdict_band = hook_mod.band(verdict)
+                weakest_prop = min(parts, key=parts.get)
+                hook_qa = {
+                    "hook": hook_line,
+                    "verdict": verdict,
+                    "band": verdict_band,
+                    "formula": formula_name,
+                    "weakest": weakest_prop,
+                    "properties": parts,
+                }
+                min_hook = int(episode.get("min_hook_score", 73))
+                if int(verdict) < min_hook:
+                    warnings.append({
+                        "code": "WEAK_OPENING_HOOK",
+                        "location": f"{segs[0]['id']}.narration",
+                        "detail": (
+                            f"hookscore.py scored {verdict} ({verdict_band} < {min_hook} target; formula={formula_name}; "
+                            f"weakest={weakest_prop}: {hook_mod.FIX.get(weakest_prop, '')}). Rewrite opening hook before Stage A."
+                        ),
+                    })
+
     total_raw_sec = 0.0
     craft_no_ref: Dict[str, List[str]] = {}
     i2v_count = 0
     kb_count = 0
+    graphic_count = 0
+    hook_kb_cap = 4.8 if is_short else 7.5
+    motion_modes = {"i2v_14b", "i2v", "t2v", "s2v", "ltx25_av"}
 
-    for seg in segs:
+    for seg_idx, seg in enumerate(segs):
         sid = seg["id"]
         narr = seg.get("narration", "")
         norm = normalize_tts_text(narr)
@@ -165,7 +281,20 @@ def audit_episode(
 
         # Per-visual checks
         seg_total_dur = seg_dur + float(seg.get("pad_sec", episode.get("audio_pad_sec", 0.4))) + tail_sil
-        for vis in seg.get("visuals") or []:
+        seg_visuals = seg.get("visuals") or []
+        if is_youtube_episode and seg_idx == 0 and seg_visuals:
+            first_mode = str(seg_visuals[0].get("mode", "kenburns"))
+            if first_mode not in motion_modes:
+                warnings.append({
+                    "code": "HOOK_OPENING_NOT_MOTION",
+                    "location": f"{sid}/{seg_visuals[0]['id']}",
+                    "detail": (
+                        f"Opening 0:00 shot uses mode='{first_mode}' instead of real video motion (i2v_14b/i2v/t2v). "
+                        f"Static 0:00 openings cause early 5-20s retention dips."
+                    ),
+                })
+
+        for vis in seg_visuals:
             vid = vis["id"]
             mode = vis.get("mode", "kenburns")
             w = float(vis.get("weight", 1.0))
@@ -187,6 +316,17 @@ def audit_episode(
                         "location": f"{sid}/{vid}",
                         "detail": f"Static Ken Burns shot holds {est_sec:.2f}s > {kb_cap:.1f}s cap (retention slide risk; split into 2 shots).",
                     })
+                elif is_youtube_episode and seg_idx == 0 and est_sec > hook_kb_cap:
+                    warnings.append({
+                        "code": "HOOK_VISUAL_VELOCITY_LOW",
+                        "location": f"{sid}/{vid}",
+                        "detail": (
+                            f"Opening hook Ken Burns shot holds {est_sec:.2f}s > {hook_kb_cap:.1f}s fast-hook cap. "
+                            f"Split into faster cuts (<= {hook_kb_cap:.1f}s) to prevent the 5-20s retention dip."
+                        ),
+                    })
+            elif mode == "graphic":
+                graphic_count += 1
 
             for field in ("generate_keyframe_prompt", "prompt"):
                 txt = str(vis.get(field, ""))
@@ -265,12 +405,15 @@ def audit_episode(
         "episode_id": ep_id,
         "format": "short" if is_short else "long_form",
         "segments": len(segs),
-        "shots_total": i2v_count + kb_count,
+        "shots_total": i2v_count + kb_count + graphic_count,
         "i2v_shots": i2v_count,
         "kenburns_shots": kb_count,
+        "graphic_shots": graphic_count,
         "estimated_final_sec": round(est_final_sec, 2),
         "estimated_final_mmss": f"{int(est_final_sec // 60)}:{est_final_sec % 60:05.2f}" if est_final_sec else "unknown",
         "opening_frame_luma": opening_luma,
+        "title_qa": title_qa,
+        "hook_qa": hook_qa,
         "passed": len(errors) == 0,
         "error_count": len(errors),
         "warning_count": len(warnings),
@@ -303,9 +446,15 @@ def main() -> int:
         print(
             f"\n=== PRE-FLIGHT QA [{status}] | {ep_id} ({report['format']}) | "
             f"est={report['estimated_final_mmss']} | shots={report['shots_total']} "
-            f"({report['i2v_shots']} i2v + {report['kenburns_shots']} kb) ==="
+            f"({report['i2v_shots']} i2v + {report['kenburns_shots']} kb + {report.get('graphic_shots', 0)} graphic) ==="
         )
         print(f"Errors: {report['error_count']} | Warnings: {report['warning_count']}")
+        if report.get("title_qa"):
+            tq = report["title_qa"]
+            print(f"Title QA (title.py): {tq['score']}/100 ({tq['chars']} chars) -> \"{tq['title']}\"")
+        if report.get("hook_qa"):
+            hq = report["hook_qa"]
+            print(f"Hook QA (hookscore.py): {hq['verdict']} {hq['band']} ({hq['formula']}) -> \"{hq['hook']}\"")
         if report.get("opening_frame_luma"):
             ol = report["opening_frame_luma"]
             luma_status = "PASS" if ol.get("passed") else "FAIL (DARK 0:00)"

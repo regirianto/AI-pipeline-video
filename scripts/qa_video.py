@@ -234,13 +234,165 @@ def build_contact_sheet(
     return out_png
 
 
+def audit_thumbnail_mobile_legibility(img_path: Path) -> Dict[str, Any]:
+    """Simulate a 160x90 mobile YouTube feed tile and verify brightness, contrast, and <2MB size."""
+    if not img_path.exists():
+        return {"exists": False, "passed": False}
+    size_kb = round(img_path.stat().st_size / 1024.0, 1)
+    with Image.open(img_path) as raw:
+        small = raw.convert("RGB").resize((160, 90), Image.Resampling.LANCZOS)
+        buf = small.tobytes()
+        lumas = [
+            0.2126 * buf[i] + 0.7152 * buf[i + 1] + 0.0722 * buf[i + 2]
+            for i in range(0, len(buf), 3)
+        ]
+        n = max(1, len(lumas))
+        mean_luma = sum(lumas) / n
+        var = sum((y - mean_luma) ** 2 for y in lumas) / n
+        contrast_std = math.sqrt(var)
+    passed = (mean_luma >= 48.0) and (contrast_std >= 30.0) and (size_kb < 2048.0)
+    return {
+        "exists": True,
+        "image": img_path.name,
+        "mobile_size": "160x90",
+        "mean_luma": round(mean_luma, 1),
+        "contrast_std": round(contrast_std, 1),
+        "size_kb": size_kb,
+        "passed": passed,
+    }
+
+
+def _load_thumb_font(size: int, bold: bool = True):
+    from PIL import ImageFont
+
+    cands = (
+        ("C:/Windows/Fonts/impact.ttf", "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+        if bold
+        else ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    )
+    for fp in cands:
+        if Path(fp).exists():
+            return ImageFont.truetype(fp, max(16, int(size)))
+    return ImageFont.load_default()
+
+
+def _render_cover_1280x720(img_p: Path, contrast: float = 1.14, color: float = 1.08) -> Image.Image:
+    tw, th = 1280, 720
+    with Image.open(img_p) as im:
+        rgb = im.convert("RGB")
+        src_ratio = rgb.width / max(1, rgb.height)
+        tgt_ratio = tw / th
+        if src_ratio > tgt_ratio:
+            new_w = int(round(rgb.height * tgt_ratio))
+            left = (rgb.width - new_w) // 2
+            cropped = rgb.crop((left, 0, left + new_w, rgb.height))
+        else:
+            new_h = int(round(rgb.width / tgt_ratio))
+            top = (rgb.height - new_h) // 2
+            cropped = rgb.crop((0, top, rgb.width, top + new_h))
+        resized = cropped.resize((tw, th), Image.Resampling.LANCZOS)
+        graded = ImageEnhance.Contrast(resized).enhance(contrast)
+        return ImageEnhance.Color(graded).enhance(color)
+
+
+def _apply_left_scrim(rgb: Image.Image, strength: float = 0.62) -> Image.Image:
+    tw, th = rgb.size
+    overlay = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    px = overlay.load()
+    max_x = int(tw * 0.56)
+    for x in range(max_x):
+        a = int(255 * strength * ((1.0 - (x / max_x)) ** 1.35))
+        for y in range(th):
+            px[x, y] = (8, 10, 16, a)
+    comp = Image.alpha_composite(rgb.convert("RGBA"), overlay)
+    return comp.convert("RGB")
+
+
+def export_ab_thumbnails(
+    hero_image: Path,
+    out_dir: Path,
+    thumbnail_text: str,
+    compare_pair: Optional[Tuple[str, str]] = None,
+    alt_clean_image: Optional[Path] = None,
+) -> Tuple[List[Path], List[Dict[str, Any]]]:
+    """
+    Export 3 distinct YouTube Studio 'Test & Compare' A/B/C thumbnails (1280x720 JPEG <2MB)
+    and run the 160x90 mobile squint legibility gate on every variant:
+      - Variant A: Bold stacked high-contrast 2-3 word hook typography on left scrim
+      - Variant B: Expectation vs. Reality comparison stamp (e.g. '32 MIN LIMIT' -> '127 MIN ALIVE')
+      - Variant C: Clean full-bleed curiosity frame (zero large text)
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clean_text = re.sub(r"\s+", " ", (thumbnail_text or "").strip()).upper()
+    saved: List[Path] = []
+    audits: List[Dict[str, Any]] = []
+
+    # --- Variant A: Bold Hero Contrast Typography ---
+    base_a = _apply_left_scrim(_render_cover_1280x720(hero_image, contrast=1.15, color=1.08), strength=0.66)
+    draw_a = ImageDraw.Draw(base_a)
+    words_list = clean_text.split()
+    lines_a = words_list if len(words_list) <= 3 else [" ".join(words_list[:2]), " ".join(words_list[2:])]
+    f_big = _load_thumb_font(128 if len(lines_a) <= 2 else 104, bold=True)
+    cy = 185 if len(lines_a) <= 2 else 145
+    for idx, ln in enumerate(lines_a):
+        fill_col = (248, 206, 98) if (idx == 0 and any(ch.isdigit() for ch in ln)) else (255, 250, 240)
+        draw_a.text((64 + 5, cy + 5), ln, font=f_big, fill=(10, 12, 16))
+        draw_a.text((64, cy), ln, font=f_big, fill=fill_col)
+        cy += int(140 if len(lines_a) <= 2 else 118)
+    path_a = out_dir / "thumb_A_hero_contrast.jpg"
+    base_a.save(path_a, format="JPEG", quality=93, optimize=True)
+    saved.append(path_a)
+    audits.append(audit_thumbnail_mobile_legibility(path_a))
+
+    # --- Variant B: Expectation vs. Reality Comparison Stamp ---
+    base_b = _apply_left_scrim(_render_cover_1280x720(hero_image, contrast=1.14, color=1.06), strength=0.70)
+    draw_b = ImageDraw.Draw(base_b)
+    top_lbl, bot_lbl = compare_pair if compare_pair else ("EXPECTED: FAIL", clean_text or "OUTLIVED ALL")
+    top_lbl, bot_lbl = top_lbl.upper().strip(), bot_lbl.upper().strip()
+    f_kicker = _load_thumb_font(44, bold=False)
+    f_main = _load_thumb_font(104, bold=True)
+    # Top muted/strikethrough expectation pill (auto-sized to text so it never crowds hero subject)
+    tb = draw_b.textbbox((0, 0), top_lbl, font=f_kicker)
+    pill_w = min(480, max(260, (tb[2] - tb[0]) + 48))
+    draw_b.rounded_rectangle([58, 178, 58 + pill_w, 252], radius=10, fill=(24, 28, 38), outline=(214, 86, 74), width=3)
+    draw_b.text((80, 190), top_lbl, font=f_kicker, fill=(224, 150, 142))
+    draw_b.line([(72, 215), (58 + pill_w - 16, 215)], fill=(214, 86, 74), width=5)
+    # Bottom high-contrast reality callout
+    draw_b.rectangle([58, 290, 74, 520], fill=(248, 206, 98))
+    bot_lines = bot_lbl.split()
+    if len(bot_lines) > 2:
+        bot_lines = [" ".join(bot_lines[:2]), " ".join(bot_lines[2:])]
+    by = 294
+    for idx, bln in enumerate(bot_lines):
+        col = (248, 206, 98) if idx == 0 else (255, 250, 240)
+        draw_b.text((98 + 4, by + 4), bln, font=f_main, fill=(10, 12, 16))
+        draw_b.text((98, by), bln, font=f_main, fill=col)
+        by += 116
+    path_b = out_dir / "thumb_B_expect_vs_reality.jpg"
+    base_b.save(path_b, format="JPEG", quality=93, optimize=True)
+    saved.append(path_b)
+    audits.append(audit_thumbnail_mobile_legibility(path_b))
+
+    # --- Variant C: Clean Full-Bleed Curiosity Frame ---
+    clean_src = alt_clean_image if (alt_clean_image and alt_clean_image.exists()) else hero_image
+    base_c = _render_cover_1280x720(clean_src, contrast=1.18, color=1.10)
+    path_c = out_dir / "thumb_C_clean_curiosity.jpg"
+    base_c.save(path_c, format="JPEG", quality=93, optimize=True)
+    saved.append(path_c)
+    audits.append(audit_thumbnail_mobile_legibility(path_c))
+
+    return saved, audits
+
+
 def export_thumbnails(
     items: List[Tuple[str, str, Path]],
     out_dir: Path,
     preferred_shots: Optional[List[str]] = None,
     count: int = 3,
+    thumbnail_text: str = "",
+    compare_pair: Optional[Tuple[str, str]] = None,
 ) -> List[Path]:
-    """Export 3 high-contrast 1280x720 (16:9) YouTube thumbnail candidates with subtle vignette."""
+    """Export 3 high-contrast 1280x720 (16:9) YouTube thumbnail candidates (or 3-way A/B/C pack if thumbnail_text is set)."""
     valid = [(sid, p) for sid, _tag, p in items if p.exists()]
     if not valid:
         return []
@@ -263,6 +415,14 @@ def export_thumbnails(
         scored.sort(key=lambda x: x[0], reverse=True)
         for _sc, sid, p in scored[: max(0, count - len(chosen))]:
             chosen.append((sid, p))
+
+    if (thumbnail_text or "").strip() and chosen:
+        hero_p = chosen[0][1]
+        alt_p = chosen[1][1] if len(chosen) > 1 else hero_p
+        ab_paths, _audits = export_ab_thumbnails(
+            hero_p, out_dir, thumbnail_text=thumbnail_text, compare_pair=compare_pair, alt_clean_image=alt_p,
+        )
+        return ab_paths
 
     out_dir.mkdir(parents=True, exist_ok=True)
     tw, th = 1280, 720
@@ -363,13 +523,22 @@ def main() -> int:
             report["opening_frame_luma"] = measure_image_luma(sheet_items[0][2], is_portrait=is_port)
 
         if args.thumbnails and sheet_items:
+            raw_pair = episode.get("thumbnail_compare_pair")
+            cmp_pair = (
+                (str(raw_pair[0]), str(raw_pair[1]))
+                if isinstance(raw_pair, list) and len(raw_pair) == 2
+                else None
+            )
             thumbs = export_thumbnails(
                 sheet_items,
                 clips_dir / "thumbnails",
                 preferred_shots=episode.get("thumbnail_shots"),
                 count=3,
+                thumbnail_text=str(episode.get("thumbnail_text") or ""),
+                compare_pair=cmp_pair,
             )
             report["thumbnails"] = [str(t) for t in thumbs]
+            report["thumbnail_mobile_audits"] = [audit_thumbnail_mobile_legibility(t) for t in thumbs]
 
     report_path = clips_dir / "qa_report.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
